@@ -119,7 +119,7 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
   nd <- data.frame(dose = c(80, 160, 240),
                    block = factor("B3", levels = levels(agri_dose$block)))
   an <- as.data.frame(agri_np_predict(f, nd, interval = "confidence"))
-  bo <- as.data.frame(agri_np_bootstrap(f, newdata = nd, B = 199, seed = 2))
+  bo <- as.data.frame(agri_np_bootstrap(f, newdata = nd, B = 49, seed = 2))
   co <- as.data.frame(agri_np_conformal(f, newdata = nd, level = 0.95, seed = 1))
   data.frame(dose = nd$dose,
              analytic = an$upper - an$lower,

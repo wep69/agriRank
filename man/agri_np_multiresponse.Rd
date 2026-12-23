@@ -69,7 +69,7 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
 
   # Example 1: the two optima and, above all, the distance between them
   mr <- agri_np_multiresponse(cbind(yield, protein) ~ N, d, block = block,
-                              B = 49, seed = 1, n = 60, k = 4)
+                              B = 9, seed = 1, n = 60, k = 4)
   mr
   # The two rates differ by about 37 kg/ha. That difference, not either
   # optimum on its own, is what a joint recommendation has to face.
@@ -82,7 +82,7 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
   # objective would get wrong
   d$lodging <- 20 + 0.10 * d$N + rnorm(nrow(d), 0, 2)
   agri_np_multiresponse(cbind(yield, lodging) ~ N, d, block = block,
-                        objective = c("max", "min"), B = 49, seed = 1,
+                        objective = c("max", "min"), B = 9, seed = 1,
                         n = 40, k = 4)
 }
 }

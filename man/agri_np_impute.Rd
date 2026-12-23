@@ -82,7 +82,7 @@ if (requireNamespace("mice", quietly = TRUE) &&
 
   # Example 1: the pooled curve, always printed beside the complete-case one.
   # m and B are small here for speed.
-  im <- agri_np_impute(yield ~ N, d, block = block, m = 3, B = 49,
+  im <- agri_np_impute(yield ~ N, d, block = block, m = 3, B = 19,
                        seed = 1, n = 40, k = 4)
   im
 

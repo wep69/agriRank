@@ -22,11 +22,14 @@ np_splitsplit(formula, data, block, whole_plot, subplot,
 x <- simulate_agri("split_split", seed = 1, n = 3)
 d <- agri_design(yield ~ irrigation * cultivar * timing, x, design = "split_split", 
     block = block, whole_plot = irrigation, subplot = cultivar, subsubplot = timing)
-# Auto selects ART when ARTool is installed:
-np_splitsplit(yield ~ irrigation * cultivar * timing, x, block, irrigation, cultivar, timing)
-# Or explicitly (same fitted randomization strata):
+# The ART fit needs ARTool and can take over 10 s on slower check machines,
+# so the inference calls are shown but not executed by R CMD check.
 \dontrun{
 if (requireNamespace("ARTool", quietly = TRUE)) {
+  # Auto selects ART when ARTool is installed:
+  np_splitsplit(yield ~ irrigation * cultivar * timing, x, block,
+                irrigation, cultivar, timing)
+  # Or explicitly (same fitted randomization strata):
   np_splitsplit(yield ~ irrigation * cultivar * timing, x, block,
                 irrigation, cultivar, timing, method = "ART")
 }
