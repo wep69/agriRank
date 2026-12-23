@@ -35,10 +35,25 @@ actionable notes:
    for illustration or `\dontrun` for the slow ART demonstration, and run in
    <= 2.7 s each locally.
 
-The updated tarball (SHA-256 aa2282b1...) was uploaded to win-builder; the new
-remote result is pending at the time of writing. All code, examples, tests and
-vignettes completed successfully in the local check and in the earlier
-win-builder checks; the earlier notes are listed above.
+The corrected tarball (SHA-256 aa2282b1...) was uploaded to win-builder and all
+three platforms returned Status: 1 NOTE, solely from CRAN incoming feasibility
+(new submission and large version components):
+
+* R-release (R 4.6.2): examples [109s] OK, tests [84s] OK, vignette rebuild
+  [255s] OK.
+* R-oldrelease (R 4.5.3): examples [225s] OK, tests [182s] OK, vignette rebuild
+  [571s] OK.
+* R-devel (R Under development 2026-12-21): examples [106s] OK, tests [75s] OK,
+  vignette rebuild [248s] OK.
+
+No spelling NOTE and no example-timing NOTE remained on any of the three
+platforms. After that submission, two `eval=FALSE` example chunks in the
+vignettes were corrected (`agri_save_figure()` now uses `layout =` instead of
+the non-existent `width = "one_column"`, and the conformal starter example
+passes `newdata = mydata`). No R code, API, test or executed example changed;
+the current locally validated tarball (SHA-256 3127d8de...) passed local
+`R CMD check --as-cran` with 0 errors, 0 warnings and the same single CRAN
+incoming NOTE, and has not yet been submitted to win-builder.
 
 ## Additional information
 
