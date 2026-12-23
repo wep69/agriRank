@@ -1,0 +1,35 @@
+---
+title: "Publication tables: numeric results and editorial presentation"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Publication tables: numeric results and editorial presentation}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+Keep the numerical results separate from their presentation. Use `raw` for further calculations, `display` for editorial use and `metadata` for units and interpretation. These functions do not rerun inference.
+
+```{r}
+library(agriRank)
+d <- data.frame(cultivar=rep(c("A","B"),each=4),
+                yield=c(4,5,6,5,7,8,9,8), plot=1:8)
+t <- agri_descriptive_table(d,"yield","cultivar","plot","t/ha",decimal_mark=",")
+t$display
+t$metadata$notes
+f <- np_crd(yield ~ cultivar,d)
+agri_omnibus_table(f)$display
+agri_comparison_table(agri_pairs(f))$display
+```
+
+For categorical factorial results, pass a verified `agri_factorial_cld()` object to `agri_comparison_table()`. The raw table stays long even when the display is wide. Lowercase, uppercase and Greek alphabets identify distinct comparison directions. Shared letters do not establish equivalence.
+
+```{r}
+dose <- data.frame(dose=rep(1:6,each=2),yield=rep(c(2,4,6,8,8,8),each=2))
+f <- agri_np_plateau(yield ~ dose,dose)
+agri_regression_table(f,"coefficients",response_unit="t/ha",predictor_unit="kg/ha")$display
+# Illustrative stored interval, not an analysis of the above data.
+b <- data.frame(estimate=2,lower=1,upper=3,B_requested=999,B_valid=990)
+agri_bootstrap_table(b,"summary")$display
+```
+
+The summary of successful replicates describes computational success, not coverage. Do not interpret unadjusted intervals as simultaneous or bootstrap frequencies as p-values. Export and publication templates are a separate development stage.

@@ -1,0 +1,353 @@
+kind,symbol,generic,s3_class,signature
+export,agri_design,,,"(formula, data,
+                        design = c(""crd"", ""rcbd"", ""factorial"", ""split_plot"",
+                                   ""split_split"", ""strip_plot"", ""repeated"",
+                                   ""longitudinal"", ""multienv"", ""multivariate""),
+                        block = NULL, subject = NULL, within = NULL,
+                        whole_plot = NULL, subplot = NULL, subsubplot = NULL,
+                        strip_a = NULL, strip_b = NULL, environment = NULL,
+                        quantitative = NULL, id = NULL)"
+export,validate_agri_design,,,"(x, error = TRUE)"
+export,design_summary,,,(x)
+export,agri_methods,,,()
+export,agri_rank,,,"(design, method = ""auto"", response = NULL,
+                      estimand = c(""relative_effect"", ""distribution"", ""location_shift""),
+                      B = 1999, seed = 1,
+                      missing_assumption = c(""unspecified"", ""MCAR"", ""MAR-sensitivity""), ...)"
+export,np_crd,,,"(formula, data, method = ""auto"", ...)"
+export,np_rcbd,,,"(formula, data, block, method = ""auto"", ...)"
+export,np_factorial,,,"(formula, data, block = NULL, method = ""auto"", ...)"
+export,np_splitplot,,,"(formula, data, block, whole_plot, subplot, method = ""auto"", ...)"
+export,np_repeated,,,"(formula, data, subject, within, block = NULL, method = ""auto"", ...)"
+export,agri_repeated,,,"(design, backend = c(""auto"", ""native_wild"", ""nparLD"", ""MANOVA.RM"", ""permuco""),
+                          B = 1999, iter = 4999, seed = 1,
+                          missing_assumption = c(""unspecified"", ""MCAR"", ""MAR-sensitivity""), ...)"
+export,agri_missing_report,,,"(x, response = NULL, subject = NULL, within = NULL)"
+export,agri_missing_sensitivity,,,"(x, B = 999, seed = 1, statistic = ""ATS"")"
+export,agri_effects,,,"(x, ci = FALSE, level = 0.95, B = if (ci) 999 else 0, seed = 1)"
+export,agri_p,,,"(x, which = c(""primary"", ""parametric""))"
+export,agri_contrast,,,"(x, C, labels = NULL, B = NULL, seed = NULL, adjust = ""holm"", level = 0.95)"
+export,agri_pairs,,,"(x, by = NULL, factor = NULL, method = c(""wilcoxon"", ""conover""), adjust = ""holm"", B = NULL, seed = NULL, level = 0.95, cld = FALSE, alpha = 0.05)"
+export,agri_cld,,,"(x, method = c(""wilcoxon"", ""conover""), adjust = ""holm"", alpha = 0.05, ...)"
+export,agri_sensitivity,,,"(x, methods = c(""primary"", ""ART"", ""permuco""), seed = 1, ...)"
+export,agri_batch,,,"(design, responses = NULL, method = ""auto"", adjust_across = c(""none"", ""BH"", ""holm""), ...)"
+export,agri_power,,,"(generator, analyzer, nsim = 1000, alpha = 0.05, seed = 1)"
+export,agri_trend,,,"(design, treatment = NULL, scores = NULL, B = 4999, seed = 1)"
+export,agri_ancova,,,"(formula, data, covariates, block = NULL, nperm = 4999, seed = 1, rank_response = TRUE, np = NULL, ...)"
+export,agri_multivariate,,,"(formula, data, subject = NULL, within = NULL, block = NULL,
+                              resampling = ""WildBS"", iter = 4999, seed = 1, ...)"
+export,agri_multienv,,,"(formula, data, environment, block = NULL, method = ""auto"",
+                          environment_interaction = TRUE, ...)"
+export,agri_plot,,,"(x, type = c(""data"", ""effects"", ""interaction"", ""missing"", ""contrasts""), ...)"
+export,agri_interactive,,,"(x, type = ""data"", ...)"
+export,agri_table,,,"(x, what = c(""omnibus"", ""effects"", ""pairs"", ""missing"",
+                                   ""metrics"", ""coefficients"", ""levels"",
+                                   ""predictions"", ""derivative"", ""optimum"",
+                                   ""integer_predictions"", ""integer_optimum"", ""integer_efficiency""),
+                       ..., format = c(""auto"", ""data.frame"", ""gt"", ""rtf""))"
+export,agri_report,,,"(x, file = NULL, format = c(""md"", ""qmd"", ""html"", ""docx"", ""pdf""), language = c(""en"", ""pt""), ...)"
+export,agri_dashboard,,,"(x, file = tempfile(""agriRank-dashboard-"", fileext = "".qmd""), language = ""en"")"
+export,export_results,,,"(x, file = ""agriRank-results.rds"")"
+export,simulate_agri,,,"(design = c(""crd"", ""rcbd"", ""factorial"", ""split_plot"", ""split_split"", ""strip_plot"", ""repeated"", ""repeated_missing"", ""multienv"", ""dose_response"", ""integer_density"", ""surface""), seed = 123,
+                          n = 6, missing_rate = 0.2)"
+export,incomplete_wild_rank_test,,,"(design, response = NULL, B = 1999,
+                                      statistic = c(""ATS"", ""WTS"", ""MATS""),
+                                      weights = c(""rademacher"", ""mammen"", ""normal"", ""poisson""),
+                                      seed = 1, missing_assumption = c(""unspecified"", ""MCAR"", ""MAR-sensitivity""),
+                                      correction = TRUE, terms = NULL)"
+export,agri_conover,,,"(x, by = NULL, factor = NULL, adjust = ""holm"", cld = FALSE,
+                         alpha = 0.05)"
+export,agri_np_regression,,,"(formula, data = NULL,
+                               method = c(""auto"", ""theil_sen"", ""siegel"", ""quantile"", ""loess"",
+                                          ""smoothing_spline"", ""kernel"", ""gam"", ""scam"", ""cobs"", ""isotonic"",
+                                          ""discrete_kernel"", ""unimodal_isotonic"", ""umbrella"", ""integer_grid"",
+                                          ""smooth_quantile""),
+                               tau = 0.5,
+                               family = stats::gaussian(),
+                               shape = c(""none"", ""increasing"", ""decreasing"", ""convex"", ""concave"",
+                                         ""increasing_convex"", ""increasing_concave"",
+                                         ""decreasing_convex"", ""decreasing_concave""),
+                               block = NULL, block_effect = c(""fixed"", ""shrunk""),
+                               spatial = c(""none"", ""smooth_xy"", ""row_col""),
+                               coords = NULL,
+                               weights = NULL,
+                               na_action = c(""fail"", ""complete""),
+                               span = 0.75, degree = 2L, k = 10L,
+                               gam_structure = c(""additive"", ""tensor"", ""varying""),
+                               kernel_regtype = c(""ll"", ""lc""),
+                               bwmethod = ""cv.aic"",
+                               predictor_support = c(""continuous"", ""observed_integer"", ""integer_range"", ""custom_integer""),
+                               integer_predictor = NULL,
+                               integer_range = NULL,
+                               integer_values = NULL,
+                               integer_kernel = c(""wangvanryzin"", ""liracine""),
+                               integer_base_method = c(""gam"", ""scam"", ""kernel"", ""quantile"", ""loess"", ""smoothing_spline"", ""cobs""),
+                               ...)"
+export,agri_np_predict,,,"(object, newdata = NULL,
+                            interval = c(""none"", ""confidence"", ""prediction""),
+                            level = 0.95, scope = NULL,
+                            extrapolation = c(""warn"", ""error"", ""allow""),
+                            extrapolation_tol = 0.1, ...)"
+export,agri_np_diagnostics,,,"(object, cv = FALSE, kfold = 5L, seed = 1,
+                                cv_scope = c(""within_block"", ""new_block""))"
+export,agri_np_compare,,,"(formula, data,
+                            methods = c(""smoothing_spline"", ""loess"", ""kernel"", ""gam""),
+                            block = NULL, kfold = 5L, seed = 1,
+                            metric = c(""RMSE"", ""MAE"", ""MedAE""),
+                            cv_scope = c(""within_block"", ""new_block""), ...)"
+export,agri_np_derivative,,,"(object, predictor = NULL, n = 200L, fixed = list(), h = NULL)"
+export,agri_np_optimum,,,"(object, predictor = NULL, objective = c(""max"", ""min""),
+                            n = 500L, fixed = list(), range = NULL)"
+export,agri_tidy,,,"(x, ...)"
+export,agri_glance,,,"(x, ...)"
+export,agri_augment,,,"(x, ...)"
+export,agri_np_effect_test,,,"(object, terms = NULL, B = 999L, seed = 1,
+                                cluster = NULL,
+                                adjust = c(""holm"", ""none"", ""BH"", ""bonferroni"",
+                                           ""hochberg"", ""hommel"", ""BY""),
+                                parallel = FALSE)"
+export,agri_np_shape_test,,,"(object, shape = NULL, free_method = ""gam"",
+                               B = 999L, seed = 1, cluster = NULL,
+                               parallel = FALSE)"
+export,agri_np_longitudinal,,,"(formula, data, subject, time,
+                                 time_effect = c(""smooth"", ""varying""),
+                                 k = 10L, ...)"
+export,agri_np_multiresponse,,,"(formula, data, block = NULL,
+                                  objective = ""max"", B = 499L, level = 0.95,
+                                  seed = 1, n = 100L, method = ""gam"",
+                                  cluster = NULL, parallel = FALSE, ...)"
+export,agri_np_impute,,,"(formula, data, block = NULL, m = 5L, B = 199L,
+                           level = 0.95, seed = 1, n = 100L, method = ""gam"",
+                           mice_method = ""pmm"", parallel = FALSE, ...)"
+export,agri_np_optimum_economic,,,"(object, price_ratio, by = NULL,
+                                     B = 999L, level = 0.95, seed = 1,
+                                     n = 200L, fixed = list(), range = NULL,
+                                     cluster = NULL,
+                                     adjust = c(""holm"", ""none"", ""BH"",
+                                                ""bonferroni"", ""hochberg"",
+                                                ""hommel"", ""BY""),
+                                     parallel = FALSE)"
+export,agri_np_optimum_surface,,,"(object, predictors = NULL,
+                                    objective = c(""max"", ""min""),
+                                    B = 499L, level = 0.95, seed = 1,
+                                    n = 40L, fixed = list(), ranges = NULL,
+                                    cluster = NULL, parallel = FALSE)"
+export,agri_np_bootstrap,,,"(object, newdata = NULL, predictor = NULL,
+                              B = 499L, level = 0.95, seed = 1,
+                              cluster = NULL, n = 200L, fixed = list(),
+                              target = c(""curve"", ""coefficients""),
+                              band = c(""pointwise"", ""simultaneous""),
+                              keep_replicates = FALSE, parallel = FALSE,
+                              ci_method = c(""percentile"", ""basic"", ""normal""),
+                              min_valid = NULL)"
+export,agri_np_plot,,,"(object, type = c(""fit"", ""residuals"", ""derivative"", ""surface"",
+                                          ""qq"", ""scale_location"", ""order"",
+                                          ""efficiency"", ""difference"", ""levels"", ""forest""),
+                         predictor = NULL, n = 200L, fixed = list(), interval = FALSE,
+                         group = NULL, surface_predictors = NULL, bootstrap = NULL,
+                         seed = 1, palette = c(""color"", ""grey""),
+                         x_unit = NULL, y_unit = NULL, ..., jitter = FALSE)"
+export,agri_np_interactive,,,"(object, type = c(""fit"", ""residuals"", ""derivative"", ""surface""), ...)"
+export,agri_np_significance,,,"(object, variables = NULL, joint = FALSE,
+                                 B = 399L,
+                                 boot_method = c(""wild-rademacher"", ""wild"", ""iid"", ""pairwise""),
+                                 boot_type = c(""II"", ""I""), pivot = TRUE,
+                                 seed = 42L, ...)"
+export,agri_np_specification,,,"(model, data = NULL, B = 399L,
+                                  distribution = c(""bootstrap"", ""asymptotic""),
+                                  boot_method = c(""wild-rademacher"", ""wild"", ""iid""),
+                                  pivot = TRUE, density_weighted = TRUE,
+                                  seed = 42L, ...)"
+export,agri_integer_predict,,,"(object, support = NULL, fixed = list(),
+                                 interval = c(""none"", ""confidence""), level = 0.95)"
+export,agri_integer_difference,,,"(object, order = 1L, fixed = list())"
+export,agri_integer_optimum,,,"(object, objective = c(""max"", ""min""),
+                                 fixed = list(), tolerance = sqrt(.Machine$double.eps))"
+export,agri_integer_efficiency,,,"(object, fixed = list())"
+export,agri_integer_threshold,,,"(object,
+                                   criterion = c(""fraction_of_maximum"", ""gain_from_baseline"", ""marginal_gain""),
+                                   value = 0.95, baseline = NULL, fixed = list())"
+export,agri_integer_bootstrap,,,"(object, objective = c(""max"", ""min""),
+                                   B = 499L, seed = 1, cluster = NULL,
+                                   fixed = list(), tolerance = sqrt(.Machine$double.eps))"
+export,agri_integer_confset,,,"(bootstrap, level = 0.95)"
+export,np_splitsplit,,,"(formula, data, block, whole_plot, subplot, subsubplot, method = ""auto"", ...)"
+export,np_stripplot,,,"(formula, data, block, strip_a, strip_b, method = ""auto"", ...)"
+export,agri_format_ci,,,"(estimate, lower, upper, digits = 2, sep = ""; "")"
+export,agri_np_curves,,,"(formula, data, methods = c(""smoothing_spline"", ""loess"", ""gam""),
+                           block = NULL, n = 200L, ...)"
+export,agri_np_sizer,,,"(object, y = NULL, predictor = NULL, bandwidths = NULL,
+                          n_grid = 41L, derivative = 1L,
+                          reference_bandwidth = NULL)"
+export,agri_np_conformal,,,"(object, newdata = NULL, level = 0.95,
+                              split_by = NULL, scope = c(""within_block"", ""new_block""),
+                              prop = 0.5, seed = 1,
+                              n = 100L, fixed = list(), normalize = FALSE)"
+export,agri_np_simdiag,,,"(object, nsim = 250L, seed = 1,
+                            engine = c(""auto"", ""agriRank""))"
+export,agri_np_coverage,,,"(object, data = NULL, ...)"
+export,agri_np_significant_slope,,,"(object, stability = 0.8, ...)"
+export,agri_np_optimum_test,,,"(object, by = NULL, objective = c(""max"", ""min""),
+                                 B = 999L, level = 0.95, seed = 1, n = 200L,
+                                 fixed = list(), range = NULL, cluster = NULL,
+                                 adjust = c(""holm"", ""none"", ""BH"", ""bonferroni"",
+                                            ""hochberg"", ""hommel"", ""BY""),
+                                 external = TRUE, parallel = FALSE)"
+export,agri_np_block_effects,,,"(object, compare = TRUE)"
+export,agri_np_quantile_curves,,,"(formula, data = NULL,
+                                    quantiles = c(0.1, 0.25, 0.5, 0.75, 0.9),
+                                    block = NULL, block_effect = c(""fixed"", ""shrunk""),
+                                    k = 10L, n = 100L, fixed = list(),
+                                    gam_structure = c(""additive"", ""tensor"", ""varying""))"
+export,agri_np_timetoevent,,,"(formula, data, by = NULL, units = NULL,
+                                probs = c(0.1, 0.5, 0.9), B = 199L, seed = 1,
+                                scores = c(""wmw"", ""logrank1"", ""logrank2""),
+                                method = c(""npmle"", ""kde""))"
+export,agri_rankings,,,"(formula, data, block,
+                          direction = c(""higher_is_better"", ""lower_is_better""),
+                          ranked = FALSE, worth = TRUE)"
+export,agri_np_forest,,,"(object, bootstrap = NULL, B = 499L, level = 0.95, seed = 1,
+                           cluster = NULL, by_factor = TRUE, include_intercept = FALSE,
+                           palette = c(""color"", ""grey""),
+                           annotate_values = FALSE, digits = 2,
+                           order_by = c(""model"", ""effect""), ref_line = 0,
+                           caption = ""Reference level at zero; intervals show where the zero line is excluded."")"
+export,agri_np_levels,,,"(object, level = 0.95, B = 499L, seed = 1,
+                           bootstrap = NULL, cluster = NULL, fixed = list())"
+export,agri_theme,,,"(base_size = 14, legend_position = ""right"")"
+export,agri_save_figure,,,"(plot, file,
+                             layout = c(""custom"", ""column"", ""middle"", ""full""),
+                             width = NULL, height = NULL,
+                             units = c(""cm"", ""mm"", ""in""), dpi = 300, ...)"
+export,agri_equivalence,,,"(x, reference, lower=NULL, upper=NULL, factor=NULL,
+                             by=NULL, type=c(""equivalence"",""noninferiority"",""nonsuperiority""),
+                             alpha=.05, adjust=""holm"")"
+export,agri_factorial_pairs,,,"(x, factors=NULL, method=c(""auto"",""wilcoxon"",""artc""),
+                                 adjust=""holm"", scope=c(""global"",""direction"",""stratum""), level=.95)"
+export,agri_interaction,,,"(x, factors=NULL, B=NULL, seed=NULL, adjust=""holm"", level=.95)"
+export,agri_boot_interval,,,"(point, draws, level = .95,
+                               method = c(""percentile"", ""basic"", ""normal"", ""bca"", ""studentized""),
+                               jackknife = NULL, se = NULL, replicate_se = NULL,
+                               min_valid = .8)"
+export,agri_effect_bootstrap,,,"(x, C=NULL, estimand=c(""weighted"",""unweighted""),
+                                  B=1999L, level=.95, seed=1,
+                                  method=c(""percentile"",""basic"",""normal"",""simultaneous""),
+                                  parallel=FALSE, min_valid=.8, keep_replicates=FALSE)"
+export,agri_factorial_bootstrap,,,"(x,factors=NULL,estimand=c(""unweighted"",""weighted""),
+                                     scope=c(""global"",""direction"",""stratum""),
+                                     B=1999L,level=.95,seed=1,parallel=FALSE,
+                                     min_valid=.8,keep_replicates=FALSE)"
+export,agri_hierarchy_bootstrap,,,"(data, response, block, factors, B=1999L, level=.95, seed=1, parallel=FALSE, min_valid=.8, keep_replicates=FALSE)"
+export,agri_repeated_bootstrap,,,"(data, response, subject, time, between=NULL, B=1999L, level=.95, seed=1, parallel=FALSE, min_valid=.8, keep_replicates=FALSE)"
+export,agri_rankings_bootstrap,,,"(x, B=1999L, level=.95, seed=1, parallel=FALSE, min_valid=.8, keep_replicates=FALSE)"
+export,agri_multienv_bootstrap,,,"(data, response, environment, block, factors, scope=c(""observed"",""population""), B=1999L, level=.95, seed=1, parallel=FALSE, min_valid=.8, keep_replicates=FALSE)"
+export,agri_multivariate_bootstrap,,,"(data, responses, factors, block=NULL, simultaneous=FALSE, B=1999L, level=.95, seed=1, parallel=FALSE, min_valid=.8, keep_replicates=FALSE)"
+export,agri_tte_bootstrap,,,"(data, count, start, end, unit, by=NULL,
+                               B=1999L, level=.95, seed=1, parallel=FALSE,
+                               min_valid=.8, keep_replicates=FALSE)"
+export,agri_np_derivative_bootstrap,,,"(object, predictor=NULL, n=100L, fixed=list(), h=NULL,
+                                          B=1999L, level=.95, seed=1, cluster=NULL,
+                                          simultaneous=TRUE, parallel=FALSE, min_valid=.8,
+                                          keep_replicates=FALSE)"
+export,agri_np_optimum_set,,,"(object, newdata, objective=c(""max"",""min""),
+                                price_ratio=NULL, cost_predictor=NULL,
+                                B=1999L, level=.95, seed=1, cluster=NULL,
+                                parallel=FALSE, min_valid=.8, keep_replicates=FALSE)"
+export,agri_np_boot_impute,,,"(formula, data, newdata, method=""gam"", m=5L,
+                                 mice_method=""pmm"", B=999L, level=.95, seed=1,
+                                 parallel=FALSE, min_valid=.8, keep_replicates=FALSE)"
+export,agri_rank_linear,,,"(formula, data)"
+export,agri_np_nonlinear_quantile,,,"(formula,data,start,tau=.5)"
+export,agri_np_plateau,,,"(formula,data,model=c(""linear_plateau"",""quadratic_plateau""),weights=NULL,
+                            B=0L,level=.95,seed=1,min_valid=.8,n=100L)"
+export,agri_np_dose_growth,,,"(formula,data,model=c(""mitscherlich"",""emax"",""log_logistic"",""logistic"",""gompertz"",""richards""),
+                                weights=NULL,B=0L,level=.95,seed=1,min_valid=.8,n=100L)"
+export,agri_np_group_curves,,,"(object,predictor,group,fixed=list(),n=50L,B=0L,level=.95,seed=1,min_valid=.8)"
+export,agri_np_surface_candidates,,,"(object,predictors,fixed=list(),support=c(""observed"",""hull""),n=40L,
+                                       objective=c(""max"",""min""),price_ratios=NULL,B=0L,level=.95,seed=1,min_valid=.8)"
+export,agri_reg_correlated,,,"(formula,data,correlation=c(""continuous_ar1"",""spatial_exponential""),
+                                group=NULL,coordinates,method=c(""REML"",""ML""))"
+export,agri_dose_decision,,,"(object,doses=NULL,price_ratios=c(agronomic=0),n=201L)"
+export,agri_factorial_cld,,,"(x,method=c(""auto"",""wilcoxon"",""artc""),adjust=""holm"",
+                               scope=c(""global"",""direction"",""stratum""),alpha=.05)"
+export,agri_np_curve_cld,,,"(object,predictor,group,fixed=list(),n=50L,indices=NULL,
+                               B=1999L,level=.95,seed=1,min_valid=.8)"
+export,agri_cld_table,,,"(x,digits=2L,layout=c(""long"",""wide""),decimal_mark=""."")"
+export,agri_cld_plot,,,"(x,ylab=NULL)"
+export,agri_publication_table,,,"(data, caption="""", units=NULL, notes=character(),
+                                   digits=2L, decimal_mark=""."", p_digits=3L,
+                                   p_columns=intersect(c(""p_value"",""p_adjusted"",""p.value"",""p_boot"",""p_asymptotic""),names(data)),
+                                   metadata=list())"
+export,agri_descriptive_table,,,"(data,response,by=character(),unit=NULL,response_unit=NULL,
+                                   digits=2L,decimal_mark=""."")"
+export,agri_omnibus_table,,,"(x,digits=3L,decimal_mark=""."",p_digits=3L)"
+export,agri_comparison_table,,,"(x,layout=c(""long"",""wide""),digits=2L,decimal_mark=""."",p_digits=3L,response_unit=NULL)"
+export,agri_regression_table,,,"(x,what=c(""metrics"",""predictions"",""coefficients"",""curve"",""optimum"",""diagnostics""),
+                                  result=NULL,digits=3L,decimal_mark=""."",response_unit=NULL,predictor_unit=NULL)"
+export,agri_bootstrap_table,,,"(x,what=c(""intervals"",""summary"",""replications""),digits=3L,decimal_mark=""."")"
+export,agri_export_table,,,"(x,file,overwrite=FALSE)"
+export,agri_distribution_plot,,,"(data,response,group,facet=NULL,style=c(""box"",""violin"",""points""),response_unit=NULL,seed=1L)"
+export,agri_factorial_plot,,,"(x,response_unit=NULL,letters=c(""all"",""first"",""second"",""third"",""none""),connect=FALSE)"
+export,agri_effect_plot,,,"(data,label=""target"",reference=NULL,interval_label,estimate_unit=NULL,family=NULL,letters=NULL)"
+export,agri_regression_plot,,,"(x,predictor=NULL,group=NULL,observed=NULL,response=NULL,
+                                 predictor_unit=NULL,response_unit=NULL,interval_label=NULL,facet=FALSE)"
+export,agri_derivative_plot,,,"(x,predictor,predictor_unit=NULL,derivative_unit=NULL,interval_label=NULL)"
+export,agri_decision_plot,,,"(x,predictors,units=NULL,utility_unit=NULL,interval_label=NULL)"
+export,agri_bootstrap_plot,,,"(x,what=c(""status"",""sequence"",""distribution""),estimate=NULL,target=NULL,bins=30L)"
+export,agri_save_plot,,,"(plot,file,width=180,height=120,units=c(""mm"",""cm"",""in""),dpi=300,
+                           family=""sans"",background=""white"",overwrite=FALSE,save_object=TRUE)"
+S3,print.agri_design,print,agri_design,"(x, ...)"
+S3,summary.agri_design,summary,agri_design,"(object, ...)"
+S3,print.agri_rank_fit,print,agri_rank_fit,"(x, ...)"
+S3,summary.agri_rank_fit,summary,agri_rank_fit,"(object, ...)"
+S3,anova.agri_rank_fit,anova,agri_rank_fit,"(object, ...)"
+S3,plot.agri_rank_fit,plot,agri_rank_fit,"(x, ...)"
+S3,confint.agri_rank_fit,confint,agri_rank_fit,"(object, parm, level = 0.95, ...)"
+S3,print.agri_np_effect_test,print,agri_np_effect_test,"(x, ...)"
+S3,print.agri_np_shape_test,print,agri_np_shape_test,"(x, ...)"
+S3,print.agri_np_longitudinal_fit,print,agri_np_longitudinal_fit,"(x, ...)"
+S3,print.agri_np_multiresponse,print,agri_np_multiresponse,"(x, ...)"
+S3,print.agri_np_impute,print,agri_np_impute,"(x, ...)"
+S3,print.agri_np_optimum_economic,print,agri_np_optimum_economic,"(x, ...)"
+S3,print.agri_np_optimum_surface,print,agri_np_optimum_surface,"(x, ...)"
+S3,print.agri_np_reg_fit,print,agri_np_reg_fit,"(x, ...)"
+S3,summary.agri_np_reg_fit,summary,agri_np_reg_fit,"(object, ...)"
+S3,print.summary.agri_np_reg_fit,print,summary.agri_np_reg_fit,"(x, ...)"
+S3,predict.agri_np_reg_fit,predict,agri_np_reg_fit,"(object, newdata = NULL, ...)"
+S3,update.agri_np_reg_fit,update,agri_np_reg_fit,"(object, formula = NULL, ...)"
+S3,print.agri_np_significance,print,agri_np_significance,"(x, ...)"
+S3,plot.agri_np_reg_fit,plot,agri_np_reg_fit,"(x, ...)"
+S3,print.agri_integer_optimum,print,agri_integer_optimum,"(x, ...)"
+S3,print.agri_integer_bootstrap,print,agri_integer_bootstrap,"(x, ...)"
+S3,print.agri_integer_confset,print,agri_integer_confset,"(x, ...)"
+S3,print.agri_multivariate_fit,print,agri_multivariate_fit,"(x, ...)"
+S3,summary.agri_multivariate_fit,summary,agri_multivariate_fit,"(object, ...)"
+S3,print.agri_np_simdiag,print,agri_np_simdiag,"(x, ...)"
+S3,plot.agri_np_simdiag,plot,agri_np_simdiag,"(x, type = c(""uniform_qq"", ""residual_predictor""), ...)"
+S3,print.agri_np_conformal,print,agri_np_conformal,"(x, ...)"
+S3,plot.agri_np_conformal,plot,agri_np_conformal,"(x, ...)"
+S3,print.agri_rankings,print,agri_rankings,"(x, ...)"
+S3,plot.agri_rankings,plot,agri_rankings,"(x, type = c(""items"", ""pairwise""), ...)"
+S3,print.agri_np_tte,print,agri_np_tte,"(x, ...)"
+S3,plot.agri_np_tte,plot,agri_np_tte,"(x, type = c(""cdf"", ""capacity""), ...)"
+S3,print.agri_np_quantile_curves,print,agri_np_quantile_curves,"(x, ...)"
+S3,plot.agri_np_quantile_curves,plot,agri_np_quantile_curves,"(x, type = c(""fan"", ""spread""), ...)"
+S3,print.agri_np_block_effects,print,agri_np_block_effects,"(x, ...)"
+S3,plot.agri_np_block_effects,plot,agri_np_block_effects,"(x, ...)"
+S3,print.agri_np_optimum_test,print,agri_np_optimum_test,"(x, ...)"
+S3,plot.agri_np_optimum_test,plot,agri_np_optimum_test,"(x, type = c(""curve"", ""distribution""), ...)"
+S3,print.agri_np_sizer,print,agri_np_sizer,"(x, ...)"
+S3,summary.agri_np_sizer,summary,agri_np_sizer,"(object, ...)"
+S3,plot.agri_np_sizer,plot,agri_np_sizer,"(x, type = c(""map"", ""stability""), ...)"
+S3,coef.agri_np_reg_fit,coef,agri_np_reg_fit,"(object, ...)"
+S3,confint.agri_np_reg_fit,confint,agri_np_reg_fit,"(object, parm = NULL, level = 0.95,
+                                    method = c(""auto"", ""backend"", ""bootstrap""),
+                                    B = 999L, seed = 1, ...)"
+S3,fitted.agri_np_reg_fit,fitted,agri_np_reg_fit,"(object, ...)"
+S3,residuals.agri_np_reg_fit,residuals,agri_np_reg_fit,"(object, ...)"
+S3,plot.agri_np_bootstrap,plot,agri_np_bootstrap,"(x, ...)"
+S3,plot.agri_np_compare,plot,agri_np_compare,"(x, ...)"
+S3,plot.agri_integer_bootstrap,plot,agri_integer_bootstrap,"(x, level = NULL, ...)"
+S3,plot.agri_integer_confset,plot,agri_integer_confset,"(x, ...)"
+S3,predict.agri_np_plateau,predict,agri_np_plateau,"(object,newdata=NULL,...)"
+S3,predict.agri_np_dose_growth,predict,agri_np_dose_growth,"(object,newdata=NULL,...)"

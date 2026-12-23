@@ -1,0 +1,1 @@
+Em R, executar devtools::load_all("."); testthat::test_file("tests/testthat/test-phase-05h.R"); devtools::test(). Executar R CMD build e R CMD check --as-cran no pacote-fonte gerado. Registrar sessionInfo(), resultados e falhas.

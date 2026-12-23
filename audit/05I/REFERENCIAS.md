@@ -1,0 +1,1 @@
+R parallel, RNGstreams: https://stat.ethz.ch/R-manual/R-patched/RHOME/library/parallel/html/RngStream.html. O mecanismo usa nextRNGStream, não nextRNGSubStream. A igualdade entre workers depende também do motor de ajuste e de sua determinística numérica.

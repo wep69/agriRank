@@ -1,0 +1,274 @@
+symbol,kind,generic,s3_class,signature,source
+agri_design,export,,,"(formula, data,
+                        design = c(""crd"", ""rcbd"", ""factorial"", ""split_plot"",
+                                   ""split_split"", ""strip_plot"", ""repeated"",
+                                   ""longitudinal"", ""multienv"", ""multivariate""),
+                        block = NULL, subject = NULL, within = NULL,
+                        whole_plot = NULL, subplot = NULL, subsubplot = NULL,
+                        strip_a = NULL, strip_b = NULL, environment = NULL,
+                        quantitative = NULL, id = NULL)",R/design.R
+validate_agri_design,export,,,"(x, error = TRUE)",R/design.R
+design_summary,export,,,(x),R/design.R
+agri_methods,export,,,(),R/design.R
+agri_rank,export,,,"(design, method = ""auto"", response = NULL,
+                      estimand = c(""relative_effect"", ""distribution"", ""location_shift""),
+                      B = 1999, seed = 1,
+                      missing_assumption = c(""unspecified"", ""MCAR"", ""MAR-sensitivity""), ...)",R/fit.R
+np_crd,export,,,"(formula, data, method = ""auto"", ...)",R/fit.R
+np_rcbd,export,,,"(formula, data, block, method = ""auto"", ...)",R/fit.R
+np_factorial,export,,,"(formula, data, block = NULL, method = ""auto"", ...)",R/fit.R
+np_splitplot,export,,,"(formula, data, block, whole_plot, subplot, method = ""auto"", ...)",R/fit.R
+np_repeated,export,,,"(formula, data, subject, within, block = NULL, method = ""auto"", ...)",R/fit.R
+agri_repeated,export,,,"(design, backend = c(""auto"", ""native_wild"", ""nparLD"", ""MANOVA.RM"", ""permuco""),
+                          B = 1999, iter = 4999, seed = 1,
+                          missing_assumption = c(""unspecified"", ""MCAR"", ""MAR-sensitivity""), ...)",R/repeated.R
+agri_missing_report,export,,,"(x, response = NULL, subject = NULL, within = NULL)",R/missing.R
+agri_missing_sensitivity,export,,,"(x, B = 999, seed = 1, statistic = ""ATS"")",R/repeated.R
+agri_effects,export,,,"(x, ci = FALSE, level = 0.95, B = if (ci) 999 else 0, seed = 1)",R/effects-contrasts.R
+agri_p,export,,,"(x, which = c(""primary"", ""parametric""))",R/omnibus-standardize.R
+agri_contrast,export,,,"(x, C, labels = NULL, B = NULL, seed = NULL, adjust = ""holm"", level = 0.95)",R/effects-contrasts.R
+agri_pairs,export,,,"(x, by = NULL, factor = NULL, method = c(""wilcoxon"", ""conover""), adjust = ""holm"", B = NULL, seed = NULL, level = 0.95, cld = FALSE, alpha = 0.05)",R/effects-contrasts.R
+agri_cld,export,,,"(x, method = c(""wilcoxon"", ""conover""), adjust = ""holm"", alpha = 0.05, ...)",R/effects-contrasts.R
+agri_sensitivity,export,,,"(x, methods = c(""primary"", ""ART"", ""permuco""), seed = 1, ...)",R/sensitivity-batch.R
+agri_batch,export,,,"(design, responses = NULL, method = ""auto"", adjust_across = c(""none"", ""BH"", ""holm""), ...)",R/sensitivity-batch.R
+agri_power,export,,,"(generator, analyzer, nsim = 1000, alpha = 0.05, seed = 1)",R/power-trend-ancova.R
+agri_trend,export,,,"(design, treatment = NULL, scores = NULL, B = 4999, seed = 1)",R/power-trend-ancova.R
+agri_ancova,export,,,"(formula, data, covariates, block = NULL, nperm = 4999, seed = 1, rank_response = TRUE, np = NULL, ...)",R/power-trend-ancova.R
+agri_multivariate,export,,,"(formula, data, subject = NULL, within = NULL, block = NULL,
+                              resampling = ""WildBS"", iter = 4999, seed = 1, ...)",R/multivariate-multienv.R
+agri_multienv,export,,,"(formula, data, environment, block = NULL, method = ""auto"",
+                          environment_interaction = TRUE, ...)",R/multivariate-multienv.R
+agri_plot,export,,,"(x, type = c(""data"", ""effects"", ""interaction"", ""missing"", ""contrasts""), ...)",R/plots.R
+agri_interactive,export,,,"(x, type = ""data"", ...)",R/plots.R
+agri_table,export,,,"(x, what = c(""omnibus"", ""effects"", ""pairs"", ""missing"",
+                                   ""metrics"", ""coefficients"", ""levels"",
+                                   ""predictions"", ""derivative"", ""optimum"",
+                                   ""integer_predictions"", ""integer_optimum"", ""integer_efficiency""),
+                       ..., format = c(""auto"", ""data.frame"", ""gt"", ""rtf""))",R/reports.R
+agri_report,export,,,"(x, file = NULL, format = c(""md"", ""qmd"", ""html"", ""docx"", ""pdf""), language = c(""en"", ""pt""), ...)",R/reports.R
+agri_dashboard,export,,,"(x, file = tempfile(""agriRank-dashboard-"", fileext = "".qmd""), language = ""en"")",R/reports.R
+export_results,export,,,"(x, file = ""agriRank-results.rds"")",R/reports.R
+simulate_agri,export,,,"(design = c(""crd"", ""rcbd"", ""factorial"", ""split_plot"", ""split_split"", ""strip_plot"", ""repeated"", ""repeated_missing"", ""multienv"", ""dose_response"", ""integer_density"", ""surface""), seed = 123,
+                          n = 6, missing_rate = 0.2)",R/simulate.R
+incomplete_wild_rank_test,export,,,"(design, response = NULL, B = 1999,
+                                      statistic = c(""ATS"", ""WTS"", ""MATS""),
+                                      weights = c(""rademacher"", ""mammen"", ""normal"", ""poisson""),
+                                      seed = 1, missing_assumption = c(""unspecified"", ""MCAR"", ""MAR-sensitivity""),
+                                      correction = TRUE, terms = NULL)",R/incomplete-wild.R
+agri_conover,export,,,"(x, by = NULL, factor = NULL, adjust = ""holm"", cld = FALSE,
+                         alpha = 0.05)",R/effects-contrasts.R
+agri_np_regression,export,,,"(formula, data = NULL,
+                               method = c(""auto"", ""theil_sen"", ""siegel"", ""quantile"", ""loess"",
+                                          ""smoothing_spline"", ""kernel"", ""gam"", ""scam"", ""cobs"", ""isotonic"",
+                                          ""discrete_kernel"", ""unimodal_isotonic"", ""umbrella"", ""integer_grid"",
+                                          ""smooth_quantile""),
+                               tau = 0.5,
+                               family = stats::gaussian(),
+                               shape = c(""none"", ""increasing"", ""decreasing"", ""convex"", ""concave"",
+                                         ""increasing_convex"", ""increasing_concave"",
+                                         ""decreasing_convex"", ""decreasing_concave""),
+                               block = NULL, block_effect = c(""fixed"", ""shrunk""),
+                               spatial = c(""none"", ""smooth_xy"", ""row_col""),
+                               coords = NULL,
+                               weights = NULL,
+                               na_action = c(""fail"", ""complete""),
+                               span = 0.75, degree = 2L, k = 10L,
+                               gam_structure = c(""additive"", ""tensor"", ""varying""),
+                               kernel_regtype = c(""ll"", ""lc""),
+                               bwmethod = ""cv.aic"",
+                               predictor_support = c(""continuous"", ""observed_integer"", ""integer_range"", ""custom_integer""),
+                               integer_predictor = NULL,
+                               integer_range = NULL,
+                               integer_values = NULL,
+                               integer_kernel = c(""wangvanryzin"", ""liracine""),
+                               integer_base_method = c(""gam"", ""scam"", ""kernel"", ""quantile"", ""loess"", ""smoothing_spline"", ""cobs""),
+                               ...)",R/regression.R
+agri_np_predict,export,,,"(object, newdata = NULL,
+                            interval = c(""none"", ""confidence"", ""prediction""),
+                            level = 0.95, scope = NULL,
+                            extrapolation = c(""warn"", ""error"", ""allow""),
+                            extrapolation_tol = 0.1, ...)",R/regression.R
+agri_np_diagnostics,export,,,"(object, cv = FALSE, kfold = 5L, seed = 1,
+                                cv_scope = c(""within_block"", ""new_block""))",R/regression.R
+agri_np_compare,export,,,"(formula, data,
+                            methods = c(""smoothing_spline"", ""loess"", ""kernel"", ""gam""),
+                            block = NULL, kfold = 5L, seed = 1,
+                            metric = c(""RMSE"", ""MAE"", ""MedAE""),
+                            cv_scope = c(""within_block"", ""new_block""), ...)",R/regression.R
+agri_np_derivative,export,,,"(object, predictor = NULL, n = 200L, fixed = list(), h = NULL)",R/regression.R
+agri_np_optimum,export,,,"(object, predictor = NULL, objective = c(""max"", ""min""),
+                            n = 500L, fixed = list(), range = NULL)",R/regression.R
+agri_tidy,export,,,"(x, ...)",R/broom-methods.R
+agri_glance,export,,,"(x, ...)",R/broom-methods.R
+agri_augment,export,,,"(x, ...)",R/broom-methods.R
+agri_np_effect_test,export,,,"(object, terms = NULL, B = 999L, seed = 1,
+                                cluster = NULL,
+                                adjust = c(""holm"", ""none"", ""BH"", ""bonferroni"",
+                                           ""hochberg"", ""hommel"", ""BY""),
+                                parallel = FALSE)",R/regression-effect-test.R
+agri_np_shape_test,export,,,"(object, shape = NULL, free_method = ""gam"",
+                               B = 999L, seed = 1, cluster = NULL,
+                               parallel = FALSE)",R/regression-effect-test.R
+agri_np_longitudinal,export,,,"(formula, data, subject, time,
+                                 time_effect = c(""smooth"", ""varying""),
+                                 k = 10L, ...)",R/regression-longitudinal.R
+agri_np_multiresponse,export,,,"(formula, data, block = NULL,
+                                  objective = ""max"", B = 499L, level = 0.95,
+                                  seed = 1, n = 100L, method = ""gam"",
+                                  cluster = NULL, parallel = FALSE, ...)",R/regression-multiresponse.R
+agri_np_impute,export,,,"(formula, data, block = NULL, m = 5L, B = 199L,
+                           level = 0.95, seed = 1, n = 100L, method = ""gam"",
+                           mice_method = ""pmm"", parallel = FALSE, ...)",R/regression-impute.R
+agri_np_optimum_economic,export,,,"(object, price_ratio, by = NULL,
+                                     B = 999L, level = 0.95, seed = 1,
+                                     n = 200L, fixed = list(), range = NULL,
+                                     cluster = NULL,
+                                     adjust = c(""holm"", ""none"", ""BH"",
+                                                ""bonferroni"", ""hochberg"",
+                                                ""hommel"", ""BY""),
+                                     parallel = FALSE)",R/regression-optimum-economic.R
+agri_np_optimum_surface,export,,,"(object, predictors = NULL,
+                                    objective = c(""max"", ""min""),
+                                    B = 499L, level = 0.95, seed = 1,
+                                    n = 40L, fixed = list(), ranges = NULL,
+                                    cluster = NULL, parallel = FALSE)",R/regression-optimum-surface.R
+agri_np_bootstrap,export,,,"(object, newdata = NULL, predictor = NULL,
+                              B = 499L, level = 0.95, seed = 1,
+                              cluster = NULL, n = 200L, fixed = list(),
+                              target = c(""curve"", ""coefficients""),
+                              band = c(""pointwise"", ""simultaneous""),
+                              keep_replicates = FALSE, parallel = FALSE,
+                              ci_method = c(""percentile"", ""basic"", ""normal""),
+                              min_valid = NULL)",R/regression.R
+agri_np_plot,export,,,"(object, type = c(""fit"", ""residuals"", ""derivative"", ""surface"",
+                                          ""qq"", ""scale_location"", ""order"",
+                                          ""efficiency"", ""difference"", ""levels"", ""forest""),
+                         predictor = NULL, n = 200L, fixed = list(), interval = FALSE,
+                         group = NULL, surface_predictors = NULL, bootstrap = NULL,
+                         seed = 1, palette = c(""color"", ""grey""),
+                         x_unit = NULL, y_unit = NULL, ..., jitter = FALSE)",R/regression.R
+agri_np_interactive,export,,,"(object, type = c(""fit"", ""residuals"", ""derivative"", ""surface""), ...)",R/regression.R
+agri_np_significance,export,,,"(object, variables = NULL, joint = FALSE,
+                                 B = 399L,
+                                 boot_method = c(""wild-rademacher"", ""wild"", ""iid"", ""pairwise""),
+                                 boot_type = c(""II"", ""I""), pivot = TRUE,
+                                 seed = 42L, ...)",R/regression.R
+agri_np_specification,export,,,"(model, data = NULL, B = 399L,
+                                  distribution = c(""bootstrap"", ""asymptotic""),
+                                  boot_method = c(""wild-rademacher"", ""wild"", ""iid""),
+                                  pivot = TRUE, density_weighted = TRUE,
+                                  seed = 42L, ...)",R/regression.R
+agri_integer_predict,export,,,"(object, support = NULL, fixed = list(),
+                                 interval = c(""none"", ""confidence""), level = 0.95)",R/regression.R
+agri_integer_difference,export,,,"(object, order = 1L, fixed = list())",R/regression.R
+agri_integer_optimum,export,,,"(object, objective = c(""max"", ""min""),
+                                 fixed = list(), tolerance = sqrt(.Machine$double.eps))",R/regression.R
+agri_integer_efficiency,export,,,"(object, fixed = list())",R/regression.R
+agri_integer_threshold,export,,,"(object,
+                                   criterion = c(""fraction_of_maximum"", ""gain_from_baseline"", ""marginal_gain""),
+                                   value = 0.95, baseline = NULL, fixed = list())",R/regression.R
+agri_integer_bootstrap,export,,,"(object, objective = c(""max"", ""min""),
+                                   B = 499L, seed = 1, cluster = NULL,
+                                   fixed = list(), tolerance = sqrt(.Machine$double.eps))",R/regression.R
+agri_integer_confset,export,,,"(bootstrap, level = 0.95)",R/regression.R
+np_splitsplit,export,,,"(formula, data, block, whole_plot, subplot, subsubplot, method = ""auto"", ...)",R/fit.R
+np_stripplot,export,,,"(formula, data, block, strip_a, strip_b, method = ""auto"", ...)",R/fit.R
+agri_format_ci,export,,,"(estimate, lower, upper, digits = 2, sep = ""; "")",R/reports.R
+agri_np_curves,export,,,"(formula, data, methods = c(""smoothing_spline"", ""loess"", ""gam""),
+                           block = NULL, n = 200L, ...)",R/regression-plots.R
+agri_np_sizer,export,,,"(object, y = NULL, predictor = NULL, bandwidths = NULL,
+                          n_grid = 41L, derivative = 1L,
+                          reference_bandwidth = NULL)",R/regression-sizer.R
+agri_np_conformal,export,,,"(object, newdata = NULL, level = 0.95,
+                              split_by = NULL, scope = c(""within_block"", ""new_block""),
+                              prop = 0.5, seed = 1,
+                              n = 100L, fixed = list(), normalize = FALSE)",R/regression-conformal.R
+agri_np_simdiag,export,,,"(object, nsim = 250L, seed = 1,
+                            engine = c(""auto"", ""agriRank""))",R/regression-simdiag.R
+agri_np_coverage,export,,,"(object, data = NULL, ...)",R/regression-conformal.R
+agri_np_significant_slope,export,,,"(object, stability = 0.8, ...)",R/regression-sizer.R
+agri_np_optimum_test,export,,,"(object, by = NULL, objective = c(""max"", ""min""),
+                                 B = 999L, level = 0.95, seed = 1, n = 200L,
+                                 fixed = list(), range = NULL, cluster = NULL,
+                                 adjust = c(""holm"", ""none"", ""BH"", ""bonferroni"",
+                                            ""hochberg"", ""hommel"", ""BY""),
+                                 external = TRUE, parallel = FALSE)",R/regression-optimum-test.R
+agri_np_block_effects,export,,,"(object, compare = TRUE)",R/regression-block-effects.R
+agri_np_quantile_curves,export,,,"(formula, data = NULL,
+                                    quantiles = c(0.1, 0.25, 0.5, 0.75, 0.9),
+                                    block = NULL, block_effect = c(""fixed"", ""shrunk""),
+                                    k = 10L, n = 100L, fixed = list(),
+                                    gam_structure = c(""additive"", ""tensor"", ""varying""))",R/regression-quantile-curves.R
+agri_np_timetoevent,export,,,"(formula, data, by = NULL, units = NULL,
+                                probs = c(0.1, 0.5, 0.9), B = 199L, seed = 1,
+                                scores = c(""wmw"", ""logrank1"", ""logrank2""),
+                                method = c(""npmle"", ""kde""))",R/timetoevent.R
+agri_rankings,export,,,"(formula, data, block,
+                          direction = c(""higher_is_better"", ""lower_is_better""),
+                          ranked = FALSE, worth = TRUE)",R/rankings.R
+agri_np_forest,export,,,"(object, bootstrap = NULL, B = 499L, level = 0.95, seed = 1,
+                           cluster = NULL, by_factor = TRUE, include_intercept = FALSE,
+                           palette = c(""color"", ""grey""),
+                           annotate_values = FALSE, digits = 2,
+                           order_by = c(""model"", ""effect""), ref_line = 0,
+                           caption = ""Reference level at zero; intervals show where the zero line is excluded."")",R/regression-forest.R
+agri_np_levels,export,,,"(object, level = 0.95, B = 499L, seed = 1,
+                           bootstrap = NULL, cluster = NULL, fixed = list())",R/regression-levels.R
+agri_theme,export,,,"(base_size = 14, legend_position = ""right"")",R/graphics-theme.R
+agri_save_figure,export,,,"(plot, file,
+                             layout = c(""custom"", ""column"", ""middle"", ""full""),
+                             width = NULL, height = NULL,
+                             units = c(""cm"", ""mm"", ""in""), dpi = 300, ...)",R/graphics-theme.R
+print.agri_design,S3,print,agri_design,"(x, ...)",R/design.R
+summary.agri_design,S3,summary,agri_design,"(object, ...)",R/design.R
+print.agri_rank_fit,S3,print,agri_rank_fit,"(x, ...)",R/fit.R
+summary.agri_rank_fit,S3,summary,agri_rank_fit,"(object, ...)",R/fit.R
+anova.agri_rank_fit,S3,anova,agri_rank_fit,"(object, ...)",R/fit.R
+plot.agri_rank_fit,S3,plot,agri_rank_fit,"(x, ...)",R/plots.R
+confint.agri_rank_fit,S3,confint,agri_rank_fit,"(object, parm, level = 0.95, ...)",R/fit.R
+print.agri_np_effect_test,S3,print,agri_np_effect_test,"(x, ...)",R/regression-effect-test.R
+print.agri_np_shape_test,S3,print,agri_np_shape_test,"(x, ...)",R/regression-effect-test.R
+print.agri_np_longitudinal_fit,S3,print,agri_np_longitudinal_fit,"(x, ...)",R/regression-longitudinal.R
+print.agri_np_multiresponse,S3,print,agri_np_multiresponse,"(x, ...)",R/regression-multiresponse.R
+print.agri_np_impute,S3,print,agri_np_impute,"(x, ...)",R/regression-impute.R
+print.agri_np_optimum_economic,S3,print,agri_np_optimum_economic,"(x, ...)",R/regression-optimum-economic.R
+print.agri_np_optimum_surface,S3,print,agri_np_optimum_surface,"(x, ...)",R/regression-optimum-surface.R
+print.agri_np_reg_fit,S3,print,agri_np_reg_fit,"(x, ...)",R/regression.R
+summary.agri_np_reg_fit,S3,summary,agri_np_reg_fit,"(object, ...)",R/regression.R
+print.summary.agri_np_reg_fit,S3,print,summary.agri_np_reg_fit,"(x, ...)",R/regression.R
+predict.agri_np_reg_fit,S3,predict,agri_np_reg_fit,"(object, newdata = NULL, ...)",R/regression.R
+update.agri_np_reg_fit,S3,update,agri_np_reg_fit,"(object, formula = NULL, ...)",R/regression.R
+print.agri_np_significance,S3,print,agri_np_significance,"(x, ...)",R/regression.R
+plot.agri_np_reg_fit,S3,plot,agri_np_reg_fit,"(x, ...)",R/regression.R
+print.agri_integer_optimum,S3,print,agri_integer_optimum,"(x, ...)",R/regression.R
+print.agri_integer_bootstrap,S3,print,agri_integer_bootstrap,"(x, ...)",R/regression.R
+print.agri_integer_confset,S3,print,agri_integer_confset,"(x, ...)",R/regression.R
+print.agri_multivariate_fit,S3,print,agri_multivariate_fit,"(x, ...)",R/multivariate-multienv.R
+summary.agri_multivariate_fit,S3,summary,agri_multivariate_fit,"(object, ...)",R/multivariate-multienv.R
+print.agri_np_simdiag,S3,print,agri_np_simdiag,"(x, ...)",R/regression-simdiag.R
+plot.agri_np_simdiag,S3,plot,agri_np_simdiag,"(x, type = c(""uniform_qq"", ""residual_predictor""), ...)",R/regression-simdiag.R
+print.agri_np_conformal,S3,print,agri_np_conformal,"(x, ...)",R/regression-conformal.R
+plot.agri_np_conformal,S3,plot,agri_np_conformal,"(x, ...)",R/regression-conformal.R
+print.agri_rankings,S3,print,agri_rankings,"(x, ...)",R/rankings.R
+plot.agri_rankings,S3,plot,agri_rankings,"(x, type = c(""items"", ""pairwise""), ...)",R/rankings.R
+print.agri_np_tte,S3,print,agri_np_tte,"(x, ...)",R/timetoevent.R
+plot.agri_np_tte,S3,plot,agri_np_tte,"(x, type = c(""cdf"", ""capacity""), ...)",R/timetoevent.R
+print.agri_np_quantile_curves,S3,print,agri_np_quantile_curves,"(x, ...)",R/regression-quantile-curves.R
+plot.agri_np_quantile_curves,S3,plot,agri_np_quantile_curves,"(x, type = c(""fan"", ""spread""), ...)",R/regression-quantile-curves.R
+print.agri_np_block_effects,S3,print,agri_np_block_effects,"(x, ...)",R/regression-block-effects.R
+plot.agri_np_block_effects,S3,plot,agri_np_block_effects,"(x, ...)",R/regression-block-effects.R
+print.agri_np_optimum_test,S3,print,agri_np_optimum_test,"(x, ...)",R/regression-optimum-test.R
+plot.agri_np_optimum_test,S3,plot,agri_np_optimum_test,"(x, type = c(""curve"", ""distribution""), ...)",R/regression-optimum-test.R
+print.agri_np_sizer,S3,print,agri_np_sizer,"(x, ...)",R/regression-sizer.R
+summary.agri_np_sizer,S3,summary,agri_np_sizer,"(object, ...)",R/regression-sizer.R
+plot.agri_np_sizer,S3,plot,agri_np_sizer,"(x, type = c(""map"", ""stability""), ...)",R/regression-sizer.R
+coef.agri_np_reg_fit,S3,coef,agri_np_reg_fit,"(object, ...)",R/regression-extractors.R
+confint.agri_np_reg_fit,S3,confint,agri_np_reg_fit,"(object, parm = NULL, level = 0.95,
+                                    method = c(""auto"", ""backend"", ""bootstrap""),
+                                    B = 999L, seed = 1, ...)",R/regression-extractors.R
+fitted.agri_np_reg_fit,S3,fitted,agri_np_reg_fit,"(object, ...)",R/regression-extractors.R
+residuals.agri_np_reg_fit,S3,residuals,agri_np_reg_fit,"(object, ...)",R/regression-extractors.R
+plot.agri_np_bootstrap,S3,plot,agri_np_bootstrap,"(x, ...)",R/regression-plots.R
+plot.agri_np_compare,S3,plot,agri_np_compare,"(x, ...)",R/regression-plots.R
+plot.agri_integer_bootstrap,S3,plot,agri_integer_bootstrap,"(x, level = NULL, ...)",R/regression-plots.R
+plot.agri_integer_confset,S3,plot,agri_integer_confset,"(x, ...)",R/regression-plots.R

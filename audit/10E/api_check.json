@@ -1,0 +1,12 @@
+{
+  "stage": "10E",
+  "version": "0.23.0.9005",
+  "exports": 119,
+  "s3": 53,
+  "new_exports": [
+    "agri_derivative_plot"
+  ],
+  "removed": [],
+  "changed_prior_R_files": [],
+  "runtime": "not run; R unavailable"
+}

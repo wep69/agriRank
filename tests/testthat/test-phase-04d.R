@@ -1,0 +1,16 @@
+test_that("multiplicity counts undefined planned comparisons", {
+  expect_equal(.inference_adjust(c(.01,NA,.03),"holm"),c(.03,NA,.06))
+  expect_equal(.inference_adjust(c(.01,.03),"holm",c("a","b")),c(.01,.03))
+  expect_error(.inference_adjust(c(1.1),"holm"),"Invalid")
+})
+test_that("ART-C pairs retain conditional cells and one adjustment family", {
+  skip_if_not_installed("ARTool"); skip_if_not_installed("emmeans")
+  set.seed(21); d <- expand.grid(A=factor(c("a","b")),B=factor(c("x","y")),C=factor(c("i","j")),rep=1:6)
+  d$y <- rnorm(nrow(d))+as.numeric(d$A)*as.numeric(d$B)*as.numeric(d$C)
+  f <- np_factorial(y~A*B*C,d,method="ART")
+  z <- agri_pairs(f,factor="A",method="artc")
+  expect_equal(nrow(z),4L); expect_equal(z$p_adjusted,p.adjust(z$p_value,"holm"))
+  expect_setequal(z$group1,"a"); expect_setequal(z$group2,"b")
+  expect_true(all(z$ci_method=="pointwise, unadjusted"))
+  expect_error(agri_pairs(f,factor="A",method="artc",adjust="invalid"),"adjustment")
+})

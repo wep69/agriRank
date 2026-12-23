@@ -1,0 +1,19 @@
+file,title,explicit_call_mentions,existing_html,pkgdown_listed,readme_listed,status
+directional-letters.Rmd,Directional letters for agricultural factorials,5,False,False,False,not rendered in this audit
+publication-figures.Rmd,Publication figures and export of scientific tables,11,False,False,False,not rendered in this audit
+publication-tables.Rmd,Publication tables: numeric results and editorial presentation,9,False,False,False,not rendered in this audit
+v01-design-crd-rcbd.Rmd,"Design Foundations, CRD, and RCBD",13,True,True,False,not rendered in this audit
+v02-effects-conover-factorials.Rmd,"Effects, Conover, Contrasts, and Factorial Inference",13,True,True,False,not rendered in this audit
+v03-hierarchical-designs-trends-ancova-power.Rmd,"Hierarchical Plot Designs, Trends, ANCOVA, and Power",15,True,True,False,not rendered in this audit
+v04-repeated-measures-and-missing-data.Rmd,Repeated Measures and Missing Longitudinal Data,12,True,True,False,not rendered in this audit
+v05-multivariate-multienvironment-batch-sensitivity.Rmd,"Multivariate, Multi-Environment, Batch, and Sensitivity Workflows",12,True,True,False,not rendered in this audit
+v06-nonparametric-regression.Rmd,Nonparametric and Shape-Aware Regression for Agronomic Gradients,18,True,True,False,not rendered in this audit
+v07-integer-support-regression.Rmd,Integer-Support Nonparametric Regression for Agronomy,13,True,True,False,not rendered in this audit
+v08-graphics-reporting-reproducibility.Rmd,"Graphics, Tables, Reports, and Reproducibility",21,True,True,False,not rendered in this audit
+v09-integrated-agronomic-case-study.Rmd,Integrated Agronomic Case Study: Design to Report,69,True,True,False,not rendered in this audit
+v10-theory-state-of-art-common-mistakes.Rmd,"Methodological Foundations, State of the Art, and Common Mistakes",39,True,True,False,not rendered in this audit
+v11-distribution-free-uncertainty-and-diagnostics.Rmd,Distribution-Free Uncertainty and Model Checking for Agronomic Regression,14,True,True,False,not rendered in this audit
+v12-optima-quantiles-and-block-structure.Rmd,"Optima, Quantiles, and How the Block Enters the Model",12,True,True,False,not rendered in this audit
+v13-time-to-event-and-ranking-data.Rmd,Time-to-Event and Ranking Data,6,True,True,False,not rendered in this audit
+v14-from-curve-to-decision.Rmd,From a Curve to a Decision,14,True,True,False,not rendered in this audit
+v15-testing-assumptions-and-difficult-data.Rmd,"Testing What a Model Assumes, and Data That Resist",15,True,True,False,not rendered in this audit

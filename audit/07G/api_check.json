@@ -1,0 +1,15 @@
+{
+  "version": "0.20.0.9007",
+  "exports": 99,
+  "preserved": 98,
+  "s3": 53,
+  "new_exports": [
+    "agri_np_dose_growth"
+  ],
+  "removed": [],
+  "removed_s3": [],
+  "changed": [],
+  "missing_definitions": [],
+  "missing_rd": [],
+  "runtime": "not run"
+}

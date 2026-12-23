@@ -1,0 +1,58 @@
+id,function,scenario,dependencies,execution
+EX001,agri_augment,linear growth,,not_run
+EX002,agri_glance,linear growth,,not_run
+EX003,agri_np_derivative_bootstrap,linear growth,,not_run
+EX004,agri_np_optimum_set,linear growth,,not_run
+EX005,agri_augment,interior optimum,,not_run
+EX006,agri_glance,interior optimum,,not_run
+EX007,agri_np_derivative_bootstrap,interior optimum,,not_run
+EX008,agri_np_optimum_set,interior optimum,,not_run
+EX009,agri_augment,saturating response,,not_run
+EX010,agri_glance,saturating response,,not_run
+EX011,agri_np_derivative_bootstrap,saturating response,,not_run
+EX012,agri_np_optimum_set,saturating response,,not_run
+EX013,agri_cld_plot,two-factor complete,ARTool;emmeans;multcompView,not_run
+EX014,agri_cld_table,two-factor complete,ARTool;emmeans;multcompView,not_run
+EX015,agri_factorial_plot,two-factor complete,ARTool;emmeans;multcompView,not_run
+EX016,agri_cld_plot,three-factor complete,ARTool;emmeans;multcompView,not_run
+EX017,agri_cld_table,three-factor complete,ARTool;emmeans;multcompView,not_run
+EX018,agri_factorial_plot,three-factor complete,ARTool;emmeans;multcompView,not_run
+EX019,agri_cld_plot,three-factor unbalanced,ARTool;emmeans;multcompView,not_run
+EX020,agri_cld_table,three-factor unbalanced,ARTool;emmeans;multcompView,not_run
+EX021,agri_factorial_plot,three-factor unbalanced,ARTool;emmeans;multcompView,not_run
+EX022,agri_np_forest,low conditional quantile,quantreg,not_run
+EX023,agri_np_levels,low conditional quantile,quantreg,not_run
+EX024,agri_np_curve_cld,small slope difference,mgcv;multcompView,not_run
+EX025,agri_rank_linear,clean response,Rfit,not_run
+EX026,agri_distribution_plot,continuous plots,,not_run
+EX027,agri_multivariate_bootstrap,concordant responses,,not_run
+EX028,agri_repeated_bootstrap,constant shift,,not_run
+EX029,agri_np_boot_impute,missing response MCAR example,mice,not_run
+EX030,agri_tte_bootstrap,ordinary censoring,,not_run
+EX031,agri_np_forest,median,quantreg,not_run
+EX032,agri_np_levels,median,quantreg,not_run
+EX033,agri_np_curve_cld,medium slope difference,mgcv;multcompView,not_run
+EX034,agri_rank_linear,single contaminated observation,Rfit,not_run
+EX035,agri_distribution_plot,skewed plots,,not_run
+EX036,agri_multivariate_bootstrap,inverse responses,,not_run
+EX037,agri_repeated_bootstrap,different trajectories,,not_run
+EX038,agri_np_boot_impute,missing dose MCAR example,mice,not_run
+EX039,agri_tte_bootstrap,early emergence,,not_run
+EX040,agri_np_forest,upper conditional quantile,quantreg,not_run
+EX041,agri_np_levels,upper conditional quantile,quantreg,not_run
+EX042,agri_np_curve_cld,large slope difference,mgcv;multcompView,not_run
+EX043,agri_rank_linear,categorical covariate,Rfit,not_run
+EX044,agri_distribution_plot,outlier plots,,not_run
+EX045,agri_multivariate_bootstrap,independent response noise,,not_run
+EX046,agri_repeated_bootstrap,heterogeneous subjects,,not_run
+EX047,agri_np_boot_impute,response missing by observed dose example,mice,not_run
+EX048,agri_tte_bootstrap,late emergence,,not_run
+EX049,agri_bootstrap_table,interval table,,not_run
+EX050,agri_bootstrap_table,replicate counts,,not_run
+EX051,agri_bootstrap_table,actual stored subject ledger,,not_run
+EX052,agri_effect_plot,relative effect illustrative,,not_run
+EX053,agri_effect_plot,yield difference illustrative,,not_run
+EX054,agri_effect_plot,separate families illustrative,,not_run
+EX055,agri_publication_table,small p value,,not_run
+EX056,agri_publication_table,units and decimals,,not_run
+EX057,agri_publication_table,Greek letters and missing result,,not_run

@@ -1,0 +1,12 @@
+{
+  "vignettes": 18,
+  "html_present": 15,
+  "missing_html": 3,
+  "previously_unlisted": 3,
+  "exports": 122,
+  "literal_vignette_call_coverage": 98,
+  "without_literal_call": 24,
+  "rd_alias_coverage": 122,
+  "rd_example_section_coverage": 121,
+  "readme_stale_entries": 18
+}

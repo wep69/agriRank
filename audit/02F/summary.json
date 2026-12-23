@@ -1,0 +1,15 @@
+{
+  "requirements": 49,
+  "status": {
+    "implemented_pending_R": 8,
+    "open": 40,
+    "partial_pending_R": 1
+  },
+  "priority": {
+    "P0": 26,
+    "P1": 23
+  },
+  "R_available": false,
+  "scientific_runtime_validated": false,
+  "statistical_source_unchanged": true
+}

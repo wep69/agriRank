@@ -1,0 +1,11 @@
+test_that("joint effect bootstrap preserves mixture identities and common draws", {
+ d <- data.frame(A=rep(c("a","b"),c(6,8)),y=c(1:6,3:10))
+ f <- structure(list(design=agri_design(y~A,d,"crd"),response="y",estimand="relative_effect"),class="agri_rank_fit")
+ a <- suppressWarnings(agri_effect_bootstrap(f,B=49,keep_replicates=TRUE))
+ u <- suppressWarnings(agri_effect_bootstrap(f,estimand="unweighted",B=49,keep_replicates=TRUE))
+ expect_equal(sum(a$estimate*c(6,8)/14),.5)
+ expect_equal(colMeans(attr(u,"replicates")),rep(.5,49))
+ q <- suppressWarnings(agri_effect_bootstrap(f,matrix(c(1,-1),1),B=49,method="simultaneous",keep_replicates=TRUE))
+ expect_equal(as.numeric(attr(q,"replicates")),as.numeric(matrix(c(1,-1),1)%*%attr(a,"replicates")))
+ expect_equal(q$B_valid,49L)
+})

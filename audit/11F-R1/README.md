@@ -1,0 +1,2 @@
+# Complementação documental
+57 casos sintéticos para 19 funções prioritárias. Execute `Rscript inst/tutorial/examples-11FR1.R results-examples` após instalar o pacote. B reduzido exclusivamente para demonstração. A distinção entre cenários e sua execução deve ser auditada; os outros 103 exports também precisam revisão semântica. Não se certifica o requisito global de três exemplos por função. As figuras ilustrativas não representam resultados reais.

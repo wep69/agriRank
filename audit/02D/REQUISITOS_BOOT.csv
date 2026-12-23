@@ -1,0 +1,13 @@
+id,priority,phase,requirement,module,acceptance
+B01,P0,05A-B,cluster/fixed/random target,Curve and integer,"unit, strata, duplicated IDs, target population explicit"
+B02,P0,05C,refit contract,all regression,"same formula, weights, backend options, support and prediction target"
+B03,P0,05D,convergence ledger,all modules,failure rates and reasons; no silent success conditioning
+B04,P1,05F,BCa and studentized,regular estimands,unit jackknife; valid replicate SE; reject degeneracy
+B05,P0,05G/06A-B,max-T and simultaneous IC,contrasts and curves,joint draws; FWER and coverage simulation
+B06,P0,05H/07A,null bootstrap,effect/shape tests,engine-specific nulo; nested formula and calibrated error
+B07,P1,05I,parallel RNG and MC precision,all modules,"serial/parallel identical; report effective B, MCSE"
+B08,P0,06D,repeated wild,incomplete repeated,published algorithm and missingness scenario comparison
+B09,P0,06J,nonregular optimum,integer/economic/surface,"ties, boundary, flat plateaus; coverage not frequency"
+B10,P0,06G/K,joint and MI,multiresponse/impute,shared indices and valid covariance; congenial imputation
+B11,P1,06C/E/F/H,design-specific resampling,split/rank/environment/survival,"whole units, censored pairs; no row fallback"
+B12,P1,09-10,report bootstrap metadata,tables/plots,"B valid, interval type, failures, target and family consistent"

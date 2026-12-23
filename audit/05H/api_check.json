@@ -1,0 +1,11 @@
+{
+  "phase": "05H",
+  "version": "0.18.0.9008",
+  "exports": 84,
+  "previous_exports_preserved": 84,
+  "new_exports": [],
+  "s3": 51,
+  "changed_previous_signatures": [],
+  "runtime": "R unavailable; not executed",
+  "missing_rd": []
+}

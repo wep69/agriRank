@@ -1,0 +1,12 @@
+{
+  "version": "0.20.0.9003",
+  "exports": 97,
+  "preserved": 95,
+  "s3": 51,
+  "new": [
+    "agri_np_nonlinear_quantile",
+    "agri_rank_linear"
+  ],
+  "changed": [],
+  "runtime": "not run"
+}

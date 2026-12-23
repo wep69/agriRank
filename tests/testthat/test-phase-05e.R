@@ -1,0 +1,11 @@
+test_that("central classical intervals preserve type-7 quantiles and bias correction", {
+  m <- rbind(1:5, c(2,4,6,8,10)); p <- c(2,5)
+  ci <- function(method) agriRank:::.agri_boot_ci(p,m,.8,method)
+  q <- ci("percentile")
+  expect_equal(q$lower, c(1.4,2.8)); expect_equal(q$upper,c(4.6,9.2))
+  expect_equal(ci("basic")$lower, 2*p-q$upper)
+  expect_equal(ci("normal")$lower, 2*p-rowMeans(m)-qnorm(.9)*apply(m,1,sd))
+  expect_equal(q$bias,c(1,1))
+  expect_equal(agriRank:::.agri_boot_ci(3,matrix(3,1,4))$lower,3)
+  expect_error(agriRank:::.agri_boot_ci(1,matrix(c(1,NA),1)),"finite")
+})

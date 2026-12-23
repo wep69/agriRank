@@ -1,0 +1,23 @@
+test_that("absent rows and explicit NAs trigger incomplete repeated routing", {
+  d <- expand.grid(time=factor(1:3), subject=1:8)
+  d$A <- factor(ifelse(d$subject <= 4, "a", "b")); d$y <- seq_len(nrow(d))
+  d <- d[-1,]; d$y[1] <- NA_real_
+  x <- agri_design(y~A*time,d,"repeated",subject=subject,within=time)
+  m <- agri_missing_report(x)
+  expect_equal(m$n_missing,1)
+  expect_equal(m$repeated$n_absent_rows,1)
+  expect_equal(m$repeated$n_missing_total,2)
+  expect_true(agriRank:::.agri_repeated_incomplete(x))
+  expect_error(agri_rank(x,method="nparLD"),"Incomplete repeated")
+  expect_error(agri_repeated(x,backend="permuco"),"all-available")
+  expect_error(incomplete_wild_rank_test(x,B=1.5),"positive integer")
+})
+test_that("direct native and longitudinal entry points reject unsupported structures", {
+  d <- expand.grid(time=1:3,subject=1:8); d$A <- factor(rep(1:2,each=12)); d$y <- seq_len(nrow(d))
+  x <- agri_design(y~A,d,"repeated",subject=subject,within=time)
+  expect_false(x$validation$ok)
+  x <- agri_design(y~A+time,d,"repeated",subject=subject,within=time)
+  expect_error(incomplete_wild_rank_test(x,B=199),"full crossed")
+  expect_error(agri_np_longitudinal(y~A*time,d,subject=subject,time=time),"additive bare predictors")
+  expect_error(agri_np_longitudinal(y~A,rbind(d,d[1,]),subject=subject,time=time),"Duplicate subject")
+})

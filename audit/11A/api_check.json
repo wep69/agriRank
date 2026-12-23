@@ -1,0 +1,17 @@
+{
+  "stage": "11A",
+  "version": "0.24.0.9001",
+  "exports": 122,
+  "s3": 53,
+  "new_exports": [
+    "agri_bootstrap_plot",
+    "agri_decision_plot",
+    "agri_derivative_plot",
+    "agri_save_plot"
+  ],
+  "removed": [],
+  "changed_prior_R_files": [
+    "R/globals.R"
+  ],
+  "runtime": "not run; R unavailable"
+}

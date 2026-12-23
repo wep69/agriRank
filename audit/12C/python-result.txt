@@ -1,0 +1,1 @@
+Pilot completed: 6 summary rows; independent Python implementation.

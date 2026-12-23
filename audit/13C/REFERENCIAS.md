@@ -1,0 +1,2 @@
+- Writing R Extensions: https://cran.r-project.org/doc/manuals/R-exts.html
+- r-lib/actions: https://r-lib.github.io/actions/

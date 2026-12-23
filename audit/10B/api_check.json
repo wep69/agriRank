@@ -1,0 +1,17 @@
+{
+  "stage": "10B",
+  "version": "0.23.0.9002",
+  "exports": 116,
+  "s3": 53,
+  "new_exports": [
+    "agri_distribution_plot",
+    "agri_export_table",
+    "agri_factorial_plot"
+  ],
+  "removed": [],
+  "changed": [],
+  "removed_s3": [],
+  "missing_definitions": [],
+  "missing_rd": [],
+  "runtime": "not run (R unavailable)"
+}

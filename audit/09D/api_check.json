@@ -1,0 +1,19 @@
+{
+  "stage": "09D",
+  "version": "0.22.0.9004",
+  "exports": 112,
+  "s3": 53,
+  "new_exports": [
+    "agri_comparison_table",
+    "agri_descriptive_table",
+    "agri_omnibus_table",
+    "agri_publication_table",
+    "agri_regression_table"
+  ],
+  "removed": [],
+  "changed": [],
+  "removed_s3": [],
+  "missing_definitions": [],
+  "missing_rd": [],
+  "runtime": "not run (R unavailable)"
+}

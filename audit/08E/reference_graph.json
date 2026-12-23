@@ -1,0 +1,88 @@
+{
+  "snapshots": [
+    {
+      "version": "0.21.0.9001",
+      "exports": 103,
+      "s3": 53,
+      "preserved": 103,
+      "new_exports": [],
+      "removed": [],
+      "removed_s3": [],
+      "changed": [],
+      "missing_definitions": [],
+      "missing_rd": [],
+      "runtime": "not run",
+      "files": 937
+    },
+    {
+      "version": "0.21.0.9002",
+      "exports": 104,
+      "s3": 53,
+      "preserved": 103,
+      "new_exports": [
+        "agri_factorial_cld"
+      ],
+      "removed": [],
+      "removed_s3": [],
+      "changed": [],
+      "missing_definitions": [],
+      "missing_rd": [],
+      "runtime": "not run",
+      "files": 943
+    },
+    {
+      "version": "0.21.0.9003",
+      "exports": 104,
+      "s3": 53,
+      "preserved": 103,
+      "new_exports": [
+        "agri_factorial_cld"
+      ],
+      "removed": [],
+      "removed_s3": [],
+      "changed": [],
+      "missing_definitions": [],
+      "missing_rd": [],
+      "runtime": "not run",
+      "files": 947
+    },
+    {
+      "version": "0.21.0.9004",
+      "exports": 105,
+      "s3": 53,
+      "preserved": 103,
+      "new_exports": [
+        "agri_factorial_cld",
+        "agri_np_curve_cld"
+      ],
+      "removed": [],
+      "removed_s3": [],
+      "changed": [],
+      "missing_definitions": [],
+      "missing_rd": [],
+      "runtime": "not run",
+      "files": 953
+    },
+    {
+      "version": "0.21.0.9005",
+      "exports": 107,
+      "s3": 53,
+      "preserved": 103,
+      "new_exports": [
+        "agri_cld_plot",
+        "agri_cld_table",
+        "agri_factorial_cld",
+        "agri_np_curve_cld"
+      ],
+      "removed": [],
+      "removed_s3": [],
+      "changed": [],
+      "missing_definitions": [],
+      "missing_rd": [],
+      "runtime": "not run",
+      "files": 965
+    }
+  ],
+  "independent_graph_reference_cases": 64,
+  "note": "Exhaustive graph coverage criterion only; no R execution or statistical calibration."
+}

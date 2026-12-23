@@ -1,0 +1,10 @@
+test_that("increasing dose curves recover noiseless references", {
+  d <- data.frame(x=rep(0:8,each=3)); d$y <- 2+8*d$x/(2+d$x)
+  z <- agri_np_dose_growth(y~x,d,model="emax")
+  expect_equal(predict(z,c(0,2,8)),c(2,6,8.4),tolerance=.005)
+  expect_error(predict(z,9),"support")
+  d$y <- 1+10*plogis(d$x-3)
+  z <- agri_np_dose_growth(y~x,d,model="logistic")
+  expect_equal(predict(z,3),6,tolerance=.005)
+  expect_error(agri_np_dose_growth(y~x,d,weights=0),"weights")
+})

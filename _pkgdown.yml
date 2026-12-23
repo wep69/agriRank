@@ -1,0 +1,156 @@
+url: https://wep69.github.io/agriRank/
+
+template:
+  bootstrap: 5
+
+reference:
+- title: Publication graphic export
+  contents: [agri_save_plot]
+
+- title: Bootstrap diagnostic figures
+  contents: [agri_bootstrap_plot]
+
+- title: Agronomic and economic decision figures
+  contents: [agri_decision_plot]
+
+- title: Derivative figures
+  contents: [agri_derivative_plot]
+
+- title: Stored regression curves
+  contents: [agri_regression_plot]
+
+- title: Effect and contrast figures
+  contents: [agri_effect_plot]
+
+- title: Factorial interaction figures
+  contents: [agri_factorial_plot]
+
+- title: Observed distributions
+  contents: [agri_distribution_plot]
+
+- title: Export publication tables
+  contents: [agri_export_table]
+
+- title: Publication tables
+  contents: [agri_publication_table, agri_descriptive_table, agri_omnibus_table, agri_comparison_table, agri_regression_table, agri_bootstrap_table]
+
+- title: Declare the design
+  desc: Every analysis starts from an explicit randomization structure.
+  contents: [agri_design, validate_agri_design, design_summary, simulate_agri]
+
+- title: Design-aware inference
+  contents: [agri_rank, agri_repeated, agri_multivariate, agri_multienv,
+             np_crd, np_rcbd, np_factorial, np_splitplot, np_splitsplit,
+             np_stripplot, np_repeated, incomplete_wild_rank_test]
+
+- title: Effects, comparisons and contrasts
+  contents: [agri_effects, agri_tte_bootstrap, agri_p, agri_pairs, agri_conover, agri_cld, agri_contrast, agri_effect_bootstrap, agri_multivariate_bootstrap, agri_multienv_bootstrap, agri_rankings_bootstrap, agri_repeated_bootstrap, agri_hierarchy_bootstrap, agri_factorial_bootstrap,
+             agri_equivalence, agri_factorial_pairs, agri_interaction, agri_factorial_cld, agri_cld_table, agri_cld_plot]
+
+- title: Regression for quantitative gradients
+  desc: >
+    Continuous smoothers, shape constraints and rank-robust slopes for
+    fertilizer rates, salinity, irrigation and other agronomic gradients.
+  contents: [agri_np_regression, agri_dose_decision, agri_rank_linear, agri_np_nonlinear_quantile, agri_np_plateau, agri_reg_correlated, agri_np_surface_candidates, agri_np_group_curves, agri_np_curve_cld, agri_np_dose_growth, agri_np_boot_impute, agri_np_optimum_set, agri_np_derivative_bootstrap, agri_np_predict, agri_np_plot,
+             agri_np_derivative, agri_np_optimum, agri_np_bootstrap, agri_boot_interval,
+             agri_np_compare, agri_np_diagnostics, agri_np_significance,
+             agri_np_specification, agri_np_interactive,
+             agri_np_extractors, agri_np_curves, agri_np_regression_plots,
+             agri_np_forest, agri_np_levels]
+
+- title: Distribution-free uncertainty and model checking
+  desc: >
+    Where the response is really changing, what interval covers the next plot,
+    and whether the fit describes the data, all without a distributional
+    assumption.
+  contents: [agri_np_sizer, agri_np_conformal, agri_np_simdiag,
+             agri_np_effect_test, agri_np_shape_test]
+
+- title: Data the cross-sectional module cannot hold
+  desc: >
+    Plots measured more than once, several responses to the same gradient, and
+    plots that were lost.
+  contents: [agri_np_longitudinal, agri_np_multiresponse, agri_np_impute]
+
+- title: From a curve to a recommendation
+  desc: >
+    What rate to recommend and with what interval, whether an optimum exists at
+    all, what the poor plots do rather than the average one, and how the
+    declared block enters the model.
+  contents: [agri_np_optimum_test, agri_np_optimum_economic,
+             agri_np_optimum_surface, agri_np_quantile_curves,
+             agri_np_block_effects]
+
+- title: When the datum is not a measurement
+  desc: >
+    Germination and emergence, counted inside intervals and censored at the end
+    of the trial, and on-farm trials in which the datum is an order rather than
+    a measurement.
+  contents: [agri_np_timetoevent, agri_rankings]
+
+- title: Integer decision support
+  desc: >
+    Treatments that can only take whole values, such as plants per hill,
+    irrigation events or sprays.
+  contents: [agri_integer_predict, agri_integer_optimum,
+             agri_integer_difference, agri_integer_threshold,
+             agri_integer_efficiency, agri_integer_bootstrap,
+             agri_integer_confset]
+
+- title: Missing data and sensitivity
+  contents: [agri_missing_report, agri_missing_sensitivity, agri_sensitivity,
+             agri_batch]
+
+- title: Trend, covariance and power
+  contents: [agri_trend, agri_ancova, agri_power]
+
+- title: Graphics, tables and reports
+  contents: [agri_plot, agri_interactive, agri_table, agri_dashboard,
+             agri_report, export_results, agri_methods,
+             agri_graphics, agri_format_ci, agri_broom]
+
+- title: Package and methods
+  contents: [agriRank-package, update.agri_np_reg_fit]
+
+- title: Example data
+  desc: Shared data sets used across the examples and vignettes.
+  contents: [agri_dose, agri_density, agri_surface]
+
+articles:
+- title: Designs
+  contents:
+  - v01-design-crd-rcbd
+  - v03-hierarchical-designs-trends-ancova-power
+  - v04-repeated-measures-and-missing-data
+  - v05-multivariate-multienvironment-batch-sensitivity
+- title: Effects and comparisons
+  contents:
+  - v02-effects-conover-factorials
+- title: Regression
+  contents:
+  - v06-nonparametric-regression
+  - v07-integer-support-regression
+  - v11-distribution-free-uncertainty-and-diagnostics
+  - v12-optima-quantiles-and-block-structure
+  - v14-from-curve-to-decision
+  - v15-testing-assumptions-and-difficult-data
+- title: Data that are not measurements
+  contents:
+  - v13-time-to-event-and-ranking-data
+- title: Reporting and background
+  contents:
+  - v08-graphics-reporting-reproducibility
+  - v09-integrated-agronomic-case-study
+  - v10-theory-state-of-art-common-mistakes
+- title: Recent scientific workflows
+  contents:
+  - directional-letters
+  - publication-figures
+  - publication-tables
+  - v19-estimandos-contrastes
+  - v20-bootstrap-fundamentos
+  - v21-bootstrap-dependencia
+  - v22-regressao-doses
+  - v23-regressao-dependente
+  - v24-decisoes-agronomicas
+  - v25-estudo-fatorial-publicacao

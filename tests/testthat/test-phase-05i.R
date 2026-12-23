@@ -1,0 +1,15 @@
+test_that("runner restores RNG and replicates deterministically", {
+  set.seed(901); old <- .Random.seed; kind <- RNGkind()
+  a <- .agri_boot_run(10,2,FALSE,function(b) c(b,stats::runif(3)))
+  expect_identical(.Random.seed,old); expect_identical(RNGkind(),kind)
+  expect_identical(a,.agri_boot_run(10,2,FALSE,function(b)c(b,stats::runif(3))))
+  expect_error(.agri_boot_run(10,NULL,TRUE,identity),"explicit seed")
+  expect_error(.agri_boot_run(10,1.5,FALSE,identity),"integer bootstrap seed")
+})
+test_that("future workers reproduce serial draws", {
+  skip_on_cran(); skip_if_not_installed("future"); skip_if_not_installed("future.apply")
+  old <- future::plan(); on.exit(future::plan(old),add=TRUE)
+  a <- .agri_boot_run(12,24,FALSE,function(b) stats::rnorm(4))
+  future::plan(future::multisession,workers=2)
+  expect_identical(a,.agri_boot_run(12,24,TRUE,function(b)stats::rnorm(4)))
+})

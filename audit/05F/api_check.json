@@ -1,0 +1,11 @@
+{
+  "exports": 84,
+  "previous_exports_preserved": 83,
+  "new_exports": [
+    "agri_boot_interval"
+  ],
+  "s3": 51,
+  "changed_signatures": [],
+  "missing_rd": [],
+  "runtime": "not executed"
+}

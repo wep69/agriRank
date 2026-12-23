@@ -1,0 +1,23 @@
+function_or_module,route,audit_target,planned_phase
+agri_effects,incomplete,ci/B/seed unused in ordinary path; revise estimand first,04/06A
+agri_pairs,partial,native max-T delegated; ordinary B not passed to .pair_effect; no paired CI,06A/08
+.pair_effect,native,independent two-sample percentile A only; internal helper,05/06A
+agri_contrast,delegated,native repeated max-T only,04/06A
+incomplete_wild_rank_test,native,"subject-level wild, experimental; validate effective B and reference oracle",06D
+.wild_contrast_maxT,native,audit shared draws and simultaneous calibration,05G/06D
+agri_repeated / agri_missing_sensitivity,delegated,native or backend; retain declared assumptions,06D
+agri_np_bootstrap,native,curve and coefficients; weights indexed; refit fidelity and conditional inference pending,05/06I
+agri_integer_bootstrap / agri_integer_confset,native,weights rejected; cluster relabel; set is probability mass not validated confidence coverage,06J
+agri_np_effect_test / agri_np_shape_test,native,wild residual null; weights missing from .np_refit_y and broad engine claim,05H/07A
+agri_np_multiresponse,native,shared rows; ... weights risk; joint failures and optimum p,06G
+agri_np_longitudinal,delegated,subject in fit; downstream cluster route; formula and new subject prediction,06D/07H
+agri_np_impute,delegated,audit pooling and within/between imputation uncertainty,06K
+agri_np_forest / agri_np_levels,delegated,consume curve/coefficient replicates; joint intervals,06I
+agri_np_optimum_economic / agri_np_optimum_surface / agri_np_optimum_test,delegated,optima from bootstrap curves; nonregular and boundary cases,06J
+agri_np_quantile_curves,review,joint quantile inference and crossing; verify backend-specific implementation,07B
+agri_np_significance / agri_np_specification,external,np backend bootstrap; preserve arguments and assumptions,07A
+agri_rankings,extension,rank stability bootstrap by complete ranking unit,06E
+agri_multienv / agri_multivariate,extension,target environments and shared response indices,06F/G
+agri_np_timetoevent,external permutation,compCDF delegated permutation; distinct from proposed bootstrap IC,06H
+agri_np_conformal,not bootstrap,split conformal; do not replace with bootstrap,07I
+agri_np_simdiag / agri_power,simulation,diagnostic/power simulation; distinguish from bootstrap inference,12C

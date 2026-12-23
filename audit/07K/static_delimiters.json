@@ -1,0 +1,13 @@
+{
+  "files": [
+    "regression-dose-growth.R",
+    "regression-group-curves.R",
+    "regression-surface-candidates.R",
+    "regression-correlated.R",
+    "regression-decision-grid.R",
+    "regression.R",
+    "regression-longitudinal.R"
+  ],
+  "test_files": 5,
+  "status": "balanced delimiters and strings; not R syntax parsing"
+}

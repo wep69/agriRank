@@ -1,0 +1,15 @@
+test_that("maximum statistics retain joint valid columns and family adjustment", {
+  z <- rbind(c(-1,2,NA,0,1),c(0,1,4,-2,1))
+  a <- suppressWarnings(.agri_maxT_summary(c(1,2),c(1,1),z,level=.8,null=c(0,0)))
+  expect_equal(a$B_valid,4L)
+  expect_equal(a$maxima,c(1,2,2,1))
+  expect_true(all(a$p_adjusted >= a$p_value))
+  expect_equal(a$p_adjusted,c(1,3/5))
+  expect_error(.agri_maxT_summary(c(1,2),c(1,0),z),"positive SE")
+})
+test_that("fixed maximum bands preserve stationary coordinates", {
+  d <- rbind(rep(2,5),c(1,2,3,4,5))
+  a <- .agri_fixed_max_band(c(2,3),d,.9)
+  expect_equal(a$lower[1],2); expect_equal(a$upper[1],2)
+  expect_error(.agri_fixed_max_band(c(1,3),d,.9),"zero-variance")
+})

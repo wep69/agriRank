@@ -1,0 +1,12 @@
+{
+  "phase": "06D",
+  "version": "0.19.0.9004",
+  "exports": 88,
+  "previous_exports_preserved": 87,
+  "new_exports": [
+    "agri_repeated_bootstrap"
+  ],
+  "s3": 51,
+  "changed_previous_signatures": [],
+  "runtime": "R unavailable; not executed"
+}

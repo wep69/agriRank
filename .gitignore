@@ -1,0 +1,27 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+.Rapp.history
+
+# build artifacts
+*.tar.gz
+*.tgz
+*.zip
+*.Rcheck/
+src/*.o
+src/*.so
+src/*.dll
+inst/doc/
+
+# calibration output, reproducible from the scripts
+inst/calibration/results/
+
+# testthat session artifacts
+tests/testthat/_problems/
+tests/testthat/testthat-problems.rds
+
+# OS
+.DS_Store
+Thumbs.db

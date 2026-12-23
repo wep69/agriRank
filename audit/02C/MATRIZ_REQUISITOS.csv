@@ -1,0 +1,10 @@
+id,origem,acao,fase,status
+R01,rankFD,alinhar mistura de referencia e hipotese,04,aberto
+R02,nparcomp,contrastes e IC simultaneos,04-06,aberto
+R03,ARTool,ART-C e diagnosticos,04-08,aberto
+R04,coin,randomizacao condicionada,03-04,aberto
+R05,permuco,estratos e variaveis de perturbacao,03,aberto
+R06,emmeans,escopo de multiplicidade,04-08,aberto
+R07,Piepho,grafo de pares e tres alfabetos,08,aberto
+R08,agriRank,proibir fallback independente indevido,03-04,aberto
+R09,agriRank,metadados de estimando e familia,09-10,aberto

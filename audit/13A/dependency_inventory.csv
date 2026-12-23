@@ -1,0 +1,53 @@
+package,declared,literal_files,examples
+ARTool,Suggests,28,R/engines.R; R/factorial-inference.R; R/fit.R; R/sensitivity-batch.R; man/agri_broom.Rd
+DHARMa,Suggests,1,R/regression-simdiag.R
+Iso,Suggests,6,R/regression.R; man/agri_density.Rd; man/agri_integer_optimum.Rd; man/agri_np_regression.Rd; tests/testthat/test-integer-regression.R
+MANOVA.RM,Suggests,11,R/engines.R; R/fit.R; R/multivariate-multienv.R; R/repeated.R; man/agri_multivariate.Rd
+PMCMRplus,Suggests,10,R/effects-contrasts.R; man/agri_cld.Rd; man/agri_conover.Rd; man/agri_pairs.Rd; tests/testthat/test-cld-conover.R
+PlackettLuce,Suggests,2,R/rankings.R; tests/testthat/test-author-report-0141.R
+R,Depends,0,
+Rfit,Suggests,3,R/regression-rank-linear.R; man/agri_rank_linear.Rd; vignettes/v22-regressao-doses.Rmd
+SiZer,Suggests,9,R/regression-sizer.R; man/agri_np_shape_test.Rd; man/agri_np_sizer.Rd; tests/testthat/test-regression-uncertainty.R; vignettes/v07-integer-support-regression.Rmd
+WRS2,Suggests,0,
+agriRank,standard/self,18,tests/testthat/test-bootstrap-hardening-0141.R; tests/testthat/test-phase-01d.R; tests/testthat/test-phase-03a.R; tests/testthat/test-phase-03b.R; tests/testthat/test-phase-03d.R
+agridat,Suggests,1,vignettes/v11-distribution-free-uncertainty-and-diagnostics.Rmd
+base,standard/self,3,R/design-structure.R; R/regression-optimum-surface.R; R/regression.R
+boot,review,1,man/agri_boot_interval.Rd
+broom,Suggests,2,R/broom-methods.R; tests/testthat/test-regression-waves-3-4.R
+cgam,Suggests,4,R/regression.R; man/agri_np_regression.Rd; tests/testthat/test-integer-regression.R; vignettes/v07-integer-support-regression.Rmd
+cobs,Suggests,2,R/regression.R; tests/testthat/test-coverage-stops-regression.R
+coin,Suggests,0,
+drcte,Suggests,5,R/timetoevent.R; man/agri_np_timetoevent.Rd; tests/testthat/test-timetoevent-rankings.R; vignettes/v09-integrated-agronomic-case-study.Rmd; vignettes/v13-time-to-event-and-ranking-data.Rmd
+emmeans,Suggests,7,R/factorial-inference.R; man/agri_factorial_pairs.Rd; man/agri_interaction.Rd; tests/testthat/test-phase-04d.R; tests/testthat/test-phase-04f.R
+flextable,Suggests,2,R/publication-export.R; tests/testthat/test-publication-09F.R
+future,Suggests,7,R/regression.R; R/utils.R; man/agri_np_bootstrap.Rd; tests/testthat/test-phase-05i.R; tests/testthat/test-phase-12B-properties.R
+future.apply,Suggests,4,R/utils.R; tests/testthat/test-phase-05i.R; tests/testthat/test-phase-12B-properties.R; tests/testthat/test-regression-waves-3-4.R
+ggplot2,Imports,47,R/cld-presentation.R; R/graphics-theme.R; R/plots.R; R/publication-bootstrap-plots.R; R/publication-curve-plots.R
+grDevices,Imports,4,R/graphics-theme.R; R/publication-save.R; R/regression-optimum-surface.R; R/regression-surface-candidates.R
+gt,Suggests,3,R/reports.R; man/agri_table.Rd; tests/testthat/test-regression-journal.R
+knitr,Suggests,25,vignettes/directional-letters.Rmd; vignettes/publication-figures.Rmd; vignettes/publication-tables.Rmd; vignettes/v01-design-crd-rcbd.Rmd; vignettes/v02-effects-conover-factorials.Rmd
+mblm,Suggests,8,R/regression.R; man/agri_np_bootstrap.Rd; man/agri_np_curves.Rd; man/agri_np_extractors.Rd; tests/testthat/test-api-contract-01b.R
+mgcv,Suggests,39,R/bootstrap-diagnostics.R; R/regression.R; man/agri_dose.Rd; man/agri_np_bootstrap.Rd; man/agri_np_compare.Rd
+mice,Suggests,6,R/agri-np-boot-impute.R; R/regression-impute.R; man/agri_np_boot_impute.Rd; man/agri_np_impute.Rd; tests/testthat/test-phase-06k.R
+multcompView,Suggests,19,R/cld-validation.R; R/effects-contrasts.R; man/agri_cld.Rd; man/agri_conover.Rd; man/agri_factorial_cld.Rd
+nlme,Suggests,4,R/regression-correlated.R; man/agri_reg_correlated.Rd; tests/testthat/test-phase-07j.R; vignettes/v23-regressao-dependente.Rmd
+np,Suggests,14,R/regression-effect-test.R; R/regression.R; man/agri_np_regression.Rd; man/agri_np_significance.Rd; man/agri_np_specification.Rd
+nparLD,Suggests,9,R/engines.R; R/fit.R; R/repeated.R; man/agri_repeated.Rd; man/np_repeated.Rd
+nparcomp,Suggests,0,
+npregfast,Suggests,3,R/regression-optimum-test.R; man/agri_np_optimum_test.Rd; vignettes/v12-optima-quantiles-and-block-structure.Rmd
+officer,Suggests,2,R/publication-export.R; tests/testthat/test-publication-09F.R
+openxlsx,Suggests,2,R/publication-export.R; tests/testthat/test-publication-09F.R
+parallel,Imports,1,R/utils.R
+permuco,Suggests,15,R/engines.R; R/fit.R; R/power-trend-ancova.R; R/repeated.R; R/sensitivity-batch.R
+permute,Suggests,0,
+plotly,Suggests,8,R/plots.R; R/regression.R; man/agri_interactive.Rd; man/agri_np_interactive.Rd; tests/testthat/test-public-workflows.R
+qgam,Suggests,4,R/regression-quantile-curves.R; R/regression.R; tests/testthat/test-regression-optimum-quantile-block.R; vignettes/v09-integrated-agronomic-case-study.Rmd
+quantreg,Suggests,15,R/regression-forest.R; R/regression-levels.R; R/regression-nonlinear-quantile.R; R/regression.R; man/agri_format_ci.Rd
+quarto,Suggests,0,
+rankFD,Suggests,11,R/engines.R; R/fit.R; man/agri_conover.Rd; man/agri_effects.Rd; man/agri_pairs.Rd
+rmarkdown,Suggests,27,R/reports.R; tests/testthat/test-coverage-targets.R; vignettes/directional-letters.Rmd; vignettes/publication-figures.Rmd; vignettes/publication-tables.Rmd
+scam,Suggests,7,R/regression.R; man/agri_np_shape_test.Rd; man/update.agri_np_reg_fit.Rd; tests/testthat/test-coverage-regression-methods.R; tests/testthat/test-coverage-stops-regression.R
+stats,Imports,69,R/bootstrap-advanced.R; R/bootstrap-intervals.R; R/bootstrap-maxT.R; R/bootstrap-structured.R; R/cld-factorial.R
+testthat,Suggests,0,
+tools,Imports,2,R/publication-export.R; R/publication-save.R
+utils,Imports,20,R/bootstrap-factorial.R; R/bootstrap-structured.R; R/cld-presentation.R; R/factorial-inference.R; R/globals.R

@@ -1,0 +1,13 @@
+id,priority,phase,requirement,module,acceptance
+G01,P0,07A,formula and weights,refit/CV,subset weights by row; preserve hierarchy and backend options
+G02,P0,07I,common assessment,CV,same held-out observations; failed folds visible; no leakage
+G03,P1,07B,rank and quantile engines,Theil-Sen/Siegel/quantreg,"ties, weights, quantile-specific loss and inference"
+G04,P1,07C-D,smoothers,LOESS/spline/kernel/GAM/SCAM,"support, shape, basis and convergence diagnostics"
+G05,P1,07E,dose and plateau adapters,"linear/quadratic plateau, Mitscherlich, Emax, LL","synthetic parameter recovery, bounds and identifiability"
+G06,P1,07E,growth adapters,logistic/Gompertz/Richards,"biological constraints, time and asymptote recovery"
+G07,P0,06I/07B,joint quantile curves,fan,"weights, common draws, crossing diagnostics, bands not quantile range"
+G08,P1,07F-G,factor quantitative and surface,interaction,"conditional curves, shared covariance, supported joint domain"
+G09,P0,07H-I,longitudinal and spatial,subject/field,"dependence, group holdout, no random row leakage"
+G10,P0,07J,decision inference,optimum/ED/threshold,"ties, plateau, boundary, prices, coverage and admissible support"
+G11,P1,07I,prediction intervals,conformal,"exchangeability unit, independent calibration, coverage target"
+G12,P1,09-10,result contract,tables and figures,"units, estimand, uncertainty type, diagnostic flags and shared numeric source"

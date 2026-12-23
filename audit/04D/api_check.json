@@ -1,0 +1,12 @@
+{
+  "removed_exports": [],
+  "added_exports": [],
+  "removed_s3": [],
+  "added_s3": [],
+  "changed_formals": [],
+  "missing_rd": [],
+  "missing_export_definitions": [],
+  "pass": true,
+  "approved_additions": [],
+  "pass_backward_compatibility_static": true
+}

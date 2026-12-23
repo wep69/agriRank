@@ -1,0 +1,18 @@
+{
+  "version": "0.20.0.9010",
+  "exports": 102,
+  "preserved": 98,
+  "s3": 53,
+  "new_exports": [
+    "agri_np_dose_growth",
+    "agri_np_group_curves",
+    "agri_np_surface_candidates",
+    "agri_reg_correlated"
+  ],
+  "removed": [],
+  "removed_s3": [],
+  "changed": [],
+  "missing_definitions": [],
+  "missing_rd": [],
+  "runtime": "not run"
+}
