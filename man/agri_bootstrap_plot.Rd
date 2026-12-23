@@ -15,7 +15,9 @@ agri_bootstrap_plot(x, what = c("status", "sequence", "distribution"),
 \description{Displays recorded computational outcomes, warnings and descriptive distributions without inferring convergence, coverage or significance. Nonfinite draws are counted and omitted only from display.}
 \value{An editable ggplot object; no statistical computation is repeated.}
 \examples{
-d <- data.frame(replicate=1:5,status=c("valid","valid","fit","valid","target"),warnings=c("","warning","","",""))
+d <- data.frame(replicate = 1:5,
+                status = c("valid", "valid", "fit", "valid", "target"),
+                warnings = c("", "warning", "", "", ""))
 agri_bootstrap_plot(d)
 agri_bootstrap_plot(d,"sequence")
 agri_bootstrap_plot(c(1,2,3,NA),"distribution",estimate=2,target="Illustrative response")

@@ -25,10 +25,12 @@ agri_np_boot_impute(formula, data, newdata, method = "gam", m = 5L,
 \examples{
 \donttest{
 if (requireNamespace("mice", quietly=TRUE)) {
- d <- data.frame(x=rep(1:8,each=3),y=rep(1:8,each=3))
- d$y[c(2,10)] <- NA
- agri_np_boot_impute(y~x,d,data.frame(x=2:7),
-   method="smoothing_spline",m=3,B=19)
+ set.seed(1)
+ d <- data.frame(x = seq(0, 10, length.out = 24))
+ d$y <- 2 + 0.5 * d$x + sin(d$x) + rnorm(24, sd = 0.2)
+ d$y[c(2, 10)] <- NA
+ agri_np_boot_impute(y ~ x, d, data.frame(x = 2:7),
+   method = "smoothing_spline", m = 3, B = 19)
 }
 }
 }

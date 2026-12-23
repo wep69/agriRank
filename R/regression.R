@@ -1688,6 +1688,7 @@ agri_np_bootstrap <- function(object, newdata = NULL, predictor = NULL,
   # terms are excluded from the target: under cluster resampling their meaning
   # changes with every draw of the blocks, so only the scientific coefficients
   # of the declared formula are resampled.
+  internal_grid <- FALSE
   if (identical(target, "coefficients")) {
     original_full <- stats::coef(object)
     block_terms <- .np_block_term_names(object)
@@ -1697,6 +1698,7 @@ agri_np_bootstrap <- function(object, newdata = NULL, predictor = NULL,
       .agri_stop("No scientific coefficient remains after removing the block adjustment terms from the bootstrap target.")
     newdata <- NULL
   } else {
+    internal_grid <- is.null(newdata)
     if (is.null(newdata)) newdata <- .np_prediction_grid(object, predictor = predictor, n = n, fixed = fixed)
     original <- agri_np_predict(object, newdata)
     if (is.matrix(original)) original <- original[, 1L]
@@ -1724,8 +1726,23 @@ agri_np_bootstrap <- function(object, newdata = NULL, predictor = NULL,
       stage <- "convergence"
       .agri_boot_check_refit(z)
       stage <- "target"
+      target_data <- newdata
+      if (internal_grid && length(object$block) &&
+          object$block[1L] %in% names(target_data)) {
+        # A cluster draw can omit the reference block level of the internal
+        # grid. Evaluate the refit at a block level it observed instead of
+        # discarding an otherwise valid replicate.
+        block_var <- object$block[1L]
+        if (is.factor(target_data[[block_var]])) {
+          observed <- levels(droplevels(z$data[[block_var]]))
+          if (!length(observed)) observed <- unique(as.character(z$data[[block_var]]))
+          target_data[[block_var]] <- factor(
+            rep(observed[1L], nrow(target_data)),
+            levels = levels(z$data[[block_var]]))
+        }
+      }
       pp <- if (identical(target, "coefficients")) stats::coef(z) else
-        agri_np_predict(z, newdata, extrapolation = "allow")
+        agri_np_predict(z, target_data, extrapolation = "allow")
       if (is.matrix(pp)) pp <- pp[, 1L]
       if (identical(target, "coefficients")) {
         if (length(block_terms) && !is.null(names(pp)))

@@ -33,17 +33,17 @@ agri_export_table <- function(x,file,overwrite=FALSE) {
     names(d) <- hdr; utils::write.csv(d,local['display'],row.names=FALSE,fileEncoding="UTF-8",na="NA")
     writeLines(enc2utf8(notes),local['notes'],useBytes=TRUE)
   } else if(ext=="html") {
-    row <- function(i) paste0("<tr>",paste0("<td>",.pub_html(unlist(d[i,,drop=FALSE],use.names=FALSE)),"</td>",collapse=""),"</tr>")
+    html_row <- function(i) paste0("<tr>",paste0("<td>",.pub_html(unlist(d[i,,drop=FALSE],use.names=FALSE)),"</td>",collapse=""),"</tr>")
     h <- c('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>agriRank</title>',
       '<style>body{font:16px system-ui,sans-serif;margin:2rem;color:#222}table{border-collapse:collapse;max-width:100%}caption{text-align:left;font-weight:bold;margin-bottom:.7em}th,td{padding:.4em .7em;text-align:left;border-bottom:1px solid #ddd}thead{border-top:2px solid #333;border-bottom:2px solid #333}tbody{border-bottom:2px solid #333}p{max-width:80ch}</style></head><body><table>',
       paste0("<caption>",.pub_html(m$caption),"</caption><thead><tr>",paste0("<th scope=\"col\">",.pub_html(hdr),"</th>",collapse=""),"</tr></thead><tbody>"),
-      vapply(seq_len(nrow(d)),row,character(1)),"</tbody></table>",paste0("<p>",.pub_html(notes[-1L]),"</p>"),"</body></html>")
+      vapply(seq_len(nrow(d)),html_row,character(1)),"</tbody></table>",paste0("<p>",.pub_html(notes[-1L]),"</p>"),"</body></html>")
     writeLines(enc2utf8(h),local['main'],useBytes=TRUE)
   } else if(ext=="tex") {
-    row <- function(z) paste0(paste(.pub_tex(z),collapse=" & ")," \\\\")
+    tex_row <- function(z) paste0(paste(.pub_tex(z),collapse=" & ")," \\\\")
     h <- c("% UTF-8 fragment; use XeLaTeX or LuaLaTeX with a Greek-capable font.","\\begin{table}[htbp]","\\centering",paste0("\\caption{",.pub_tex(m$caption),"}"),
-      paste0("\\begin{tabular}{",paste(rep("l",ncol(d)),collapse=""),"}"),"\\hline",row(hdr),"\\hline",
-      vapply(seq_len(nrow(d)),function(i) row(unlist(d[i,,drop=FALSE],use.names=FALSE)),character(1)),"\\hline","\\end{tabular}","\\par\\smallskip",paste0("\\par\\small ",.pub_tex(notes[-1L])),"\\end{table}")
+      paste0("\\begin{tabular}{",paste(rep("l",ncol(d)),collapse=""),"}"),"\\hline",tex_row(hdr),"\\hline",
+      vapply(seq_len(nrow(d)),function(i) tex_row(unlist(d[i,,drop=FALSE],use.names=FALSE)),character(1)),"\\hline","\\end{tabular}","\\par\\smallskip",paste0("\\par\\small ",.pub_tex(notes[-1L])),"\\end{table}")
     writeLines(enc2utf8(h),local['main'],useBytes=TRUE)
   } else if(ext=="xlsx") {
     names(d) <- hdr
