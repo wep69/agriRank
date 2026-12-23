@@ -19,7 +19,8 @@
 }
 \description{Subject bootstrap for complete repeated measurements.}
 \details{Resamples whole trajectories within between-subject groups. Requires unique subject IDs across groups, common occasions and independent subjects. Relative marginal effects compare all group-occasion cells. Incomplete data require the specialized incomplete wild engine under its own assumptions. No adjustment for outer blocks or spatial dependence.}
-\value{A list containing a table, replicate diagnostics, sampling scope, and optionally the full replicate matrix.}\n\examples{
+\value{A list containing a table, replicate diagnostics, sampling scope, and optionally the full replicate matrix.}
+\examples{
 d <- expand.grid(subject=1:8,time=1:3)
 d$group <- ifelse(d$subject<=4,"A","B")
 d$y <- d$subject+d$time

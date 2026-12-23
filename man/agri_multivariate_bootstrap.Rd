@@ -19,7 +19,8 @@
 }
 \description{Joint bootstrap of multivariate rank effects.}
 \details{All responses use the same source indices. Independent treatment cells or independent complete blocks only. Requires complete numeric responses and treatment grid. Returns covariance across all response-cell targets and optional simultaneous centered fixed-scale maximum-deviation intervals. Not a MANOVA omnibus test; no subject, spatial or nested adjustments.}
-\value{A list containing a table, replicate diagnostics, sampling scope, and optionally the full replicate matrix.}\n\examples{
+\value{A list containing a table, replicate diagnostics, sampling scope, and optionally the full replicate matrix.}
+\examples{
 d <- expand.grid(block=1:6,trt=c("A","B"))
 d$y <- seq_len(nrow(d)); d$z <- 2*d$y
 agri_multivariate_bootstrap(d,c("y","z"),"trt",block="block",B=19)

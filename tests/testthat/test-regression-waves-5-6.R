@@ -13,8 +13,9 @@
 }
 .w56_long <- function(seed = 31L) {
   set.seed(seed)
-  d <- expand.grid(N = seq(0, 200, 50), plot = factor(1:12), time = factor(1:3),
+  d <- expand.grid(plot = factor(1:12), time = factor(1:3),
                    KEEP.OUT.ATTRS = FALSE)
+  d$N <- rep(seq(0, 200, 50), length.out = 12)[as.integer(d$plot)]
   d$yield <- 3 + 0.03 * d$N - 0.00009 * d$N^2 +
     as.numeric(d$plot) * 0.15 + as.numeric(d$time) * 0.40 +
     stats::rnorm(nrow(d), 0, 0.25)

@@ -8,7 +8,7 @@ agri_save_plot <- function(plot,file,width=180,height=120,units=c("mm","cm","in"
   ext <- tolower(tools::file_ext(file)); if(!ext%in%c("pdf","svg","png","tif","tiff")) .agri_stop("Use PDF, SVG, PNG or TIFF.")
   if(!is.numeric(width)||!is.numeric(height)||length(width)!=1L||length(height)!=1L||any(!is.finite(c(width,height))|c(width,height)<=0)) .agri_stop("Positive finite dimensions required.")
   if(!is.numeric(dpi)||length(dpi)!=1L||!is.finite(dpi)||dpi<72||dpi>2400||dpi!=floor(dpi)) .agri_stop("dpi must be an integer from 72 to 2400.")
-  inches <- c(width,height)/switch(units,mm=25.4,cm=2.54,in=1)
+  inches <- c(width,height)/c(mm=25.4,cm=2.54,"in"=1)[units]
   if(any(inches>50)||(!ext%in%c("pdf","svg")&&prod(inches*dpi)>1e8)) .agri_stop("Requested dimensions exceed the safety limit.")
   if(!is.character(family)||length(family)!=1L||is.na(family)||!nzchar(family)||!is.character(background)||length(background)!=1L||is.na(background)) .agri_stop("Specify a font family and background colour.")
   if(!is.logical(overwrite)||length(overwrite)!=1L||is.na(overwrite)||!is.logical(save_object)||length(save_object)!=1L||is.na(save_object)) .agri_stop("overwrite and save_object must be logical scalars.")

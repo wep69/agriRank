@@ -20,7 +20,8 @@
 }
 \description{Equal-environment relative-effect bootstrap.}
 \details{Observed scope resamples complete independent blocks separately within fixed environments. Population scope resamples entire independent environment estimates, without a second resampling level; requires representative exchangeable environments with comparable sampling protocols. The estimand is the equal-weight average of within-environment relative effects, not a pooled rank or mixed-model genotype by environment interaction. No spatial adjustment.}
-\value{A list containing a table, replicate diagnostics, sampling scope, and optionally the full replicate matrix.}\n\examples{
+\value{A list containing a table, replicate diagnostics, sampling scope, and optionally the full replicate matrix.}
+\examples{
 d <- expand.grid(env=1:3,block=1:4,trt=c("A","B"))
 d$y <- d$env+d$block+as.numeric(d$trt)
 agri_multienv_bootstrap(d,"y","env","block","trt",B=19)

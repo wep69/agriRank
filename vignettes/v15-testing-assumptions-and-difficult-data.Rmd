@@ -208,7 +208,8 @@ output says so. Compare like with like before reading the p-value.
 # 6. Four harvests on the same plots
 
 ```{r long-data}
-lg <- expand.grid(N = seq(0, 200, 50), plot = factor(1:12), time = factor(1:3))
+lg <- expand.grid(plot = factor(1:12), time = factor(1:3))
+lg$N <- rep(seq(0, 200, 50), length.out = 12)[as.integer(lg$plot)]
 lg$yield <- 3 + 0.03 * lg$N - 0.00009 * lg$N^2 +
   as.numeric(lg$plot) * 0.15 + as.numeric(lg$time) * 0.40 +
   rnorm(nrow(lg), 0, 0.25)

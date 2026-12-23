@@ -2427,9 +2427,8 @@ agri_np_significance <- function(object, variables = NULL, joint = FALSE,
   bad <- setdiff(variables, vars_used)
   if (length(bad)) .agri_stop("Unknown predictor(s) for kernel significance test: ", paste(bad, collapse = ", "))
   index <- match(variables, vars_used)
-  z <- np::npsigtest(
+  np_args <- list(
     bws = object$bandwidth,
-    boot.num = as.integer(B),
     boot.method = boot_method,
     boot.type = boot_type,
     pivot = isTRUE(pivot),
@@ -2438,6 +2437,9 @@ agri_np_significance <- function(object, variables = NULL, joint = FALSE,
     random.seed = as.integer(seed),
     ...
   )
+  # np >= 0.80.3 renamed boot.num to B; keep older np releases usable.
+  np_args[[if ("B" %in% names(formals(np::npsigtest))) "B" else "boot.num"]] <- as.integer(B)
+  z <- do.call(np::npsigtest, np_args)
   attr(z, "agriRank_variables") <- variables
   attr(z, "agriRank_block_adjustment") <- object$block
   attr(z, "agriRank_note") <- paste(
@@ -2527,18 +2529,20 @@ agri_np_specification <- function(model, data = NULL, B = 399L,
   ydat <- as.numeric(model$y)
   if (nrow(xdat) != length(ydat))
     .agri_stop("Recovered predictor data and model response have different numbers of observations. Supply the exact model data after the model's missing-data handling.")
-  z <- np::npcmstest(
+  np_args <- list(
     model = model,
     xdat = xdat,
     ydat = ydat,
     distribution = distribution,
     boot.method = boot_method,
-    boot.num = as.integer(B),
     pivot = isTRUE(pivot),
     density.weighted = isTRUE(density_weighted),
     random.seed = as.integer(seed),
     ...
   )
+  # np >= 0.80.3 renamed boot.num to B; keep older np releases usable.
+  np_args[[if ("B" %in% names(formals(np::npcmstest))) "B" else "boot.num"]] <- as.integer(B)
+  z <- do.call(np::npcmstest, np_args)
   attr(z, "agriRank_note") <- paste(
     "A small p-value is evidence against the prespecified parametric functional form;",
     "it is not evidence that one particular nonparametric smoother is uniquely correct."
