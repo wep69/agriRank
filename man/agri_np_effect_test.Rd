@@ -76,18 +76,18 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
                             block = block, k = 5)
 
   # Example 1: both predictors tested, signs drawn once per block.
-  # B is small here for speed; use at least 999 for anything reported.
-  agri_np_effect_test(fit, B = 49, seed = 1)
+  # B is deliberately tiny here for speed; use at least 999 for anything reported.
+  agri_np_effect_test(fit, B = 9, seed = 1)
   # The statistic separates the two by three orders of magnitude even where the
   # p-values cannot, because five blocks allow only 32 sign patterns.
 
   # Example 2: one term only, and no multiplicity adjustment because the
   # contrast was chosen before seeing the data
-  agri_np_effect_test(fit, terms = N, B = 49, seed = 1, adjust = "none")
+  agri_np_effect_test(fit, terms = N, B = 9, seed = 1, adjust = "none")
 
   # Example 3: an engine with no coefficients at all, which the kernel-based
   # agri_np_significance() cannot test
   fs <- agri_np_regression(yield ~ N, d, method = "smoothing_spline")
-  agri_np_effect_test(fs, B = 49, seed = 1, cluster = NA)
+  agri_np_effect_test(fs, B = 9, seed = 1, cluster = NA)
 }
 }

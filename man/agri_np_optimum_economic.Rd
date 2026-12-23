@@ -98,16 +98,16 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
 
   # Example 2: the economic optimum at one price ratio. B is small here for
   # speed; use at least 999 for anything reported.
-  agri_np_optimum_economic(fit, price_ratio = 0.006, B = 99, seed = 1)
+  agri_np_optimum_economic(fit, price_ratio = 0.006, B = 19, seed = 1)
 
   # Example 3: prices move more than the resampling interval does. Read this as
   # the sensitivity analysis it is, not as four separate recommendations.
   agri_np_optimum_economic(fit, price_ratio = c(0.002, 0.006, 0.012),
-                           B = 99, seed = 1)
+                           B = 19, seed = 1)
 
   # Example 4: with price_ratio = 0 the function must return the agronomic
   # optimum. It is a check on the solver, not a recommendation.
-  agri_np_optimum_economic(fit, price_ratio = 0, B = 99, seed = 1)$optimum
+  agri_np_optimum_economic(fit, price_ratio = 0, B = 19, seed = 1)$optimum
 }
 }
 

@@ -54,12 +54,12 @@ if (requireNamespace("mgcv", quietly = TRUE) &&
   fit <- agri_np_regression(yield ~ N, d, method = "gam", block = block, k = 5)
 
   # Example 1: is the response compatible with rising and decelerating, which
-  # is what agronomy expects of a nutrient? B small here for speed.
-  agri_np_shape_test(fit, shape = "increasing_concave", B = 49, seed = 1)
+  # is what agronomy expects of a nutrient? B is tiny here for speed.
+  agri_np_shape_test(fit, shape = "increasing_concave", B = 9, seed = 1)
 
   # Example 2: a constraint the data should contradict, since the response
   # turns over inside the tested range
-  agri_np_shape_test(fit, shape = "increasing", B = 49, seed = 1)
+  agri_np_shape_test(fit, shape = "increasing", B = 9, seed = 1)
 
   # Example 3: read it beside the SiZer, which shows where the free fit changes
   # direction rather than summarising the whole curve in one number
