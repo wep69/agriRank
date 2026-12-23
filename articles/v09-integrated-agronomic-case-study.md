@@ -1192,7 +1192,7 @@ fit_var <- agri_np_regression(biomass ~ salinity + cultivar, base,
                               gam_structure = "varying")
 fit_var$formula_used
 #> biomass ~ cultivar + s(salinity, by = cultivar, k = 3) + block
-#> <environment: 0x556b9152cd70>
+#> <environment: 0x555e8b44bcf0>
 ```
 
 One smooth of salinity is now fitted per cultivar:
@@ -4021,7 +4021,7 @@ not a result; it is a summary of one realisation of the experiment.
 
 agri_np_diagnostics(npfit, cv = TRUE, seed = 1)$metrics
 #>    n     RMSE       MAE     MedAE         bias  Spearman
-#> 1 60 1.084035 0.8833927 0.8806807 2.842167e-15 0.8214748
+#> 1 60 1.084035 0.8833927 0.8806807 2.575734e-15 0.8214748
 ```
 
 ### 21.3 Table principles

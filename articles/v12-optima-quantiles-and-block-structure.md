@@ -235,7 +235,7 @@ fit2 <- agri_np_regression(yield ~ dose + cultivar, d2, method = "gam",
                            block = block, gam_structure = "varying")
 fit2$formula_used
 #> yield ~ cultivar + s(dose, by = cultivar, k = 7) + block
-#> <environment: 0x561649c90e40>
+#> <environment: 0x557d67404400>
 ```
 
 ``` r
@@ -326,6 +326,8 @@ q10 <- agri_np_regression(yield ~ dose, agri_dose, method = "smooth_quantile",
                           tau = 0.10, block = block)
 q50 <- agri_np_regression(yield ~ dose, agri_dose, method = "smooth_quantile",
                           tau = 0.50, block = block)
+#> Warning in newton(lsp = lsp, X = G$X, y = G$y, Eb = G$Eb, UrS = G$UrS, L = G$L,
+#> : Fitting terminated with step failure - check results carefully
 
 nd <- data.frame(dose = c(80, 160, 240),
                  block = factor("B3", levels = levels(agri_dose$block)))
@@ -371,8 +373,6 @@ qc <- agri_np_quantile_curves(yield ~ dose, d, block = block, n = 60)
 #> across 96 plots. The smooth borrows strength along the gradient, so the fit is
 #> not driven by those observations alone, but read that curve as indicative
 #> rather than as an estimate to quote.
-#> Warning in newton(lsp = lsp, X = G$X, y = G$y, Eb = G$Eb, UrS = G$UrS, L = G$L,
-#> : Fitting terminated with step failure - check results carefully
 #> Warning in newton(lsp = lsp, X = G$X, y = G$y, Eb = G$Eb, UrS = G$UrS, L = G$L,
 #> : Fitting terminated with step failure - check results carefully
 qc

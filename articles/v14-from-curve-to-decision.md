@@ -567,7 +567,7 @@ head(agri_tidy(fit, n = 8))
 #> 6    N 142.85714 5.883783
 agri_glance(fit)
 #>   method response  n n_omitted pseudo_r2 spearman_r2 effective_df      RMSE
-#> 1    gam    yield 50         0 0.9312705    0.906398      2.80715 0.2715656
+#> 1    gam    yield 50         0 0.9312705   0.9064459      2.80715 0.2715656
 #>        MAE block spatial
 #> 1 0.224531 block    none
 head(agri_augment(fit), 3)

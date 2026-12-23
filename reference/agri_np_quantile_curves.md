@@ -122,6 +122,7 @@ q10 <- agri_np_regression(yield ~ dose, agri_dose, method = "smooth_quantile",
                           tau = 0.10, block = block)
 q50 <- agri_np_regression(yield ~ dose, agri_dose, method = "smooth_quantile",
                           tau = 0.50, block = block)
+#> Warning: Fitting terminated with step failure - check results carefully
 nd <- data.frame(dose = c(80, 160, 240),
                  block = factor("B3", levels = levels(agri_dose$block)))
 data.frame(dose = nd$dose,
@@ -144,7 +145,6 @@ d <- do.call(rbind, lapply(1:12, function(b) {
 }))
 qc <- agri_np_quantile_curves(yield ~ dose, d, block = block, n = 40)
 #> Warning: The most extreme quantile leaves about 9.6 observations in its tail across 96 plots. The smooth borrows strength along the gradient, so the fit is not driven by those observations alone, but read that curve as indicative rather than as an estimate to quote.
-#> Warning: Fitting terminated with step failure - check results carefully
 #> Warning: Fitting terminated with step failure - check results carefully
 qc$summary
 #>   quantile fitted_min fitted_max    range   coverage coverage_strict

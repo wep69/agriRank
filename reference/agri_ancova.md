@@ -99,7 +99,7 @@ agri_ancova(yield~treatment,x,covariates=base,np=299)}
 #> 
 #> $formula
 #> .agri_rank_y ~ base + treatment
-#> <environment: 0x555ca4a1bc30>
+#> <environment: 0x55fc04bf03c8>
 #> 
 #> $covariates
 #> [1] "base"
@@ -150,7 +150,7 @@ agri_ancova(yield~treatment,x,covariates=base,np=299,rank_response=FALSE)}
 #> 
 #> $formula
 #> yield ~ base + treatment
-#> <environment: 0x555ca2c84270>
+#> <environment: 0x55fc0498f120>
 #> 
 #> $covariates
 #> [1] "base"
@@ -201,7 +201,7 @@ agri_ancova(yield~treatment,x,covariates=base,block=block,np=299)}
 #> 
 #> $formula
 #> .agri_rank_y ~ block + base + treatment
-#> <environment: 0x555ca3a68600>
+#> <environment: 0x55fc08c075d0>
 #> 
 #> $covariates
 #> [1] "base"

@@ -348,8 +348,8 @@ response undescribed, which is usually the part a reader wants.</p>
 <span><span class="co">#&gt; [1] "smoothing_spline"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $metrics</span></span>
-<span><span class="co">#&gt;    n      RMSE       MAE    MedAE         bias  Spearman</span></span>
-<span><span class="co">#&gt; 1 55 0.5869064 0.4823941 0.404772 -4.57554e-12 0.9120491</span></span>
+<span><span class="co">#&gt;    n      RMSE       MAE    MedAE          bias  Spearman</span></span>
+<span><span class="co">#&gt; 1 55 0.5869064 0.4823941 0.404772 -3.759595e-12 0.9120491</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $r2</span></span>
 <span><span class="co">#&gt;   pseudo_r2 cv_r2 spearman_r2 effective_df  n</span></span>
@@ -576,7 +576,7 @@ stronger claim than an unconstrained one, not a weaker one.</p>
 <span><span class="co">#&gt; Method: gam</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   n      RMSE       MAE     MedAE         bias  Spearman</span></span>
-<span><span class="co">#&gt;  60 0.4620908 0.3867066 0.3589656 3.819174e-15 0.9569325</span></span>
+<span><span class="co">#&gt;  60 0.4620908 0.3867066 0.3589656 4.737006e-16 0.9569325</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Backend summary:</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -1126,7 +1126,7 @@ differ:</p>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">gvar</span><span class="op">$</span><span class="va">formula_used</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span><span class="co">#&gt; yield ~ cultivar + s(dose, by = cultivar, k = 10)</span></span>
-<span><span class="co">#&gt; &lt;environment: 0x559e2363e428&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt; &lt;environment: 0x55b55cecdf38&gt;</span></span></code></pre></div>
 <div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/exists.html" class="external-link">exists</a></span><span class="op">(</span><span class="st">"gvar"</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="../reference/agri_np_plot.html">agri_np_plot</a></span><span class="op">(</span><span class="va">gvar</span>, predictor <span class="op">=</span> <span class="st">"dose"</span>, group <span class="op">=</span> <span class="st">"cultivar"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
@@ -1151,7 +1151,7 @@ adjusted levels reports a difference of exactly zero.</p>
 <span><span class="co">#&gt; 3 cultivar     C 18        8.310864     1.813687      7.838358    1.648439</span></span>
 <span><span class="co">#&gt;         fit    lower     upper</span></span>
 <span><span class="co">#&gt; 1  9.186416 8.818127  9.494539</span></span>
-<span><span class="co">#&gt; 2 10.066010 9.745423 10.369491</span></span>
+<span><span class="co">#&gt; 2 10.066010 9.745426 10.369491</span></span>
 <span><span class="co">#&gt; 3  8.301941 7.965778  8.590524</span></span></code></pre></div>
 <p><code><a href="../reference/agri_np_levels.html">agri_np_levels()</a></code> reports the response at each level of
 the qualitative predictor with a bootstrap interval, which is the
@@ -1312,8 +1312,8 @@ Longitudinal Data</em>.</p>
 <code class="sourceCode R"><span><span class="va">fit_report</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/agri_np_regression.html">agri_np_regression</a></span><span class="op">(</span><span class="va">yield</span> <span class="op">~</span> <span class="va">dose</span>, <span class="va">dose_data</span>,</span>
 <span>                                 method <span class="op">=</span> <span class="st">"smoothing_spline"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/agri_table.html">agri_table</a></span><span class="op">(</span><span class="va">fit_report</span>, <span class="st">"metrics"</span>, format <span class="op">=</span> <span class="st">"data.frame"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;    n      RMSE       MAE    MedAE         bias  Spearman</span></span>
-<span><span class="co">#&gt; 1 55 0.5869064 0.4823941 0.404772 -4.57554e-12 0.9120491</span></span></code></pre></div>
+<span><span class="co">#&gt;    n      RMSE       MAE    MedAE          bias  Spearman</span></span>
+<span><span class="co">#&gt; 1 55 0.5869064 0.4823941 0.404772 -3.759595e-12 0.9120491</span></span></code></pre></div>
 <div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/agri_table.html">agri_table</a></span><span class="op">(</span><span class="va">fit_report</span>, <span class="st">"derivative"</span>, n <span class="op">=</span> <span class="fl">40</span>, format <span class="op">=</span> <span class="st">"data.frame"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   predictor         x derivative</span></span>

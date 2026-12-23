@@ -75,7 +75,7 @@ if(requireNamespace("nlme",quietly=TRUE)) {
 #>  Formula: ~x + z | site 
 #>  Parameter estimate(s):
 #>        range       nugget 
-#> 7.461585e-01 4.103978e-08 
+#> 7.461585e-01 4.103935e-08 
 #> Degrees of freedom: 75 total; 70 residual
 #> Residual standard error: 1.194392 
 ```
