@@ -24,9 +24,13 @@ agri_factorial_plot <- function(x,response_unit=NULL,letters=c("all","first","se
   g <- g+ggplot2::geom_pointrange(ggplot2::aes(y=median,ymin=q1,ymax=q3),linewidth=.5,size=.45)+
     ggplot2::scale_x_continuous(breaks=seq_along(a),labels=a)+ggplot2::scale_colour_manual(values=.np_discrete_palette(length(b)))+
     ggplot2::scale_shape_manual(values=c(16,17,15,18,3,4,8,1)[seq_along(b)])+
-    ggplot2::scale_linetype_manual(values=c("solid","dashed","dotted","dotdash","longdash","twodash","1343","73")[seq_along(b)])+
     ggplot2::scale_y_continuous(expand=ggplot2::expansion(mult=c(.05,.24)))+
-    ggplot2::labs(x=vars[1L],y=.pub_axis(x$response,response_unit),colour=vars[2L],shape=vars[2L],linetype=vars[2L],caption=.pub_caption(paste("Median and interquartile range; observed points.",x$caption)))
+    ggplot2::labs(x=vars[1L],y=.pub_axis(x$response,response_unit),colour=vars[2L],shape=vars[2L],caption=.pub_caption(paste("Median and interquartile range; observed points.",x$caption)))
+  # Only map the linetype scale/label when connect = TRUE actually draws it;
+  # ggplot2 >= 4.0 warns about labels for aesthetics the plot never uses.
+  if(isTRUE(connect)) g <- g+
+    ggplot2::scale_linetype_manual(values=c("solid","dashed","dotted","dotdash","longdash","twodash","1343","73")[seq_along(b)])+
+    ggplot2::labs(linetype=vars[2L])
   if(letters!="none") g <- g+ggplot2::geom_text(ggplot2::aes(y=.y,label=.lab),colour="black",vjust=0,size=3,show.legend=FALSE)
   if(length(vars)==3L) g <- g+ggplot2::facet_wrap(~.facet,labeller=ggplot2::as_labeller(function(z) paste0(vars[3L]," = ",z)))
   g+.pub_plot_theme()

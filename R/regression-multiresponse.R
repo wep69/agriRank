@@ -134,7 +134,18 @@ agri_np_multiresponse <- function(formula, data, block = NULL,
     vapply(seq_along(resp),function(i) {
       f <- stats::as.formula(paste(resp[i], "~", rhs), env=environment(formula))
       z <- fit_one(f,db,draw$indices,...); .agri_boot_check_refit(z)
-      pred <- agri_np_predict(z,grid); if(is.matrix(pred)) pred <- pred[,1L]
+      # A cluster draw may omit the reference block level of the original grid;
+      # evaluate each refit at a block level it actually observed, keeping the
+      # predictor grid unchanged (an additive block shift changes the level,
+      # not the location of the optimum).
+      z_grid <- grid
+      if (!is.null(bnm)) {
+        observed <- levels(droplevels(z$data[[bnm]]))
+        if (!length(observed)) observed <- unique(as.character(z$data[[bnm]]))
+        z_grid[[bnm]] <- factor(rep(observed[1L], nrow(grid)),
+                                levels = levels(z$data[[bnm]]))
+      }
+      pred <- agri_np_predict(z,z_grid); if(is.matrix(pred)) pred <- pred[,1L]
       if(length(pred)!=length(xs) || any(!is.finite(pred))) .agri_stop("Non-finite or misaligned joint optimum prediction.")
       xs[.opt_index(as.numeric(pred),obj[i])]
     },numeric(1))

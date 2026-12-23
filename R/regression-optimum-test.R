@@ -341,6 +341,10 @@ print.agri_np_optimum_test <- function(x, ...) {
       cat("\n  ", nrow(x$contrasts), " comparisons are reported without any ",
           "multiplicity adjustment.\n  Set `adjust` unless the contrast was ",
           "chosen before seeing the data.\n", sep = "")
+    if (!identical(adj, "none"))
+      cat("\n  ", nrow(x$contrasts), " contrast(s) adjusted by ", adj,
+          "; p_value and p_adjusted stay NA because the tail index is descriptive.\n",
+          sep = "")
     fl <- attr(x$contrasts, "p_floor")
     if (!is.null(fl) && any(x$contrasts$p_value <= fl + 1e-12, na.rm = TRUE))
       cat("\n  A p_value equal to ", format(fl, digits = 3),

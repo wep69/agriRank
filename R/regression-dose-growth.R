@@ -30,7 +30,7 @@
   if(!any(ok)) .agri_stop("No converged dose-response profile.")
   fits <- fits[ok]; best <- fits[[which.min(vapply(fits,`[[`,numeric(1),"value"))]]; a <- eval(best$par)
   if(!is.finite(a$amplitude)||a$amplitude<=sqrt(.Machine$double.eps)*max(1,abs(a$baseline))) .agri_stop("Increasing response is not identified.")
-  list(baseline=a$baseline,amplitude=a$amplitude,shape=best$par,model=model,origin=origin,scale=scale,
+  list(baseline=a$baseline,amplitude=a$amplitude,shape=unname(as.numeric(best$par)),model=model,origin=origin,scale=scale,
        loss=a$loss,converged_starts=sum(ok),starts=length(ok),
        boundary=any(abs(best$par-lower)<1e-4|abs(best$par-upper)<1e-4))
 }

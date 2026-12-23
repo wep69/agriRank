@@ -129,10 +129,19 @@ test_that("trend and power objects integrate with table/report/export", {
   expect_true(file.exists(agri_report(pw, tempfile(fileext = ".md"), format = "md")))
 })
 
-test_that("unsupported generic confidence intervals fail explicitly", {
+test_that("confint returns supported intervals and refuses unsupported engines", {
   d <- simulate_agri("crd", seed = 1211)
   z <- np_crd(yield ~ treatment, d, method = "kruskal")
-  expect_error(confint(z), "not standardized")
+  ci <- confint(z)
+  expect_true(all(c("lower", "upper") %in% names(ci)))
+  expect_true(nrow(ci) == nrow(agri_effects(z)))
+  expect_true(all(is.finite(ci$lower) & is.finite(ci$upper)))
+
+  dr <- simulate_agri("repeated", seed = 1211, n = 4)
+  des <- agri_design(height ~ treatment * time, dr, design = "repeated",
+                     subject = subject, within = time)
+  zr <- agri_rank(des, method = "nparLD")
+  expect_error(confint(zr), "not standardized")
 })
 
 test_that("multi-environment main-effect-only injection and environment-specific blocks are explicit", {

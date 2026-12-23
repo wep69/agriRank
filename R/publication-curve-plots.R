@@ -58,11 +58,14 @@ agri_regression_plot <- function(x,predictor=NULL,group=NULL,observed=NULL,respo
     if(length(lev)>1L) facet <- TRUE
   }
   colors <- .np_discrete_palette(length(lev))
-  g <- g+ggplot2::scale_colour_manual(values=colors)+ggplot2::scale_fill_manual(values=colors)+
-    ggplot2::scale_shape_manual(values=c(16,17,15,18,3,4,8,1)[seq_along(lev)])+
+  g <- g+ggplot2::scale_colour_manual(values=colors)+
     ggplot2::scale_linetype_manual(values=c("solid","dashed","dotted","dotdash","longdash","twodash","1343","73")[seq_along(lev)])+
     ggplot2::scale_y_continuous(expand=ggplot2::expansion(mult=c(.05,.17)))+
-    ggplot2::labs(x=.pub_axis(predictor,predictor_unit),y=.pub_axis(response_name,response_unit),colour=group,fill=group,shape=group,linetype=group,subtitle=interval_label,caption=.pub_caption(cap))
+    ggplot2::labs(x=.pub_axis(predictor,predictor_unit),y=.pub_axis(response_name,response_unit),colour=group,linetype=group,subtitle=interval_label,caption=.pub_caption(cap))
+  # Add scale/label entries only for aesthetics this plot actually uses;
+  # ggplot2 >= 4.0 warns about labels for absent aesthetics.
+  if(has_band) g <- g+ggplot2::scale_fill_manual(values=colors)+ggplot2::labs(fill=group)
+  if(!is.null(observed)) g <- g+ggplot2::scale_shape_manual(values=c(16,17,15,18,3,4,8,1)[seq_along(lev)])+ggplot2::labs(shape=group)
   if(isTRUE(facet)&&length(lev)>1L) g <- g+ggplot2::facet_wrap(~.g)
   if(is.null(group)) g <- g+ggplot2::guides(colour="none",fill="none",shape="none",linetype="none")
   g+.pub_plot_theme()

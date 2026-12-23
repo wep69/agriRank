@@ -321,7 +321,10 @@
 
 .np_reference_value <- function(x) {
   if (is.numeric(x)) stats::median(x, na.rm = TRUE)
-  else if (is.factor(x)) levels(x)[1L]
+  else if (is.factor(x)) {
+    observed <- levels(droplevels(x))
+    if (length(observed)) observed[1L] else levels(x)[1L]
+  }
   else if (is.logical(x)) FALSE
   else {
     tab <- sort(table(x), decreasing = TRUE)
@@ -707,7 +710,7 @@ agri_np_regression <- function(formula, data = NULL,
 
   if ((!identical(fam$family,"gaussian") || !identical(fam$link,"identity")) &&
       !method %in% c("gam","scam","umbrella","integer_grid")) .agri_stop("Selected engine does not implement this family/link.")
-  if (method %in% c("quantile","smooth_quantile","cobs") &&
+  if (method %in% c("quantile","cobs") &&
       (!is.numeric(tau) || length(tau)!=1L || !is.finite(tau) || tau<=0 || tau>=1))
     .agri_stop("Supply a single tau strictly between zero and one; use agri_np_quantile_curves for several quantiles.")
   if(method %in% c("gam","scam","smooth_quantile") && (!is.numeric(k)||length(k)!=1L||!is.finite(k)||k!=floor(k)||k<3L)) .agri_stop("Basis dimension k must be an integer >= 3.")
@@ -856,7 +859,7 @@ agri_np_regression <- function(formula, data = NULL,
     # pinball loss, so nothing is assumed about the shape of the response
     # distribution, only about the smoothness of the curve.
     .require_pkg("qgam", "smooth quantile regression")
-    if (length(tau) != 1L)
+    if (!is.numeric(tau) || length(tau) != 1L)
       .agri_stop("`method = \"smooth_quantile\"` fits one quantile at a time. ",
                  "Give a single `tau`, or use `agri_np_quantile_curves()` for ",
                  "a set of quantiles.")
