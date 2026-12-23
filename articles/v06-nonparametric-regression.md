@@ -957,7 +957,7 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
   print(gvar$formula_used)
 }
 #> yield ~ cultivar + s(dose, by = cultivar, k = 10)
-#> <environment: 0x5613803c0d30>
+#> <environment: 0x5602e77492b0>
 ```
 
 ``` r

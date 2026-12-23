@@ -235,7 +235,7 @@ fit2 <- agri_np_regression(yield ~ dose + cultivar, d2, method = "gam",
                            block = block, gam_structure = "varying")
 fit2$formula_used
 #> yield ~ cultivar + s(dose, by = cultivar, k = 7) + block
-#> <environment: 0x564bd1d11a08>
+#> <environment: 0x5611c28e77f0>
 ```
 
 ``` r

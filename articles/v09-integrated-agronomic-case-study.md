@@ -1192,7 +1192,7 @@ fit_var <- agri_np_regression(biomass ~ salinity + cultivar, base,
                               gam_structure = "varying")
 fit_var$formula_used
 #> biomass ~ cultivar + s(salinity, by = cultivar, k = 3) + block
-#> <environment: 0x558d497c0c18>
+#> <environment: 0x562a79e6e190>
 ```
 
 One smooth of salinity is now fitted per cultivar:
