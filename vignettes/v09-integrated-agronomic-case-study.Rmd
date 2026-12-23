@@ -1476,10 +1476,10 @@ than a manual override, so it survives a rebuild.
 p <- agri_np_plot(npfit, points = TRUE)
 
 # One column, TIFF with LZW compression, as most agronomy journals require.
-agri_save_figure(p, "figure_2.tiff", width = "one_column", dpi = 600)
+agri_save_figure(p, "figure_2.tiff", layout = "column", dpi = 600)
 
 # The same figure as an editable vector for a thesis.
-agri_save_figure(p, "figure_2.pdf", width = "one_column")
+agri_save_figure(p, "figure_2.pdf", layout = "column")
 ```
 
 `agri_save_figure()` writes TIFF, PDF, SVG, EPS or PNG at preset journal widths
@@ -2123,7 +2123,7 @@ agri_np_significant_slope(agri_np_sizer(np), stability = 0.8)
 agri_np_optimum_test(np, B = 999, seed = 1)
 
 # 7. If the recommendation concerns a plot, give a conformal interval.
-cf <- agri_np_conformal(np, level = 0.90, seed = 1)
+cf <- agri_np_conformal(np, newdata = mydata, level = 0.90, seed = 1)
 agri_np_coverage(cf, data = mydata)
 
 # 8. Check the fit without assuming a distribution.

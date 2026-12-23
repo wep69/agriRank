@@ -325,22 +325,22 @@ An axis without its unit is not a finished figure.
 p_fit <- agri_np_plot(fit_ss, type = "fit")
 
 # One column, TIFF with LZW compression, as most agronomy journals require.
-agri_save_figure(p_fit, "figure_2.tiff", width = "one_column", dpi = 600)
+agri_save_figure(p_fit, "figure_2.tiff", layout = "column", dpi = 600)
 
 # The same figure as an editable vector, for a thesis or a revision.
-agri_save_figure(p_fit, "figure_2.pdf", width = "one_column")
+agri_save_figure(p_fit, "figure_2.pdf", layout = "column")
 
 # Full width, for a two-panel figure.
-agri_save_figure(p_fit, "figure_3.eps", width = "full")
+agri_save_figure(p_fit, "figure_3.eps", layout = "full")
 ```
 
 ## 9.1 The widths
 
-| `width` | Typical use |
-|---|---|
-| `"one_column"` | a single-column figure in a two-column journal |
-| `"middle"` | one and a half columns |
-| `"full"` | the full text width |
+| `layout` | Width | Typical use |
+|---|---|---|
+| `"column"` | 8.5 cm | a single-column figure in a two-column journal |
+| `"middle"` | 11.4 cm | one and a half columns |
+| `"full"` | 17.8 cm | the full text width |
 
 ## 9.2 Why the format matters
 
