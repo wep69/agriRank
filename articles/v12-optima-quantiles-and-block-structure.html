@@ -330,7 +330,7 @@ per cultivar, so the shapes may differ:</p>
 <span>                           block <span class="op">=</span> <span class="va">block</span>, gam_structure <span class="op">=</span> <span class="st">"varying"</span><span class="op">)</span></span>
 <span><span class="va">fit2</span><span class="op">$</span><span class="va">formula_used</span></span>
 <span><span class="co">#&gt; yield ~ cultivar + s(dose, by = cultivar, k = 7) + block</span></span>
-<span><span class="co">#&gt; &lt;environment: 0x557d67404400&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt; &lt;environment: 0x564bd1d11a08&gt;</span></span></code></pre></div>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ot2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/agri_np_optimum_test.html">agri_np_optimum_test</a></span><span class="op">(</span><span class="va">fit2</span>, by <span class="op">=</span> <span class="va">cultivar</span>, B <span class="op">=</span> <span class="fl">199</span>, seed <span class="op">=</span> <span class="fl">1</span>, n <span class="op">=</span> <span class="fl">120</span>,</span>
 <span>                            external <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"npregfast"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
@@ -412,8 +412,6 @@ grower meets in a bad year.</p>
 <span>                          tau <span class="op">=</span> <span class="fl">0.10</span>, block <span class="op">=</span> <span class="va">block</span><span class="op">)</span></span>
 <span><span class="va">q50</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/agri_np_regression.html">agri_np_regression</a></span><span class="op">(</span><span class="va">yield</span> <span class="op">~</span> <span class="va">dose</span>, <span class="va">agri_dose</span>, method <span class="op">=</span> <span class="st">"smooth_quantile"</span>,</span>
 <span>                          tau <span class="op">=</span> <span class="fl">0.50</span>, block <span class="op">=</span> <span class="va">block</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in newton(lsp = lsp, X = G$X, y = G$y, Eb = G$Eb, UrS = G$UrS, L = G$L,</span></span>
-<span><span class="co">#&gt; : Fitting terminated with step failure - check results carefully</span></span>
 <span></span>
 <span><span class="va">nd</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>dose <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">80</span>, <span class="fl">160</span>, <span class="fl">240</span><span class="op">)</span>,</span>
 <span>                 block <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="st">"B3"</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/levels.html" class="external-link">levels</a></span><span class="op">(</span><span class="va">agri_dose</span><span class="op">$</span><span class="va">block</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
@@ -453,6 +451,8 @@ observations in that tail, and a 40-plot trial does not have them.</p>
 <span><span class="co">#&gt; across 96 plots. The smooth borrows strength along the gradient, so the fit is</span></span>
 <span><span class="co">#&gt; not driven by those observations alone, but read that curve as indicative</span></span>
 <span><span class="co">#&gt; rather than as an estimate to quote.</span></span>
+<span><span class="co">#&gt; Warning in newton(lsp = lsp, X = G$X, y = G$y, Eb = G$Eb, UrS = G$UrS, L = G$L,</span></span>
+<span><span class="co">#&gt; : Fitting terminated with step failure - check results carefully</span></span>
 <span><span class="co">#&gt; Warning in newton(lsp = lsp, X = G$X, y = G$y, Eb = G$Eb, UrS = G$UrS, L = G$L,</span></span>
 <span><span class="co">#&gt; : Fitting terminated with step failure - check results carefully</span></span>
 <span><span class="va">qc</span></span>

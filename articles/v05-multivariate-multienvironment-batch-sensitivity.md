@@ -467,11 +467,11 @@ met_additive
 #>            effect statistic df    p_value       SS         F parametric P(>F)
 #> 1 .agri_env_block 0.8929787 14 0.42321161 3384.300 0.8929787       0.57185652
 #> 2        genotype 3.0978126  3 0.03751876 2515.800 3.0978126       0.03685246
-#> 3     environment 2.6662452  2 0.01300650 1443.543 2.6662452       0.08126221
+#> 3     environment 1.7582340  2 0.01850925  951.933 1.7582340       0.18479724
 #>   resampled P(>F)
 #> 1      0.42321161
 #> 2      0.03751876
-#> 3      0.01300650
+#> 3      0.01850925
 ```
 
 Dropping the interaction is a **scientific** decision that the genotype

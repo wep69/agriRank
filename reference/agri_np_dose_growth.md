@@ -447,7 +447,7 @@ d <- data.frame(x=rep(0:7,each=3))
 #> [1] 7
 #> 
 #> $profile$loss
-#> [1] 8.478813e-14
+#> [1] 8.47794e-14
 #> 
 #> $profile$converged_starts
 #> [1] 9

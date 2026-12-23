@@ -120,12 +120,12 @@ if (requireNamespace("permuco", quietly = TRUE)) agri_multienv(yield ~
 #>   Method: permuco permutation ANOVA on mid-ranks
 #>   Response: yield
 #>   Resampling replicates: 99
-#>            effect  statistic df    p_value        SS          F
-#> 1 .agri_env_block 0.45777198 17 0.94949495 2959.2500 0.45777198
-#> 2        genotype 6.26506742  3 0.01010101 7147.1111 6.26506742
-#> 3     environment 0.02393518  2 0.42424242   18.2033 0.02393518
-#>   parametric P(>F) resampled P(>F)
-#> 1      0.960519785      0.94949495
-#> 2      0.001055334      0.01010101
-#> 3      0.976359959      0.42424242
+#>            effect statistic df    p_value        SS         F parametric P(>F)
+#> 1 .agri_env_block 0.4577720 17 0.94949495 2959.2500 0.4577720      0.960519785
+#> 2        genotype 6.2650674  3 0.01010101 7147.1111 6.2650674      0.001055334
+#> 3     environment 0.1539879  2 0.34343434  117.1117 0.1539879      0.857679481
+#>   resampled P(>F)
+#> 1      0.94949495
+#> 2      0.01010101
+#> 3      0.34343434
 ```

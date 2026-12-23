@@ -343,8 +343,8 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
 #> agriRank nonparametric regression summary
 #> Method: gam
 #> 
-#>   n      RMSE       MAE     MedAE          bias  Spearman
-#>  40 0.1849693 0.1451067 0.1100682 -8.659714e-16 0.9534218
+#>   n      RMSE       MAE     MedAE         bias  Spearman
+#>  40 0.1849693 0.1451067 0.1100682 5.551115e-17 0.9534218
 #> 
 #> Backend summary:
 #> 
@@ -358,7 +358,7 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
 #>             Estimate Std. Error t value Pr(>|t|)    
 #> (Intercept)  4.22575    0.07412  57.010  < 2e-16 ***
 #> blockB2      0.04150    0.10483   0.396   0.6949    
-#> blockB3      0.34638    0.10483   3.304   0.0024 ** 
+#> blockB3      0.34637    0.10483   3.304   0.0024 ** 
 #> blockB4      0.68200    0.10483   6.506 2.87e-07 ***
 #> blockB5      0.71650    0.10483   6.835 1.14e-07 ***
 #> ---

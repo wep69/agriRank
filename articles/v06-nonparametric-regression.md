@@ -190,8 +190,8 @@ agri_np_diagnostics(fit_ss)
 #> [1] "smoothing_spline"
 #> 
 #> $metrics
-#>    n      RMSE       MAE    MedAE          bias  Spearman
-#> 1 55 0.5869064 0.4823941 0.404772 -3.759595e-12 0.9120491
+#>    n      RMSE       MAE    MedAE         bias  Spearman
+#> 1 55 0.5869064 0.4823941 0.404772 -4.57554e-12 0.9120491
 #> 
 #> $r2
 #>   pseudo_r2 cv_r2 spearman_r2 effective_df  n
@@ -433,7 +433,7 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
 #> Method: gam
 #> 
 #>   n      RMSE       MAE     MedAE         bias  Spearman
-#>  60 0.4620908 0.3867066 0.3589656 4.737006e-16 0.9569325
+#>  60 0.4620908 0.3867066 0.3589656 3.819174e-15 0.9569325
 #> 
 #> Backend summary:
 #> 
@@ -957,7 +957,7 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
   print(gvar$formula_used)
 }
 #> yield ~ cultivar + s(dose, by = cultivar, k = 10)
-#> <environment: 0x55b55cecdf38>
+#> <environment: 0x5613803c0d30>
 ```
 
 ``` r
@@ -988,7 +988,7 @@ if (exists("gfit")) print(agri_np_levels(gfit, B = 99, seed = 1))
 #> 3 cultivar     C 18        8.310864     1.813687      7.838358    1.648439
 #>         fit    lower     upper
 #> 1  9.186416 8.818127  9.494539
-#> 2 10.066010 9.745426 10.369491
+#> 2 10.066010 9.745423 10.369491
 #> 3  8.301941 7.965778  8.590524
 ```
 
@@ -1150,8 +1150,8 @@ Data*.
 fit_report <- agri_np_regression(yield ~ dose, dose_data,
                                  method = "smoothing_spline")
 agri_table(fit_report, "metrics", format = "data.frame")
-#>    n      RMSE       MAE    MedAE          bias  Spearman
-#> 1 55 0.5869064 0.4823941 0.404772 -3.759595e-12 0.9120491
+#>    n      RMSE       MAE    MedAE         bias  Spearman
+#> 1 55 0.5869064 0.4823941 0.404772 -4.57554e-12 0.9120491
 ```
 
 ``` r
