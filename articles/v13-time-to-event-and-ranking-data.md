@@ -1,9 +1,13 @@
 # Time-to-Event and Ranking Data
 
-**Non-measurement vignette** **Package:** `agriRank` **Version
-targeted:** `0.14.1` **Owns:** the two agronomic experiments whose datum
-is not a measurement. Germination counted inside intervals, and on-farm
-trials returning an order.
+**Non-measurement vignette** **Package:** `agriRank` **Original version
+targeted:** `0.14.1`
+
+**Legacy source.** Retained for reference; examples and methods must be
+revalidated against the installed development version. See the new
+guides v19–v25 for updated workflows. **Owns:** the two agronomic
+experiments whose datum is not a measurement. Germination counted inside
+intervals, and on-farm trials returning an order.
 
 ------------------------------------------------------------------------
 
@@ -180,7 +184,7 @@ tte
 #>           5.520      NA
 #>           3.987   4.222
 #> 
-#> `responded` is capacity, the share of the lot that ever responds.
+#> `responded` is the fraction observed responding by the end of follow-up.
 #> `*_responders` is speed among those that did respond and always exists.
 #> `*_lot` is measured on the whole lot and is NA when the lot never
 #> reaches that share: such a lot has no median time, and reporting one

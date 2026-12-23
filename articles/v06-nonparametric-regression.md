@@ -1,8 +1,12 @@
 # Nonparametric and Shape-Aware Regression for Agronomic Gradients
 
-**Regression vignette** **Package:** `agriRank` **Version targeted:**
-`0.14.1` **Owns:** fitting a curve to a quantitative agronomic gradient
-without assuming its functional form.
+**Regression vignette** **Package:** `agriRank` **Original version
+targeted:** `0.14.1`
+
+**Legacy source.** Retained for reference; examples and methods must be
+revalidated against the installed development version. See the new
+guides v19–v25 for updated workflows. **Owns:** fitting a curve to a
+quantitative agronomic gradient without assuming its functional form.
 
 ------------------------------------------------------------------------
 
@@ -186,8 +190,8 @@ agri_np_diagnostics(fit_ss)
 #> [1] "smoothing_spline"
 #> 
 #> $metrics
-#>    n      RMSE       MAE    MedAE          bias  Spearman
-#> 1 55 0.5869064 0.4823941 0.404772 -4.420222e-12 0.9120491
+#>    n      RMSE       MAE    MedAE         bias  Spearman
+#> 1 55 0.5869064 0.4823941 0.404772 -4.57554e-12 0.9120491
 #> 
 #> $r2
 #>   pseudo_r2 cv_r2 spearman_r2 effective_df  n
@@ -429,7 +433,7 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
 #> Method: gam
 #> 
 #>   n      RMSE       MAE     MedAE         bias  Spearman
-#>  60 0.4620908 0.3867066 0.3589656 1.125031e-15 0.9569325
+#>  60 0.4620908 0.3867066 0.3589656 3.819174e-15 0.9569325
 #> 
 #> Backend summary:
 #> 
@@ -574,7 +578,7 @@ if (requireNamespace("np", quietly = TRUE)) {
 #> 1 0.9540871    NA   0.9372274           NA 40
 #> 
 #> $residual_median
-#> [1] 0.05120071
+#> [1] 0.0512007
 #> 
 #> $residual_MAD
 #> [1] 0.3416752
@@ -600,7 +604,7 @@ if (requireNamespace("np", quietly = TRUE)) {
 #> Regression Data (40 observations, 2 variable(s)):
 #> 
 #>                   dose   cultivar
-#> Bandwidth(s): 24.47498 0.03045118
+#> Bandwidth(s): 24.47498 0.03045119
 #> 
 #> Regression Type: Local-Linear
 #> Bandwidth Selection Method: Expected Kullback-Leibler Cross-Validation
@@ -693,7 +697,7 @@ cmp <- do.call(rbind, lapply(c("smoothing_spline", "loess", "theil_sen"),
 cmp
 #>             engine pseudo_r2 cv_r2 edf
 #> 1 smoothing_spline     0.915 0.882 4.9
-#> 2            loess     0.913 0.863 4.4
+#> 2            loess     0.913    NA 4.4
 #> 3        theil_sen     0.666 0.596 2.0
 ```
 
@@ -726,12 +730,14 @@ agri_np_compare(
   kfold   = 5,
   metric  = "RMSE"
 )
-#>             method  n      RMSE       MAE     MedAE         bias  Spearman
-#> 1            loess 52 0.6831081 0.5557807 0.4636558  0.002671196 0.8263468
-#> 2 smoothing_spline 55 0.6886877 0.5576028 0.4776560 -0.022243076 0.8373016
-#>   selected_metric failures
-#> 1       0.6831081        0
-#> 2       0.6886877        0
+#> Warning: Some candidates have incomplete held-out predictions; their ranking
+#> metrics are unavailable. Inspect fold_diagnostics.
+#>             method  n      RMSE       MAE    MedAE        bias  Spearman
+#> 1 smoothing_spline 55 0.6886877 0.5576028 0.477656 -0.02224308 0.8373016
+#> 2            loess 52        NA        NA       NA          NA        NA
+#>   selected_metric failures  coverage eligible
+#> 1       0.6886877        0 1.0000000     TRUE
+#> 2              NA        2 0.9454545    FALSE
 ```
 
 ``` r
@@ -741,11 +747,11 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
                         block = block, kfold = 4))
 }
 #>   method  n      RMSE       MAE     MedAE         bias  Spearman
-#> 1    gam 60 0.5458867 0.4568858 0.4689659 -0.005611808 0.9398166
-#> 2 kernel 60 0.6414834 0.5123385 0.4662844  0.118146281 0.9125313
-#>   selected_metric failures
-#> 1       0.5458867        0
-#> 2       0.6414834        0
+#> 1    gam 60 0.5826947 0.4832419 0.4607699 -0.007178197 0.9247569
+#> 2 kernel 60 0.7049534 0.6047249 0.5718146  0.097082452 0.8935816
+#>   selected_metric failures coverage eligible
+#> 1       0.5826947        0        1     TRUE
+#> 2       0.7049534        0        1     TRUE
 ```
 
 ### 10.1 What this table is for, and what it is not
@@ -801,81 +807,13 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
 }
 #> Warning: B < 999 is a speed device for examples and vignettes; final inference
 #> needs B >= 999. Silence this note with options(agriRank.quiet_small_B = TRUE).
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
 #>           N block      fit    lower    upper
-#> 1  0.000000     1 6.460176 6.281419 6.858799
-#> 2  2.531646     1 6.609872 6.447308 6.920274
-#> 3  5.063291     1 6.759347 6.608996 6.991226
-#> 4  7.594937     1 6.908383 6.766983 7.104100
-#> 5 10.126582     1 7.056760 6.929951 7.223636
-#> 6 12.658228     1 7.204256 7.085322 7.344537
+#> 1  0.000000     1 6.460176 6.275154 7.901391
+#> 2  2.531646     1 6.609872 6.461334 8.056302
+#> 3  5.063291     1 6.759347 6.620685 8.188393
+#> 4  7.594937     1 6.908383 6.776628 8.324782
+#> 5 10.126582     1 7.056760 6.937116 8.465268
+#> 6 12.658228     1 7.204256 7.093813 8.622824
 ```
 
 ### 11.1 When you need one
@@ -905,169 +843,9 @@ if (exists("fit_gam")) {
                    mean_width = round(c(mean(pw$upper - pw$lower),
                                         mean(st$upper - st$lower)), 3)))
 }
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
 #>           band mean_width
-#> 1    pointwise      0.366
-#> 2 simultaneous      0.686
+#> 1    pointwise      1.435
+#> 2 simultaneous      2.845
 ```
 
 A pointwise band covers the curve at each single point with the stated
@@ -1179,7 +957,7 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
   print(gvar$formula_used)
 }
 #> yield ~ cultivar + s(dose, by = cultivar, k = 10)
-#> <environment: 0x55fd7d522b48>
+#> <environment: 0x559e2363e428>
 ```
 
 ``` r
@@ -1234,16 +1012,16 @@ if (exists("fit_kernel") && requireNamespace("np", quietly = TRUE)) {
 }
 #> 
 #> Kernel Regression Significance Test
-#> Type I Test with Rademacher Wild Bootstrap (99 replications, Pivot = TRUE, joint = FALSE)
+#> Type I Test with Rademacher Wild Bootstrap (99 requested replications, Pivot = TRUE, joint = FALSE)
 #> Explanatory variables tested for significance:
 #> cultivar (2)
 #> 
 #>                   dose   cultivar
-#> Bandwidth(s): 24.47498 0.03045118
+#> Bandwidth(s): 24.47498 0.03045119
 #> 
 #> Individual Significance Tests
 #> P Value: 
-#> cultivar < 2.22e-16 ***
+#> cultivar 0 (0 of 99) ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> 
@@ -1277,7 +1055,7 @@ if (requireNamespace("np", quietly = TRUE)) {
 #> Number of regressors: 1
 #> Rademacher Wild Bootstrap (99 replications)
 #> 
-#> Test Statistic 'Jn': 8.37002 P Value: < 2.22e-16 ***
+#> Test Statistic 'Jn': 8.37002 P Value: 0 (0 of 99) ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> Null of correct specification is rejected at the 0.1% level
@@ -1372,8 +1150,8 @@ Data*.
 fit_report <- agri_np_regression(yield ~ dose, dose_data,
                                  method = "smoothing_spline")
 agri_table(fit_report, "metrics", format = "data.frame")
-#>    n      RMSE       MAE    MedAE          bias  Spearman
-#> 1 55 0.5869064 0.4823941 0.404772 -4.420222e-12 0.9120491
+#>    n      RMSE       MAE    MedAE         bias  Spearman
+#> 1 55 0.5869064 0.4823941 0.404772 -4.57554e-12 0.9120491
 ```
 
 ``` r

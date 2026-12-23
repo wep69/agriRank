@@ -2,7 +2,10 @@
 
 Unified agronomic regression workflow containing strictly nonparametric
 smoothers, rank-robust estimators, conditional-quantile models, and
-modern semiparametric smoothers.
+modern semiparametric smoothers. Evaluated additional backend arguments
+are recorded in the fit. Only supported scalar controls can be replayed
+automatically; unknown row-dependent arguments require a dedicated
+adapter.
 
 ## Usage
 
@@ -277,6 +280,14 @@ doi:10.18637/jss.v089.i05.
 [`agri_np_compare`](https://wep69.github.io/agriRank/reference/agri_np_compare.md),
 [`agri_np_plot`](https://wep69.github.io/agriRank/reference/agri_np_plot.md)
 
+## Note
+
+Numeric nonfinite modeled values are treated by the declared missing-row
+policy. Negative weights, unsupported families, transformed responses
+and unsupported reconstructed formulas are rejected rather than silently
+changed. Multiple quantiles should be fit through the dedicated
+quantile-curves interface.
+
 ## Examples
 
 ``` r
@@ -333,7 +344,7 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
 #> Method: gam
 #> 
 #>   n      RMSE       MAE     MedAE         bias  Spearman
-#>  40 0.1849693 0.1451067 0.1100682 6.439268e-16 0.9534218
+#>  40 0.1849693 0.1451067 0.1100682 5.551115e-17 0.9534218
 #> 
 #> Backend summary:
 #> 
@@ -355,7 +366,7 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
 #> 
 #> Approximate significance of smooth terms:
 #>           edf Ref.df     F p-value    
-#> s(dose) 3.864  4.634 122.1  <2e-16 ***
+#> s(dose) 3.864  4.634 122.2  <2e-16 ***
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #> 

@@ -58,7 +58,8 @@ they answer different questions and can disagree:
 
   The same quantity computed from out-of-fold predictions. It does not
   improve through flexibility alone and is the honest index for
-  comparing engines. Only computed when `cv = TRUE`.
+  comparing engines. Only computed when `cv = TRUE` and all held-out
+  predictions are finite.
 
 - `spearman_r2`:
 
@@ -89,8 +90,8 @@ agri_np_diagnostics(f1)
 #> [1] "smoothing_spline"
 #> 
 #> $metrics
-#>    n      RMSE       MAE MedAE          bias  Spearman
-#> 1 40 0.3623191 0.3128471 0.279 -1.432245e-15 0.8511985
+#>    n      RMSE       MAE MedAE         bias  Spearman
+#> 1 40 0.3623191 0.3128471 0.279 1.343312e-15 0.8511985
 #> 
 #> $r2
 #>   pseudo_r2 cv_r2 spearman_r2 effective_df  n
@@ -182,8 +183,8 @@ agri_np_diagnostics(f3)
 #> [1] "isotonic"
 #> 
 #> $metrics
-#>    n      RMSE      MAE  MedAE         bias  Spearman
-#> 1 40 0.3522095 0.305075 0.2975 -8.21623e-16 0.8670088
+#>    n      RMSE      MAE  MedAE          bias  Spearman
+#> 1 40 0.3522095 0.305075 0.2975 -4.446686e-17 0.8670088
 #> 
 #> $r2
 #>   pseudo_r2 cv_r2 spearman_r2 effective_df  n

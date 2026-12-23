@@ -146,6 +146,14 @@ for where the response is still changing,
 [`agri_integer_optimum`](https://wep69.github.io/agriRank/reference/agri_integer_optimum.md)
 when the decision is an integer.
 
+## Note
+
+Bootstrap locations and tail indices are descriptive unless calibrated
+for the design. Legacy p-value fields in optimum contrasts are not
+inferential and are returned as missing. Use
+[`agri_np_optimum_set()`](https://wep69.github.io/agriRank/reference/agri_np_optimum_set.md)
+for grid candidate sets based on simultaneous bands.
+
 ## Examples
 
 ``` r
@@ -188,10 +196,10 @@ ot2$optimum
 #> 1       TRUE
 #> 2      FALSE
 ot2$contrasts
-#>       contrast difference     lower     upper    p_value both_identified
-#> 1 early - late  -93.33333 -107.6923 -75.38462 0.09090909           FALSE
-#>   replicates p_adjusted
-#> 1         21 0.09090909
+#>       contrast difference     lower     upper p_value tail_index
+#> 1 early - late  -93.33333 -107.6923 -75.38462      NA 0.09090909
+#>   both_identified replicates p_adjusted
+#> 1           FALSE         21         NA
 
 # Example 4. An additive adjustment forces parallel curves, so the comparison
 # is refused rather than answered with a difference of zero.

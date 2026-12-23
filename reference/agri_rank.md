@@ -34,9 +34,10 @@ agri_rank(design, method = "auto", response = NULL,
 
   Target effect representation. It selects the estimator reported by
   [`agri_effects()`](https://wep69.github.io/agriRank/reference/agri_effects.md):
-  the Brunner-Munzel relative effect for `"relative_effect"`, the
-  Hodges-Lehmann shift against the first level for `"location_shift"`,
-  and the descriptive distribution summary for `"distribution"`.
+  the empirical pooled or engine-specific relative effect for
+  `"relative_effect"`, the Hodges-Lehmann shift against the first level
+  for `"location_shift"`, and the descriptive distribution summary for
+  `"distribution"`.
 
 - B:
 

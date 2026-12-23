@@ -1,5 +1,65 @@
 # Package index
 
+## Publication graphic export
+
+- [`agri_save_plot()`](https://wep69.github.io/agriRank/reference/agri_save_plot.md)
+  : Save publication figures
+
+## Bootstrap diagnostic figures
+
+- [`agri_bootstrap_plot()`](https://wep69.github.io/agriRank/reference/agri_bootstrap_plot.md)
+  : Plot stored bootstrap diagnostics
+
+## Agronomic and economic decision figures
+
+- [`agri_decision_plot()`](https://wep69.github.io/agriRank/reference/agri_decision_plot.md)
+  : Plot stored finite-grid decisions
+
+## Derivative figures
+
+- [`agri_derivative_plot()`](https://wep69.github.io/agriRank/reference/agri_derivative_plot.md)
+  : Plot stored derivatives
+
+## Stored regression curves
+
+- [`agri_regression_plot()`](https://wep69.github.io/agriRank/reference/agri_regression_plot.md)
+  : Stored regression curves
+
+## Effect and contrast figures
+
+- [`agri_effect_plot()`](https://wep69.github.io/agriRank/reference/agri_effect_plot.md)
+  : Effect and contrast figures
+
+## Factorial interaction figures
+
+- [`agri_factorial_plot()`](https://wep69.github.io/agriRank/reference/agri_factorial_plot.md)
+  : Factorial interaction figures
+
+## Observed distributions
+
+- [`agri_distribution_plot()`](https://wep69.github.io/agriRank/reference/agri_distribution_plot.md)
+  : Observed distributions
+
+## Export publication tables
+
+- [`agri_export_table()`](https://wep69.github.io/agriRank/reference/agri_export_table.md)
+  : Export publication tables
+
+## Publication tables
+
+- [`agri_publication_table()`](https://wep69.github.io/agriRank/reference/agri_publication_table.md)
+  : Preserve numerical results in an editorial table
+- [`agri_descriptive_table()`](https://wep69.github.io/agriRank/reference/agri_descriptive_table.md)
+  : Observed descriptive statistics by experimental group
+- [`agri_omnibus_table()`](https://wep69.github.io/agriRank/reference/agri_omnibus_table.md)
+  : Editorial omnibus experimental tests
+- [`agri_comparison_table()`](https://wep69.github.io/agriRank/reference/agri_comparison_table.md)
+  : Editorial contrasts and directional letters
+- [`agri_regression_table()`](https://wep69.github.io/agriRank/reference/agri_regression_table.md)
+  : Editorial regression summaries
+- [`agri_bootstrap_table()`](https://wep69.github.io/agriRank/reference/agri_bootstrap_table.md)
+  : Editorial bootstrap intervals and diagnostics
+
 ## Declare the design
 
 Every analysis starts from an explicit randomization structure.
@@ -45,6 +105,8 @@ Every analysis starts from an explicit randomization structure.
 
 - [`agri_effects()`](https://wep69.github.io/agriRank/reference/agri_effects.md)
   : Extract treatment effect summaries
+- [`agri_tte_bootstrap()`](https://wep69.github.io/agriRank/reference/agri_tte_bootstrap.md)
+  : Bootstrap cumulative germination or emergence at common inspections
 - [`agri_p()`](https://wep69.github.io/agriRank/reference/agri_p.md) :
   Extract the omnibus p-values of a fit
 - [`agri_pairs()`](https://wep69.github.io/agriRank/reference/agri_pairs.md)
@@ -55,6 +117,32 @@ Every analysis starts from an explicit randomization structure.
   : Create a compact letter display
 - [`agri_contrast()`](https://wep69.github.io/agriRank/reference/agri_contrast.md)
   : Test user-defined contrasts
+- [`agri_effect_bootstrap()`](https://wep69.github.io/agriRank/reference/agri_effect_bootstrap.md)
+  : Joint bootstrap for empirical relative effects and contrasts
+- [`agri_multivariate_bootstrap()`](https://wep69.github.io/agriRank/reference/agri_multivariate_bootstrap.md)
+  : Joint bootstrap of multivariate rank effects
+- [`agri_multienv_bootstrap()`](https://wep69.github.io/agriRank/reference/agri_multienv_bootstrap.md)
+  : Equal-environment relative-effect bootstrap
+- [`agri_rankings_bootstrap()`](https://wep69.github.io/agriRank/reference/agri_rankings_bootstrap.md)
+  : Bootstrap stability of within-block rankings
+- [`agri_repeated_bootstrap()`](https://wep69.github.io/agriRank/reference/agri_repeated_bootstrap.md)
+  : Subject bootstrap for complete repeated measurements
+- [`agri_hierarchy_bootstrap()`](https://wep69.github.io/agriRank/reference/agri_hierarchy_bootstrap.md)
+  : Whole-block bootstrap for complete hierarchical factorial trials
+- [`agri_factorial_bootstrap()`](https://wep69.github.io/agriRank/reference/agri_factorial_bootstrap.md)
+  : Joint bootstrap for directional simple factorial contrasts
+- [`agri_equivalence()`](https://wep69.github.io/agriRank/reference/agri_equivalence.md)
+  : Exploratory superiority-margin tests
+- [`agri_factorial_pairs()`](https://wep69.github.io/agriRank/reference/agri_factorial_pairs.md)
+  : Directional factorial pairwise comparisons
+- [`agri_interaction()`](https://wep69.github.io/agriRank/reference/agri_interaction.md)
+  : Factorial differences of differences
+- [`agri_factorial_cld()`](https://wep69.github.io/agriRank/reference/agri_factorial_cld.md)
+  : Directional compact letters for categorical factorials
+- [`agri_cld_table()`](https://wep69.github.io/agriRank/reference/agri_cld_table.md)
+  : Format directional letter tables
+- [`agri_cld_plot()`](https://wep69.github.io/agriRank/reference/agri_cld_plot.md)
+  : Plot directional letter results
 
 ## Regression for quantitative gradients
 
@@ -64,6 +152,35 @@ fertilizer rates, salinity, irrigation and other agronomic gradients.
 - [`agri_np_regression()`](https://wep69.github.io/agriRank/reference/agri_np_regression.md)
   : Fit nonparametric and semiparametric regression models for agronomic
   data
+- [`agri_dose_decision()`](https://wep69.github.io/agriRank/reference/agri_dose_decision.md)
+  : Finite-grid agronomic and economic decisions for nonlinear dose fits
+- [`agri_rank_linear()`](https://wep69.github.io/agriRank/reference/agri_rank_linear.md)
+  : Rank-based linear regression
+- [`agri_np_nonlinear_quantile()`](https://wep69.github.io/agriRank/reference/agri_np_nonlinear_quantile.md)
+  : Nonlinear conditional quantile regression
+- [`agri_np_plateau()`](https://wep69.github.io/agriRank/reference/agri_np_plateau.md)
+  [`predict(`*`<agri_np_plateau>`*`)`](https://wep69.github.io/agriRank/reference/agri_np_plateau.md)
+  : Increasing linear and quadratic plateau dose-response models
+- [`agri_reg_correlated()`](https://wep69.github.io/agriRank/reference/agri_reg_correlated.md)
+  : Gaussian regression with temporal or spatial residual correlation
+- [`agri_np_surface_candidates()`](https://wep69.github.io/agriRank/reference/agri_np_surface_candidates.md)
+  : Agronomic and economic surface optimization on feasible grids
+- [`agri_np_group_curves()`](https://wep69.github.io/agriRank/reference/agri_np_group_curves.md)
+  : Conditional curves and pairwise contrasts on common support
+- [`agri_np_curve_cld()`](https://wep69.github.io/agriRank/reference/agri_np_curve_cld.md)
+  : Exploratory directional letters at selected regression grid points
+- [`agri_np_dose_growth()`](https://wep69.github.io/agriRank/reference/agri_np_dose_growth.md)
+  [`predict(`*`<agri_np_dose_growth>`*`)`](https://wep69.github.io/agriRank/reference/agri_np_dose_growth.md)
+  : Increasing dose-response and growth curves
+- [`agri_np_boot_impute()`](https://wep69.github.io/agriRank/reference/agri_np_boot_impute.md)
+  : Bootstrap followed by multiple imputation of incomplete independent
+  observations
+- [`agri_np_optimum_set()`](https://wep69.github.io/agriRank/reference/agri_np_optimum_set.md)
+  : Candidate set for agronomic, economic or integer optima by
+  simultaneous band inversion on a fixed feasible grid
+- [`agri_np_derivative_bootstrap()`](https://wep69.github.io/agriRank/reference/agri_np_derivative_bootstrap.md)
+  : Bootstrap finite-difference derivatives using paired predictions
+  from the same refit
 - [`agri_np_predict()`](https://wep69.github.io/agriRank/reference/agri_np_predict.md)
   : Predict from an agriRank nonparametric regression
 - [`agri_np_plot()`](https://wep69.github.io/agriRank/reference/agri_np_plot.md)
@@ -74,6 +191,8 @@ fertilizer rates, salinity, irrigation and other agronomic gradients.
   : Locate a descriptive optimum on a fitted nonparametric curve
 - [`agri_np_bootstrap()`](https://wep69.github.io/agriRank/reference/agri_np_bootstrap.md)
   : Cluster-aware bootstrap confidence bands for agronomic regression
+- [`agri_boot_interval()`](https://wep69.github.io/agriRank/reference/agri_boot_interval.md)
+  : Pointwise bootstrap intervals from supplied statistics
 - [`agri_np_compare()`](https://wep69.github.io/agriRank/reference/agri_np_compare.md)
   : Cross-validated comparison of agronomic regression engines
 - [`agri_np_diagnostics()`](https://wep69.github.io/agriRank/reference/agri_np_diagnostics.md)

@@ -153,18 +153,5 @@ if (requireNamespace("quantreg", quietly = TRUE)) {
   # the figure.
 }
 #> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
+#> Warning: Bootstrap recorded warnings in 14 replicates; inspect the diagnostics ledger.
 ```

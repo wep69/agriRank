@@ -1,8 +1,13 @@
 # Methodological Foundations, State of the Art, and Common Mistakes
 
-**Foundations vignette** **Package:** `agriRank` **Version targeted:**
-`0.14.1` **Owns:** why the package is built the way it is, what the
-methods actually assume, and the mistakes it exists to prevent.
+**Foundations vignette** **Package:** `agriRank` **Original version
+targeted:** `0.14.1`
+
+**Legacy source.** Retained for reference; examples and methods must be
+revalidated against the installed development version. See the new
+guides v19–v25 for updated workflows. **Owns:** why the package is built
+the way it is, what the methods actually assume, and the mistakes it
+exists to prevent.
 
 ------------------------------------------------------------------------
 

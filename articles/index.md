@@ -44,3 +44,26 @@
   Report](https://wep69.github.io/agriRank/articles/v09-integrated-agronomic-case-study.md):
 - [Methodological Foundations, State of the Art, and Common
   Mistakes](https://wep69.github.io/agriRank/articles/v10-theory-state-of-art-common-mistakes.md):
+
+### Recent scientific workflows
+
+- [Directional letters for agricultural
+  factorials](https://wep69.github.io/agriRank/articles/directional-letters.md):
+- [Publication figures and export of scientific
+  tables](https://wep69.github.io/agriRank/articles/publication-figures.md):
+- [Publication tables: numeric results and editorial
+  presentation](https://wep69.github.io/agriRank/articles/publication-tables.md):
+- [Delineamentos, estimandos e contrastes
+  agrícolas](https://wep69.github.io/agriRank/articles/v19-estimandos-contrastes.md):
+- [Bootstrap: unidade de reamostragem e
+  intervalos](https://wep69.github.io/agriRank/articles/v20-bootstrap-fundamentos.md):
+- [Bootstrap em blocos, sujeitos, ambientes e
+  respostas](https://wep69.github.io/agriRank/articles/v21-bootstrap-dependencia.md):
+- [Regressões dose-resposta, quantis e
+  platôs](https://wep69.github.io/agriRank/articles/v22-regressao-doses.md):
+- [Curvas condicionais, dependência e validação
+  preditiva](https://wep69.github.io/agriRank/articles/v23-regressao-dependente.md):
+- [Ótimos agronômicos, econômicos e
+  superfícies](https://wep69.github.io/agriRank/articles/v24-decisoes-agronomicas.md):
+- [Estudo de caso: cultivar, irrigação e
+  adubação](https://wep69.github.io/agriRank/articles/v25-estudo-fatorial-publicacao.md):

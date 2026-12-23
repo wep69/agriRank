@@ -126,6 +126,14 @@ Cerrato, M. E. and Blackmer, A. M. (1990). Comparison of models for
 describing corn yield response to nitrogen fertilizer. *Agronomy
 Journal*, 82(1), 138-143.
 
+## Note
+
+Bootstrap locations and tail indices are descriptive unless calibrated
+for the design. Legacy p-value fields in optimum contrasts are not
+inferential and are returned as missing. Use
+[`agri_np_optimum_set()`](https://wep69.github.io/agriRank/reference/agri_np_optimum_set.md)
+for grid candidate sets based on simultaneous bands.
+
 ## Examples
 
 ``` r
@@ -140,19 +148,19 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
 
   # Example 2: the economic optimum at one price ratio. B is small here for
   # speed; use at least 999 for anything reported.
-  agri_np_optimum_economic(fit, price_ratio = 0.006, B = 99, seed = 1)
+  agri_np_optimum_economic(fit, price_ratio = 0.006, B = 19, seed = 1)
 
   # Example 3: prices move more than the resampling interval does. Read this as
   # the sensitivity analysis it is, not as four separate recommendations.
   agri_np_optimum_economic(fit, price_ratio = c(0.002, 0.006, 0.012),
-                           B = 99, seed = 1)
+                           B = 19, seed = 1)
 
   # Example 4: with price_ratio = 0 the function must return the agronomic
   # optimum. It is a check on the solver, not a recommendation.
-  agri_np_optimum_economic(fit, price_ratio = 0, B = 99, seed = 1)$optimum
+  agri_np_optimum_economic(fit, price_ratio = 0, B = 19, seed = 1)$optimum
 }
-#>   price_ratio level optimum    lower upper fitted_response p_boundary
-#> 1           0   all     280 250.6849   280        5.023068  0.9322034
-#>   replicates identified
-#> 1         59      FALSE
+#>   price_ratio level optimum lower upper fitted_response p_boundary replicates
+#> 1           0   all     280   280   280        5.023068          1          8
+#>   identified
+#> 1      FALSE
 ```

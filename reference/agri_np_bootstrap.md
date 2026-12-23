@@ -1,7 +1,10 @@
 # Cluster-aware bootstrap confidence bands for agronomic regression
 
 Refits the selected regression engine under row or cluster resampling
-and returns pointwise percentile bands.
+and returns pointwise percentile bands. Refits preserve aligned
+observation weights, original integer decision support and supported
+scalar backend controls. Unknown backend options require an explicit
+adapter and are rejected.
 
 ## Usage
 
@@ -10,7 +13,8 @@ agri_np_bootstrap(object, newdata = NULL, predictor = NULL, B = 499L, level = 0.
   seed = 1, cluster = NULL, n = 200L, fixed = list(),
   target = c("curve", "coefficients"),
   band = c("pointwise", "simultaneous"),
-  keep_replicates = FALSE, parallel = FALSE)
+  keep_replicates = FALSE, parallel = FALSE,
+  ci_method = c("percentile", "basic", "normal"), min_valid = NULL)
 ```
 
 ## Arguments
@@ -77,6 +81,17 @@ agri_np_bootstrap(object, newdata = NULL, predictor = NULL, B = 499L, level = 0.
   `"simultaneous"` gives a sup-t band that covers the whole curve at the
   nominal level.
 
+- ci_method:
+
+  Pointwise interval type: percentile, basic, or bias-corrected normal
+  approximation.
+
+- min_valid:
+
+  Optional minimum fraction of complete finite targets. NULL permits
+  partial failures with a warning; fewer than two valid replicates
+  always cause an error.
+
 - keep_replicates:
 
   If `TRUE`, the matrix of replicates is stored in the `"replicates"`
@@ -118,7 +133,12 @@ for the corresponding figure.
 For `target = "curve"`, a data frame with the prediction grid, the
 original fitted curve and the bootstrap limits. For
 `target = "coefficients"`, a data frame with term, estimate, lower and
-upper. Bootstrap metadata is stored in attributes, and
+upper. Complete-target validation and paired observation weights are
+used in each resample. Replicate status, failure reason, and warning
+messages are stored in the diagnostics attribute; bootstrap_summary
+records counts and failure stages. An explicit GAM nonconvergence flag
+is rejected; other engines are not certified by finite predictions
+alone. Bootstrap metadata is stored in attributes, and
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html) draws the
 result.
 
@@ -158,24 +178,13 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
   # Resampling complete blocks preserves the randomization structure of the
   # trial; resampling individual plots would not.
 }
-#> Warning: factor levels B1 not in original fit
-#> Warning: factor levels B1 not in original fit
-#> Warning: factor levels B1 not in original fit
-#> Warning: factor levels B1 not in original fit
-#> Warning: factor levels B1 not in original fit
-#> Warning: factor levels B1 not in original fit
-#> Warning: factor levels B1 not in original fit
-#> Warning: factor levels B1 not in original fit
-#> Warning: factor levels B1 not in original fit
-#> Warning: factor levels B1 not in original fit
-#> Warning: factor levels B1 not in original fit
 #>       dose block      fit    lower    upper
-#> 1  0.00000    B1 2.650496 2.630398 2.659326
-#> 2 14.73684    B1 2.932684 2.863870 2.998247
-#> 3 29.47368    B1 3.205112 3.103608 3.317160
-#> 4 44.21053    B1 3.458055 3.384060 3.557420
-#> 5 58.94737    B1 3.684881 3.650532 3.750022
-#> 6 73.68421    B1 3.884407 3.766412 3.987865
+#> 1  0.00000    B1 2.650496 2.631330 2.973397
+#> 2 14.73684    B1 2.932684 2.879567 3.290855
+#> 3 29.47368    B1 3.205112 3.126094 3.612059
+#> 4 44.21053    B1 3.458055 3.395434 3.915192
+#> 5 58.94737    B1 3.684881 3.655518 4.183245
+#> 6 73.68421    B1 3.884407 3.795647 4.391923
 
 # Example 4: pointwise against simultaneous. The simultaneous band is wider
 # because it must contain the whole curve, not each point separately.

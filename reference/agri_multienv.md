@@ -47,13 +47,18 @@ agri_multienv(formula, data, environment, block = NULL,
 
 ## Details
 
-Direct `agri_design(..., design="multienv")` declarations require
-environment to be in the formula. `agri_multienv()` is the convenience
-layer that injects it when absent, preventing accidental pooled
-genotype-only inference. When `environment_interaction = FALSE` creates
-an additive multi-environment model, automatic routing uses permuco; the
-ARTool adapter is reserved for factorial fixed-effect structures that
-include the relevant interactions.
+Inference is conditional on the observed fixed environments; the adapter
+neither models spatial dependence nor supports generalization to a
+population of random environments. Supplying a non-null `spatial`
+argument through `...` explicitly stops the fit rather than claiming a
+spatial adjustment. The fit includes descriptive environment
+replication. Direct `agri_design(..., design="multienv")` declarations
+require environment to be in the formula. `agri_multienv()` is the
+convenience layer that injects it when absent, preventing accidental
+pooled genotype-only inference. When `environment_interaction = FALSE`
+creates an additive multi-environment model, automatic routing uses
+permuco; the ARTool adapter is reserved for factorial fixed-effect
+structures that include the relevant interactions.
 
 ## Value
 
@@ -115,12 +120,12 @@ if (requireNamespace("permuco", quietly = TRUE)) agri_multienv(yield ~
 #>   Method: permuco permutation ANOVA on mid-ranks
 #>   Response: yield
 #>   Resampling replicates: 99
-#>            effect  statistic df    p_value         SS          F
-#> 1 .agri_env_block 0.45777198 17 0.94949495 2959.25000 0.45777198
-#> 2        genotype 6.26506742  3 0.01010101 7147.11111 6.26506742
-#> 3     environment 0.09289858  2 0.66666667   70.65169 0.09289858
-#>   parametric P(>F) resampled P(>F)
-#> 1      0.960519785      0.94949495
-#> 2      0.001055334      0.01010101
-#> 3      0.911439768      0.66666667
+#>            effect statistic df    p_value        SS         F parametric P(>F)
+#> 1 .agri_env_block 0.4577720 17 0.94949495 2959.2500 0.4577720      0.960519785
+#> 2        genotype 6.2650674  3 0.01010101 7147.1111 6.2650674      0.001055334
+#> 3     environment 0.1539879  2 0.34343434  117.1117 0.1539879      0.857679481
+#>   resampled P(>F)
+#> 1      0.94949495
+#> 2      0.01010101
+#> 3      0.34343434
 ```

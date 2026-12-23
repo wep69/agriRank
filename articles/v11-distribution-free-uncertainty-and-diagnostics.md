@@ -1,9 +1,13 @@
 # Distribution-Free Uncertainty and Model Checking for Agronomic Regression
 
-**Uncertainty vignette** **Package:** `agriRank` **Version targeted:**
-`0.14.1` **Owns:** where a response is really changing, what interval
-covers the next plot, and whether a fit describes the data, all without
-assuming a distribution.
+**Uncertainty vignette** **Package:** `agriRank` **Original version
+targeted:** `0.14.1`
+
+**Legacy source.** Retained for reference; examples and methods must be
+revalidated against the installed development version. See the new
+guides v19–v25 for updated workflows. **Owns:** where a response is
+really changing, what interval covers the next plot, and whether a fit
+describes the data, all without assuming a distribution.
 
 ------------------------------------------------------------------------
 
@@ -310,140 +314,10 @@ an <- as.data.frame(agri_np_predict(fit, nd, interval = "confidence"))
 bo <- as.data.frame(agri_np_bootstrap(fit, newdata = nd, B = 199, seed = 2))
 #> Warning: B < 999 is a speed device for examples and vignettes; final inference
 #> needs B >= 999. Silence this note with options(agriRank.quiet_small_B = TRUE).
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels B3 not in original fit
+#> Warning: Only 131 of 199 bootstrap replicates are valid; inference is
+#> conditional on successful refits and may be unreliable.
+#> Warning: Bootstrap recorded warnings in 67 replicates; inspect the diagnostics
+#> ledger.
 co <- as.data.frame(agri_np_conformal(fit, newdata = nd, level = 0.95, seed = 1))
 
 data.frame(
@@ -744,8 +618,8 @@ the response is noisy. All three are normal for on-farm data.
 
 fit_corn <- agri_np_regression(yield ~ nitro, corn, method = "gam", block = rep)
 agri_np_diagnostics(fit_corn, cv = TRUE, seed = 1)$r2
-#>     pseudo_r2       cv_r2 spearman_r2 effective_df    n
-#> 1 0.006534492 0.000422855  0.01725337     1.032231 1705
+#>     pseudo_r2         cv_r2 spearman_r2 effective_df    n
+#> 1 0.006534492 -0.0005103307  0.01725337     1.032231 1705
 ```
 
 The explained variation is close to zero, and the out-of-fold value is

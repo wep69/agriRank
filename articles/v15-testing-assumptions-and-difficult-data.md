@@ -101,13 +101,11 @@ et
 #>   Signs drawn once per level of `block`, so the within-block dependence survives
 #> 
 #>   term statistic p_value replicates note p_adjusted
-#>      N    1.7541    0.06         99            0.12
-#>  noise    0.0068    0.58         99            0.58
+#>      N    1.7541    0.02         99            0.04
+#>  noise    0.0068    0.63         99            0.63
 #> 
-#>   With 5 blocks there are only 2^5 = 32 distinct sign patterns,
-#>   so no p-value below about 0.031 can be produced however large B is.
-#>   That is a limit of the design, not of the resampling: more blocks
-#>   is the remedy, more replicates is not.
+#>   With 5 blocks there are at most 2^5 = 32 distinct sign patterns. This limits exact sign-enumeration resolution;
+#>   Monte Carlo p-values may be smaller and are not exact enumeration.
 #> 
 #>   The null is that the term does not enter the response at all, not
 #>   that its effect is linear or small. A term that is not rejected has
@@ -188,12 +186,16 @@ agri_np_shape_test(f1, shape = "increasing_concave", B = 99, seed = 1)
 #>   Signs drawn once per level of `block`
 #> 
 #>               shape statistic p_value replicates constrained_RMSE free_RMSE
-#>  increasing_concave  0.001981    0.23         99            0.294     0.294
+#>  increasing_concave  0.001175    0.36         99           0.2936     0.294
 #> 
 #>   The null is that the constraint holds. A large p-value does not
 #>   prove the shape; it says these data do not contradict it, which with
 #>   few blocks is a weak statement. Read it beside agri_np_sizer(),
 #>   which shows where the free fit actually changes direction.
+#> 
+#>   The constrained fit has the smaller RMSE, which cannot happen by
+#>   optimisation and means the two engines differ in more than the
+#>   constraint. Compare like with like before reading the p-value.
 ```
 
 ### 5.2 A shape the data should contradict
@@ -206,7 +208,7 @@ agri_np_shape_test(f1, shape = "increasing", B = 99, seed = 1)
 #>   Signs drawn once per level of `block`
 #> 
 #>       shape statistic p_value replicates constrained_RMSE free_RMSE
-#>  increasing 0.0008028    0.77         99           0.2928     0.294
+#>  increasing  0.001144    0.36         99           0.2932     0.294
 #> 
 #>   The null is that the constraint holds. A large p-value does not
 #>   prove the shape; it says these data do not contradict it, which with
@@ -259,17 +261,18 @@ p-value.
 
 ``` r
 
-lg <- expand.grid(N = seq(0, 200, 50), plot = factor(1:12), time = factor(1:3))
+lg <- expand.grid(plot = factor(1:12), time = factor(1:3))
+lg$N <- rep(seq(0, 200, 50), length.out = 12)[as.integer(lg$plot)]
 lg$yield <- 3 + 0.03 * lg$N - 0.00009 * lg$N^2 +
   as.numeric(lg$plot) * 0.15 + as.numeric(lg$time) * 0.40 +
   rnorm(nrow(lg), 0, 0.25)
 nrow(lg)
-#> [1] 180
+#> [1] 36
 ```
 
 ### 6.1 The error this invites
 
-Fitting `yield ~ N` to these 180 rows treats them as 180 independent
+Fitting `yield ~ N` to these 36 rows treats them as 36 independent
 observations. There are twelve plots. The apparent replication is
 inflated threefold, and every interval is too narrow by roughly the
 square root of that.
@@ -311,80 +314,8 @@ thing without knowing anything about repeated measurement.
 ``` r
 
 b <- agri_np_bootstrap(lf, B = 99, n = 25, seed = 1)
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
+#> Warning: Only 95 of 99 bootstrap replicates are valid; inference is conditional
+#> on successful refits and may be unreliable.
 attr(b, "cluster")
 #> [1] "plot"
 ```
@@ -453,182 +384,24 @@ mv$protein <- 9 + 0.026 * mv$N - 0.00009 * mv$N^2 +
 
 mr <- agri_np_multiresponse(cbind(yield, protein) ~ N, mv, block = block,
                             B = 99, seed = 1, n = 60, k = 4)
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
 mr
 #> Optima of several responses to N, from one shared bootstrap
 #>   Resampling unit: whole levels of `block`   B = 99   level = 0.95
 #> 
 #>  response objective optimum  lower upper replicates
-#>     yield       max   105.1  98.31 105.1         59
-#>   protein       max   142.4 135.59 145.8         59
-#> 
-#>   Only 60% of replicates were usable. Resampling whole blocks
-#>   sometimes omits one, and a refit that never saw a block cannot predict
-#>   for it. Raise B to keep the same effective number of replicates.
+#>     yield       max   98.31  93.05 101.7         99
+#>   protein       max  135.59 128.81 139.0         99
 #> 
 #> Distance between optima, both from the same resampled experiment:
 #> 
-#>         contrast difference  lower  upper p_value rank_correlation replicates
-#>  yield - protein     -37.29 -44.07 -30.51 0.03333          -0.2109         59
+#>         contrast difference  lower  upper p_value descriptive_tail_index
+#>  yield - protein     -37.29 -40.68 -30.51      NA                   0.02
+#>  rank_correlation replicates
+#>            0.4641         99
+#> 
+#>   The two optima move together across replicates, correlation 0.464.
+#>   Their marginal intervals therefore overstate how uncertain the DIFFERENCE
+#>   between them is, which is the quantity a joint recommendation turns on.
 #> 
 #>   `$region` holds the joint region for the pair, 6 vertices. It is not
 #>   the rectangle formed by the two intervals above.
@@ -657,12 +430,12 @@ recommendation has to face.
 
 head(mr$region)
 #>       yield  protein
-#> 1 105.08475 135.5932
-#> 2 101.69492 135.5932
-#> 3  98.30508 138.9831
-#> 4  98.30508 142.3729
-#> 5 101.69492 145.7627
-#> 6 105.08475 145.7627
+#> 1  98.30508 128.8136
+#> 2  94.91525 128.8136
+#> 3  94.91525 135.5932
+#> 4  98.30508 138.9831
+#> 5 101.69492 138.9831
+#> 6 101.69492 135.5932
 ```
 
 For two responses the region is the convex hull of the replicate pairs.
@@ -679,169 +452,9 @@ mv$lodging <- 20 + 0.10 * mv$N + rnorm(nrow(mv), 0, 2)
 agri_np_multiresponse(cbind(yield, lodging) ~ N, mv, block = block,
                       objective = c("max", "min"), B = 99, seed = 1,
                       n = 40, k = 4)$optima
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 1 not in original fit
-#>   response objective  optimum   lower    upper replicates
-#> 1    yield       max 102.5641 97.4359 102.5641         59
-#> 2  lodging       min   0.0000  0.0000   0.0000         59
+#>   response objective optimum    lower    upper replicates
+#> 1    yield       max 97.4359 92.30769 102.5641         99
+#> 2  lodging       min  0.0000  0.00000   0.0000         99
 ```
 
 A single `objective` would have been wrong here. Yield is maximised and
@@ -898,15 +511,15 @@ im
 #> Optimum:
 #> 
 #>             source optimum lower upper
-#>      complete case   179.5    NA    NA
+#>      complete case   164.1    NA    NA
 #>             pooled   184.6    NA    NA
-#>  imputation spread      NA 164.1   200
+#>  imputation spread      NA   159   200
 #> 
-#>   The complete-case and pooled optima differ by 5.13, which is 2.6% of the tested range.
-#>   That is small, so the missingness is not driving the conclusion and
-#>   the complete-case analysis can be reported as the primary one.
+#>   The complete-case and pooled optima differ by 20.5, which is 10.3% of the tested range.
+#>   That is not small. The conclusion depends on what was assumed about
+#>   the plots that were lost, and the methods section has to say so.
 #> 
-#>   Largest fraction of missing information along the curve: 0.722.
+#>   Largest fraction of missing information along the curve: 0.677.
 #> 
 #>   This is the one place in agriRank that assumes a missingness
 #>   mechanism. Imputation is valid when the data are missing at random
@@ -941,12 +554,12 @@ Read the two together:
 
 head(im$curve[, c("x", "complete_case", "pooled", "fmi")])
 #>           x complete_case   pooled       fmi
-#> 1  0.000000      3.202606 3.429936 0.7155015
-#> 2  5.128205      3.358022 3.553241 0.7154320
-#> 3 10.256410      3.512708 3.676117 0.7147441
-#> 4 15.384615      3.665936 3.798136 0.7127255
-#> 5 20.512821      3.816976 3.918870 0.7073945
-#> 6 25.641026      3.965100 4.037888 0.6925015
+#> 1  0.000000      3.209515 3.374432 0.5410490
+#> 2  5.128205      3.357126 3.507388 0.5598885
+#> 3 10.256410      3.504162 3.639800 0.5813324
+#> 4 15.384615      3.650050 3.771123 0.6031567
+#> 5 20.512821      3.794215 3.900810 0.6186709
+#> 6 25.641026      3.936083 4.028318 0.6115857
 ```
 
 `fmi` is the fraction of missing information at each point of the curve.

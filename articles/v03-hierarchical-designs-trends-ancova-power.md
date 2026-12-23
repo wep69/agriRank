@@ -1,9 +1,13 @@
 # Hierarchical Plot Designs, Trends, ANCOVA, and Power
 
-**Hierarchical designs vignette** **Package:** `agriRank` **Version
-targeted:** `0.14.1` **Owns:** designs with more than one randomization
-level, ordered-dose trend tests, rank-based covariance adjustment, and
-simulation-based power.
+**Hierarchical designs vignette** **Package:** `agriRank` **Original
+version targeted:** `0.14.1`
+
+**Legacy source.** Retained for reference; examples and methods must be
+revalidated against the installed development version. See the new
+guides v19–v25 for updated workflows. **Owns:** designs with more than
+one randomization level, ordered-dose trend tests, rank-based covariance
+adjustment, and simulation-based power.
 
 ------------------------------------------------------------------------
 

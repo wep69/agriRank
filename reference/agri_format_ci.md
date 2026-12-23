@@ -67,20 +67,7 @@ if (requireNamespace("quantreg", quietly = TRUE)) {
 }
 #> Warning: Solution may be nonunique
 #> Warning: B < 999 is a speed device for examples and vignettes; final inference needs B >= 999. Silence this note with options(agriRank.quiet_small_B = TRUE).
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
+#> Warning: Bootstrap recorded warnings in 14 replicates; inspect the diagnostics ledger.
 #> [1] "3.30700000 (3.0499000; 3.53605000)" "0.00785625 (0.0060500; 0.00925875)"
 #> [3] "1.05575000 (0.9199375; 1.44410000)"
 ```

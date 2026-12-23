@@ -146,4 +146,7 @@ design_summary(des)
 #> attr(,"class")
 #> [1] "agri_validation"
 #> 
+#> $environment_layout
+#> NULL
+#> 
 ```

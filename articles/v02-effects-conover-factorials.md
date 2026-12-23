@@ -1,9 +1,13 @@
 # Effects, Conover, Contrasts, and Factorial Inference
 
-**Comparison vignette** **Package:** `agriRank` **Version targeted:**
-`0.14.1` **Owns:** what happens after a significant omnibus test.
-Effects, design-aware pairwise comparisons, compact letter displays,
-factorial decomposition, and simple effects.
+**Comparison vignette** **Package:** `agriRank` **Original version
+targeted:** `0.14.1`
+
+**Legacy source.** Retained for reference; examples and methods must be
+revalidated against the installed development version. See the new
+guides v19–v25 for updated workflows. **Owns:** what happens after a
+significant omnibus test. Effects, design-aware pairwise comparisons,
+compact letter displays, factorial decomposition, and simple effects.
 
 ------------------------------------------------------------------------
 
@@ -163,11 +167,11 @@ scientific question about whether the comparisons were planned.
 
 eff_crd <- agri_effects(fit_crd)
 eff_crd
-#>   cell n   median mean_rank relative_effect
-#> 1    A 8 6.905835    16.750       0.3828125
-#> 2    B 8 5.756625    10.625       0.1914062
-#> 3    C 8 6.277535    14.875       0.3242188
-#> 4    D 8 8.135447    23.750       0.6015625
+#>   cell n   median mean_rank relative_effect relative_effect_unweighted
+#> 1    A 8 6.905835    16.750       0.5078125                  0.5078125
+#> 2    B 8 5.756625    10.625       0.3164062                  0.3164062
+#> 3    C 8 6.277535    14.875       0.4492188                  0.4492188
+#> 4    D 8 8.135447    23.750       0.7265625                  0.7265625
 ```
 
 Two quantities per cell, and the pairing is deliberate.
@@ -230,13 +234,13 @@ if (requireNamespace("PMCMRplus", quietly = TRUE)) {
 #> 4     all      D      A           FALSE  1.6524793 0.10960846 0.43843383
 #> 5     all      D      B           FALSE  3.0983987 0.00439733 0.02638398
 #> 6     all      D      C           FALSE  2.0951077 0.04532937 0.22664683
-#>                                         method
-#> 1 Conover all-pairs after Kruskal-type ranking
-#> 2 Conover all-pairs after Kruskal-type ranking
-#> 3 Conover all-pairs after Kruskal-type ranking
-#> 4 Conover all-pairs after Kruskal-type ranking
-#> 5 Conover all-pairs after Kruskal-type ranking
-#> 6 Conover all-pairs after Kruskal-type ranking
+#>                                         method adjustment adjustment_scope
+#> 1 Conover all-pairs after Kruskal-type ranking       holm   within stratum
+#> 2 Conover all-pairs after Kruskal-type ranking       holm   within stratum
+#> 3 Conover all-pairs after Kruskal-type ranking       holm   within stratum
+#> 4 Conover all-pairs after Kruskal-type ranking       holm   within stratum
+#> 5 Conover all-pairs after Kruskal-type ranking       holm   within stratum
+#> 6 Conover all-pairs after Kruskal-type ranking       holm   within stratum
 ```
 
 For an independent one-way design the adapter uses the **Kruskal-type**
@@ -259,13 +263,13 @@ if (requireNamespace("PMCMRplus", quietly = TRUE)) {
 #> 4     all      D      A            TRUE -5.590170 5.158932e-05 0.0003095359
 #> 5     all      D      B            TRUE -4.099458 9.472993e-04 0.0047364964
 #> 6     all      D      C            TRUE -2.236068 4.096896e-02 0.1229068679
-#>                                          method
-#> 1 Conover all-pairs after Friedman-type ranking
-#> 2 Conover all-pairs after Friedman-type ranking
-#> 3 Conover all-pairs after Friedman-type ranking
-#> 4 Conover all-pairs after Friedman-type ranking
-#> 5 Conover all-pairs after Friedman-type ranking
-#> 6 Conover all-pairs after Friedman-type ranking
+#>                                          method adjustment adjustment_scope
+#> 1 Conover all-pairs after Friedman-type ranking       holm   within stratum
+#> 2 Conover all-pairs after Friedman-type ranking       holm   within stratum
+#> 3 Conover all-pairs after Friedman-type ranking       holm   within stratum
+#> 4 Conover all-pairs after Friedman-type ranking       holm   within stratum
+#> 5 Conover all-pairs after Friedman-type ranking       holm   within stratum
+#> 6 Conover all-pairs after Friedman-type ranking       holm   within stratum
 ```
 
 For a complete unreplicated block design the adapter uses the
@@ -308,8 +312,11 @@ des_rcbd_incomplete <- agri_design(
 )
 
 agri_conover(agri_rank(des_rcbd_incomplete, method = "auto"))
+#> Registered S3 method overwritten by 'lme4':
+#>   method           from
+#>   na.action.merMod car
 #> Error:
-#> ! Classical Friedman requires exactly one observation for each block-by-treatment cell. Use a permutation/rank-based alternative for incomplete or replicated blocks.
+#> ! Friedman-type Conover requires a complete unreplicated block layout within each requested stratum. Use another design-aware contrast method for incomplete or replicated block cells.
 ```
 
 ### 8.1 What the refusal means, and what it does not
@@ -332,27 +339,44 @@ derivation assumes exactly one observation per block-by-treatment cell.
 
 # An engine that tolerates the incomplete layout, with the block retained.
 fit_inc <- agri_rank(des_rcbd_incomplete, method = "ART")
-#> Registered S3 method overwritten by 'lme4':
-#>   method           from
-#>   na.action.merMod car
 fit_inc$method
 #> [1] "ART"
 head(as.data.frame(agri_pairs(fit_inc, adjust = "holm")), 5)
 #> Warning: For multifactor ART contrasts, ARTool's ART-C procedure is preferred.
 #> The generic comparisons below operate on observed treatment cells and preserve
 #> blocks when a complete paired block comparison is available.
+#> Warning: Some comparisons are not estimable; no independent fallback was used
+#> for blocked data.
 #>   stratum group1 group2 paired_by_block         A cliff_delta hodges_lehmann
-#> 1     all      A      B            TRUE 0.4000000  -0.2000000     -0.2597322
-#> 2     all      A      C            TRUE 0.0000000  -1.0000000     -0.5081647
-#> 3     all      A      D            TRUE 0.0000000  -1.0000000     -1.6480506
+#> 1     all      A      B            TRUE        NA          NA             NA
+#> 2     all      A      C            TRUE        NA          NA             NA
+#> 3     all      A      D            TRUE        NA          NA             NA
 #> 4     all      B      C            TRUE 0.1666667  -0.6666667     -0.5263279
-#> 5     all      B      D            TRUE 0.1666667  -0.6666667     -1.0515183
-#>      p_value p_adjusted
-#> 1 1.00000000  1.0000000
-#> 2 0.05905823  0.2952911
-#> 3 0.05905823  0.2952911
-#> 4 0.29450739  0.5890148
-#> 5 0.05917207  0.2952911
+#> 5     all      B      D            TRUE 0.1666667  -0.6666667     -1.1677305
+#>   median_paired_difference n_pairs
+#> 1                       NA       5
+#> 2                       NA       5
+#> 3                       NA       5
+#> 4               -0.5263279       6
+#> 5               -1.0515183       6
+#>                                                  effect_definition    p_value
+#> 1 within-block superiority; scaled sign effect; Walsh pseudomedian         NA
+#> 2 within-block superiority; scaled sign effect; Walsh pseudomedian         NA
+#> 3 within-block superiority; scaled sign effect; Walsh pseudomedian         NA
+#> 4 within-block superiority; scaled sign effect; Walsh pseudomedian 0.29450739
+#> 5 within-block superiority; scaled sign effect; Walsh pseudomedian 0.05917207
+#>                                                      status p_adjusted
+#> 1 incomplete, replicated or non-estimable paired comparison         NA
+#> 2 incomplete, replicated or non-estimable paired comparison         NA
+#> 3 incomplete, replicated or non-estimable paired comparison         NA
+#> 4                                                        ok  1.0000000
+#> 5                                                        ok  0.2958603
+#>   adjustment     adjustment_scope
+#> 1       holm all requested strata
+#> 2       holm all requested strata
+#> 3       holm all requested strata
+#> 4       holm all requested strata
+#> 5       holm all requested strata
 ```
 
 Note that `method = "auto"` also refuses here, and correctly so: the
@@ -388,13 +412,27 @@ head(as.data.frame(pairs_crd), 8)
 #> 4     all      B      C           FALSE 0.453125    -0.09375     -0.6738052
 #> 5     all      B      D           FALSE 0.046875    -0.90625     -2.4232393
 #> 6     all      C      D           FALSE 0.281250    -0.43750     -2.4562735
-#>       p_value p_adjusted
-#> 1 0.127807601 0.63903800
-#> 2 0.874825977 1.00000000
-#> 3 0.127807601 0.63903800
-#> 4 0.792895503 1.00000000
-#> 5 0.002761604 0.01656963
-#> 6 0.156253958 0.63903800
+#>   median_paired_difference n_pairs
+#> 1                       NA      NA
+#> 2                       NA      NA
+#> 3                       NA      NA
+#> 4                       NA      NA
+#> 5                       NA      NA
+#> 6                       NA      NA
+#>                               effect_definition     p_value status p_adjusted
+#> 1 cross-cell superiority; Cliff delta; HL shift 0.127807601     ok 0.63903800
+#> 2 cross-cell superiority; Cliff delta; HL shift 0.874825977     ok 1.00000000
+#> 3 cross-cell superiority; Cliff delta; HL shift 0.127807601     ok 0.63903800
+#> 4 cross-cell superiority; Cliff delta; HL shift 0.792895503     ok 1.00000000
+#> 5 cross-cell superiority; Cliff delta; HL shift 0.002761604     ok 0.01656963
+#> 6 cross-cell superiority; Cliff delta; HL shift 0.156253958     ok 0.63903800
+#>   adjustment     adjustment_scope
+#> 1       holm all requested strata
+#> 2       holm all requested strata
+#> 3       holm all requested strata
+#> 4       holm all requested strata
+#> 5       holm all requested strata
+#> 6       holm all requested strata
 ```
 
 The output can include, depending on the engine and the design:
@@ -687,6 +725,9 @@ design_summary(des_fac)
 #> 
 #> attr(,"class")
 #> [1] "agri_validation"
+#> 
+#> $environment_layout
+#> NULL
 ```
 
 The scientific questions are three, not one:
@@ -921,10 +962,18 @@ if (exists("fit_rankfd")) {
 #> 1      B1     A1     A2           FALSE 0.04081633  -0.9183673     -1.5964395
 #> 2      B2     A1     A2           FALSE 0.14285714  -0.7142857     -1.1583765
 #> 3      B3     A1     A2           FALSE 0.24489796  -0.5102041     -0.9795126
-#>       p_value p_adjusted
-#> 1 0.004937905 0.01481372
-#> 2 0.029842064 0.05968413
-#> 3 0.125201030 0.12520103
+#>   median_paired_difference n_pairs
+#> 1                       NA      NA
+#> 2                       NA      NA
+#> 3                       NA      NA
+#>                               effect_definition     p_value status p_adjusted
+#> 1 cross-cell superiority; Cliff delta; HL shift 0.004937905     ok 0.01481372
+#> 2 cross-cell superiority; Cliff delta; HL shift 0.029842064     ok 0.05968413
+#> 3 cross-cell superiority; Cliff delta; HL shift 0.125201030     ok 0.12520103
+#>   adjustment     adjustment_scope
+#> 1       holm all requested strata
+#> 2       holm all requested strata
+#> 3       holm all requested strata
 ```
 
 ``` r
@@ -938,10 +987,10 @@ if (exists("fit_rankfd") && requireNamespace("PMCMRplus", quietly = TRUE)) {
 #> 1      B1     A2     A1           FALSE  4.576929 0.0006358041 0.0006358041
 #> 2      B2     A2     A1           FALSE  2.738613 0.0179774804 0.0179774804
 #> 3      B3     A2     A1           FALSE  1.711633 0.1126631619 0.1126631619
-#>                                         method
-#> 1 Conover all-pairs after Kruskal-type ranking
-#> 2 Conover all-pairs after Kruskal-type ranking
-#> 3 Conover all-pairs after Kruskal-type ranking
+#>                                         method adjustment adjustment_scope
+#> 1 Conover all-pairs after Kruskal-type ranking       holm   within stratum
+#> 2 Conover all-pairs after Kruskal-type ranking       holm   within stratum
+#> 3 Conover all-pairs after Kruskal-type ranking       holm   within stratum
 ```
 
 ### 19.1 The discipline that keeps this honest

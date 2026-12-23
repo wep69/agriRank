@@ -1,5 +1,560 @@
 # Changelog
 
+## agriRank 0.99.0.9007
+
+- Local Windows release-validation kit prepared (13D, 13E, 14A, 14B).
+  Release 1.0.0 remains conditional on local scientific and technical
+  gates; no R execution in the development environment.
+
+## agriRank 0.99.0.9003
+
+- Prepare local build, isolated package installation and strict R CMD
+  check; release gates remain pending.
+
+## agriRank 0.99.0.9002
+
+- Prepare strict cross-platform CI and installed API checks; no workflow
+  executed.
+
+## agriRank 0.99.0.9001
+
+- Audit dependency declarations, update citation version dynamically and
+  prepare local dependency checks.
+
+## agriRank 0.25.0.9006
+
+- Add local visual regression fixtures and explicit editorial review
+  checklist.
+
+## agriRank 0.25.0.9005
+
+- Freeze complete public API and add installed namespace compatibility
+  checks.
+
+## agriRank 0.25.0.9004
+
+- Added six external/native benchmark cases with explicit dependency,
+  timing, warning and failure ledgers; comparisons not executed in R.
+
+## agriRank 0.25.0.9003
+
+- Independent pilot simulation and parameterized R calibration ledger;
+  design-specific validity and package execution pending.
+
+## agriRank 0.25.0.9002
+
+- Added invariance tests, RNG preservation and serial/multisession
+  comparison; 1000 independent Python scenarios passed.
+
+## agriRank 0.25.0.9001
+
+- Independent fixtures for relative effects, three classical bootstrap
+  intervals, and quadratic plateau; local R comparison script.
+
+## agriRank 0.24.0.9007
+
+- Added 57 explicitly differentiated tutorial cases for 19 priority
+  functions; runtime and complete semantic coverage remain open.
+
+### agriRank 0.24.0.9006 (11F)
+
+- Documentation audit, static reading copies, local rendering script and
+  corrected dose decision plot example. Execution of examples and
+  vignette validation pending.
+
+### agriRank 0.24.0.9005 (11E)
+
+- Estudo de caso fatorial, dois guias rápidos bilíngues editáveis e seis
+  infográficos SVG originais.
+- R execution pending.
+
+### agriRank 0.24.0.9004 (11D)
+
+- Três guias de regressões e decisões; inclusão de exemplos de mediana,
+  quantil superior e rejeição de tau inválido no manual nlrq.
+- R execution pending.
+
+### agriRank 0.24.0.9003 (11C)
+
+- Dois guias de bootstrap: cinco intervalos, unidades dependentes,
+  multiambientes, rankings e germinação.
+- R execution pending.
+
+### agriRank 0.24.0.9002 (11B)
+
+- Novo guia de DIC, DBC, estimandos, ART-C, contrastes e equivalência.
+- R execution pending.
+
+## agriRank 0.24.0.9001
+
+- Auditoria lexical das fontes de vinhetas, cobertura das exportações,
+  atualização do índice real e plano editorial com critérios de execução
+  e renderização.
+
+## agriRank 0.23.0.9008
+
+- Explicit PNG/TIFF/PDF/SVG graphic export with physical dimensions,
+  raster resolution, overwrite protection, editable RDS and metadata;
+  publication vignette updated.
+
+## agriRank 0.23.0.9007
+
+- Stored bootstrap ledger status counts and sequences, warning
+  indicators, and descriptive single-target distributions with explicit
+  finite-draw counts.
+
+## agriRank 0.23.0.9006
+
+- Stored agronomic/economic finite-grid decisions and two-dimensional
+  point maps, preserving ties, scenarios and candidate membership
+  without interpolation.
+
+## agriRank 0.23.0.9005
+
+- Stored derivative figures with zero reference, optional ordered
+  pointwise or simultaneous intervals, and no automatic critical-point
+  inference.
+
+## agriRank 0.23.0.9004
+
+- Stored regression curves and bands. Stored predictions, intervals and
+  exact grid-aligned letters, optional observations, units and
+  fixed-scale facets. New editable vignette; no recalculation or
+  validation in R.
+
+## agriRank 0.23.0.9003
+
+- Stored effects and contrasts. Forest plot with explicit interval
+  labels and optional reference, family panels, optional stored letters
+  and validation of limits; no significance inferred visually.
+
+## agriRank 0.23.0.9002
+
+- Directional factorial figures. Stored three-alphabet CLD; aligned
+  explicit offsets, observed points, median/IQR, fixed-scale
+  third-factor panels, shapes and conditional caption.
+
+## agriRank 0.23.0.9001
+
+- Observed distributions. Box, violin and point displays with individual
+  observations, median, fixed jitter and explicit non-finite counts;
+  labels and units. No new inference.
+
+## agriRank 0.22.0.9006
+
+- Editable table export. DOCX, XLSX, HTML, TeX and CSV with exact RDS
+  companion. Optional dependencies, escaped text, overwrite protection
+  and export tests. No R execution.
+
+## agriRank 0.22.0.9005
+
+- Editorial bootstrap tables and integrated vignette. Tabelas de
+  intervalos, contagens de replicações e ledger disponível; validação da
+  coerência das contagens na apresentação; preservação de diagnósticos e
+  metadados. Vinheta editável e índice pkgdown atualizados; renderização
+  e exportação final ainda pendentes.
+
+## agriRank 0.22.0.9004
+
+- Editorial regression results. Coeficientes, curvas e valores ajustados
+  armazenados; métricas e resultados externos explícitos para ótimos e
+  diagnósticos. Unidades do preditor/resposta em metadados, sem atribuir
+  unidades incorretas a coeficientes. Não dispara bootstrap implícito.
+
+## agriRank 0.22.0.9003
+
+- Editorial factorial and contrast tables. Integra tabelas longas e
+  matriciais às letras condicionais minúsculas, maiúsculas e gregas.
+  Preserva os resultados de comparações e a tabela longa original mesmo
+  em apresentação pivotada. Sem reajuste de multiplicidade.
+
+## agriRank 0.22.0.9002
+
+- Editorial omnibus tables. Preserva estatísticas, graus de liberdade,
+  valores p nativos e metadados de delineamento, método e estimando; não
+  converte automaticamente estatísticas em F nem refaz testes.
+
+## agriRank 0.22.0.9001
+
+- Editorial table core and observed descriptives. Separação de dados
+  brutos, exibição, unidades e notas; contagem de linhas e unidades
+  observadas, sem imputação; p-valores pequenos são apresentados por
+  limite, sem alteração numérica. Efeitos calculados previamente podem
+  usar agri_publication_table().
+
+## agriRank 0.21.0.9005
+
+- Shared long/wide tables, raw observations and median/IQR letter plots,
+  regression band plots, and third-factor facets in legacy interaction
+  plots.
+- Development snapshot; R runtime validation pending.
+
+## agriRank 0.21.0.9004
+
+- Conditional regression letters at evaluated common-support doses using
+  simultaneous pairwise difference bands, explicitly exploratory.
+- Development snapshot; R runtime validation pending.
+
+## agriRank 0.21.0.9003
+
+- Triple factorial CLD with separate Greek tokens, exact stratum
+  matching and explicit alphabet overflow.
+- Development snapshot; R runtime validation pending.
+
+## agriRank 0.21.0.9002
+
+- Dual directional CLD with lowercase and uppercase tokens, global
+  multiplicity by default and descriptive cell summaries.
+- Development snapshot; R runtime validation pending.
+
+## agriRank 0.21.0.9001
+
+- Verified CLD membership against every pairwise decision; explicit
+  expected groups and invalid-family checks.
+- Development snapshot; R runtime validation pending.
+
+## agriRank 0.20.0.9011
+
+- Training-fold weight alignment and complete-coverage model ranking,
+  fold diagnostics, and finite-grid agronomic/economic decisions for
+  nonlinear growth and plateau models.
+- Development snapshot; R runtime validation pending.
+
+## agriRank 0.20.0.9010
+
+- Explicit Gaussian GLS with continuous-time AR1 or grouped exponential
+  spatial covariance; fix longitudinal dose smooth loss.
+- Development snapshot; R runtime validation pending.
+
+## agriRank 0.20.0.9009
+
+- Feasible observed or convex-hull surface grids, conditional agronomic
+  and two-input economic optimization, exploratory simultaneous
+  candidate sets.
+- Development snapshot; R runtime validation pending.
+
+## agriRank 0.20.0.9008
+
+- Conditional factor-by-gradient curves and aligned pairwise bootstrap
+  contrasts on common observed range.
+- Development snapshot; R runtime validation pending.
+
+## agriRank 0.20.0.9007
+
+- Six increasing nonlinear dose-growth curves with weighted profile
+  fitting and fixed-dose bootstrap.
+- Development snapshot; R runtime validation pending.
+
+## agriRank 0.20.0.9006
+
+- Modelos linear-platô e quadrático-platô com perfil ponderado, predição
+  no suporte e bootstrap por dose independente.
+
+## agriRank 0.20.0.9005
+
+- PAVA para doses empatadas, dimensão SCAM adaptada e verificação de
+  convergência explícita.
+
+## agriRank 0.20.0.9004
+
+- Proteções LOESS e spline, validação das predições ajustadas inclusive
+  kernel. Seleção de bandwidth permanece para calibração.
+
+## agriRank 0.20.0.9003
+
+- Adaptador nlrq, pesos e estrutura espacial do leque quantílico, perda
+  pinball e diagnóstico de cobertura e cruzamentos.
+
+## agriRank 0.20.0.9002
+
+- Proteções Theil-Sen/Siegel e adaptador de regressão por postos Rfit.
+
+## agriRank 0.20.0.9001
+
+- Auditoria de motores; validação de pesos, valores não finitos,
+  família/link, tau e fórmulas reconstruídas, preservação do intercepto
+  explícito e matriz de pendências por motor.
+
+## agriRank 0.19.0.9011
+
+- Bootstrap antes de imputação múltipla para observações independentes;
+  correção do pooling de Rubin, bloqueio de pesos sem adaptador e falhas
+  de imputação.
+
+## agriRank 0.19.0.9010
+
+- Conjuntos de candidatos a ótimos agronômicos, econômicos, discretos e
+  superfícies por inversão de banda simultânea; frequências com empates
+  e índices de cauda explicitamente descritivos.
+
+## agriRank 0.19.0.9009
+
+- Bootstrap de derivadas com diferenças finitas pareadas, bandas
+  pontuais e simultâneas; proteção de suporte inteiro e dependência
+  espacial.
+
+## agriRank 0.19.0.9008
+
+- Bootstrap de incidência acumulada em inspeções comuns por unidade
+  independente; preservação da censura e distinção entre seguimento e
+  não resposta permanente.
+
+## agriRank 0.19.0.9007
+
+- Bootstrap conjunto de efeitos multivariados; regressão multirresposta
+  migrada ao executor e ledger comuns, falhas conjuntas e índice de
+  cauda identificado como descritivo.
+
+## agriRank 0.19.0.9006
+
+- Bootstrap multiambiental de efeitos relativos equiponderados;
+  separação entre ambientes observados e população de ambientes
+  independentes.
+
+## agriRank 0.19.0.9005
+
+- Bootstrap de rankings por bloco; comparações por pares com meio
+  crédito para empates; estabilidade de classificação apenas em layouts
+  completos.
+
+## agriRank 0.19.0.9005
+
+- Bootstrap de rankings por bloco; comparações por pares com meio
+  crédito para empates; estabilidade de classificação apenas em layouts
+  completos.
+
+## agriRank 0.19.0.9004
+
+- Bootstrap de trajetórias completas por sujeito, estratificado por
+  fatores entre sujeitos. Mantém o wild bootstrap especializado para
+  medidas incompletas.
+
+## agriRank 0.19.0.9003
+
+- Bootstrap de blocos externos completos para parcelas subdivididas,
+  subsubdivididas e faixas; preserva todas as alocações e estima efeitos
+  relativos equiponderados. Sem inferência específica por estrato.
+
+## agriRank 0.19.0.9002
+
+Nova função agri_factorial_bootstrap para contrastes simples
+condicionais em fatoriais completos, com uma matriz comum de
+replicações, famílias globais, por direção ou por estrato e metadados
+para tabelas e letras futuras.
+
+## agriRank 0.19.0.9001
+
+Nova função agri_effect_bootstrap: efeitos relativos ponderados ou
+equiponderados e contrastes com reamostragem conjunta, quatro opções de
+intervalos, diagnóstico, semente e paralelismo opcional.
+
+## agriRank 0.18.0.9009
+
+Executor central com fluxos L’Ecuyer-CMRG por replicação, restauração do
+tipo RNG, validação da semente e migração de regressões, nulo wild e
+efeitos. Plano de índices da regressão calculado uma vez por análise.
+
+## agriRank 0.18.0.9008
+
+Revisão do wild bootstrap sob nulo das regressões: plano de
+multiplicadores por bloco, controle mínimo de 80% de reajustes válidos,
+diagnóstico por replicação, nulo constante ponderado por bloco e
+bloqueio de fórmulas não aditivas.
+
+## agriRank 0.18.0.9007
+
+Núcleo comum de máximos de estatísticas; integração à banda simultânea
+de regressão e ao Max-T wild de medidas repetidas. Controle de colunas
+conjuntamente válidas e distinção entre escala fixa e pivôs por
+replicação.
+
+## agriRank 0.18.0.9006
+
+Nova função pública agri_boot_interval() para os cinco intervalos, com
+BCa por jackknife fornecido e studentização por erros-padrão observados
+e por replicação.
+
+## agriRank 0.18.0.9005
+
+Centralização dos intervalos percentil, básico e normal com correção de
+viés. Curvas, coeficientes, efeitos e contrastes compartilham o cálculo.
+
+## agriRank 0.18.0.9004
+
+Ledger comum para curvas, coeficientes, efeitos e contrastes; detecção
+explícita de não convergência GAM, contagem de falhas por etapa e
+controle da fração válida.
+
+## agriRank 0.18.0.9003
+
+Reajuste centralizado para curvas, coeficientes, respostas substituídas,
+R2 de validação cruzada e ótimo inteiro, preservando pesos, fórmula,
+suporte e controles escalares de backend reconhecidos.
+
+## agriRank 0.18.0.9002
+
+Geração compartilhada de índices, frequências, instâncias de
+conglomerados e unidades, pesos de observação alinhados e
+multiplicadores wild Rademacher/Webb.
+
+## agriRank 0.18.0.9001
+
+Especificação interna de planos cases, estratificado, cluster,
+hierárquico de dois níveis e wild.
+
+## agriRank 0.17.0.9006
+
+- Phase 04F: Desdobramentos direcionais com ajuste global, por direção
+  ou estrato; contrastes de interação ART e relativos exploratórios.
+  Runtime validation pending.
+
+## agriRank 0.17.0.9005
+
+- Phase 04E: Nova agri_equivalence: TOST e hipóteses direcionais de
+  superioridade estocástica; margens explícitas, ajuste familiar,
+  inferência exploratória. Runtime validation pending.
+
+## agriRank 0.17.0.9004
+
+- Phase 04D: ART-C opt-in, contraste por células e multiplicidade com
+  famílias explícitas; IC pontuais identificados. Runtime validation
+  pending.
+
+## agriRank 0.17.0.9003
+
+- Phase 04C: Contrastes relativos genéricos exploratórios,
+  condicionamento completo por fator, proteção da dependência e controle
+  conjunto de maxT. Runtime validation pending.
+
+## agriRank 0.17.0.9002
+
+- Phase 04B: Intervalos percentis pontuais por bootstrap estratificado e
+  por blocos completos, com reamostragem conjunta. Runtime validation
+  pending.
+
+## agriRank 0.17.0.9001
+
+- Phase 04A: Distinção entre efeitos relativos ponderados e não
+  ponderados; preservação do estimando declarado. Runtime validation
+  pending.
+
+## agriRank 0.16.0.9006
+
+- Phase 03F: Missingness: preserve recorded-row denominators and expose
+  repeated-grid counts; cell diagnostics and report columns; reject
+  infinities and unsupported incomplete blocked/ART analyses; report
+  unavailable complete-subject comparator. Runtime validation pending.
+
+## agriRank 0.16.0.9005
+
+- Phase 03E: Multi-environment validation, descriptive replication by
+  environment, explicit fixed-environment target and refusal of
+  unsupported spatial adjustment; standalone descriptive spatial
+  coordinate audit. Runtime validation pending.
+
+## agriRank 0.16.0.9004
+
+- Phase 03D: Repeated: detect absent occasions; guard complete-data
+  engines and direct native wild entry; validate longitudinal
+  subject/time and reject unsupported formulas. Runtime validation
+  pending.
+
+## agriRank 0.16.0.9003
+
+- Phase 03C: Parcelas subdivididas, subsubdivididas e faixas: checagem
+  de ocupação e sobreposição de estratos, bloqueio de motores que
+  ignoram dependência, recusa de layouts incompletos ou replicados sem
+  identificação física suficiente. Runtime validation pending.
+
+## agriRank 0.16.0.9002
+
+- Phase 03B: Fatoriais: verificação de hierarquia completa para
+  ART/rankFD, codificação categórica, proteção de fatores quantitativos
+  e contagem de células sem grade cartesiana. Runtime validation
+  pending.
+
+## agriRank 0.16.0.9001
+
+- Phase 03A: DIC/DBC: validação de identificadores e blocos, seleção de
+  Friedman apenas para células completas e preservação de blocos em
+  fatoriais. Runtime validation pending.
+
+## agriRank 0.15.0.9006
+
+- Phase 02F: scientific review, implementation requirements and
+  validation protocols; no statistical implementation changes. Runtime
+  validation pending.
+
+## agriRank 0.15.0.9005
+
+- Phase 02E: scientific review, implementation requirements and
+  validation protocols; no statistical implementation changes. Runtime
+  validation pending.
+
+## agriRank 0.15.0.9004
+
+- Phase 02D: scientific review, implementation requirements and
+  validation protocols; no statistical implementation changes. Runtime
+  validation pending.
+
+## agriRank 0.15.0.9003
+
+- Phase 02C: targeted scientific review and reproducible benchmark
+  protocol; no statistical R implementation changes. Runtime validation
+  pending.
+
+## agriRank 0.15.0.9002
+
+- Phase 02B: targeted scientific review and reproducible benchmark
+  protocol; no statistical R implementation changes. Runtime validation
+  pending.
+
+## agriRank 0.15.0.9001
+
+- Phase 02A: targeted scientific review and reproducible benchmark
+  protocol; no statistical R implementation changes. Runtime validation
+  pending.
+
+## agriRank 0.14.1.9006
+
+- Phase 01E: consolidate phase 01 evidence, source manifest, open risks
+  and local validation gate. No additional statistical code changes.
+
+## agriRank 0.14.1.9005
+
+- Phase 01D: correct weighted pooled relative effect, singleton
+  resampling, weighted replacement-response and shared multivariate
+  refits; validate bootstrap inputs and nonfinite targets, clarify
+  limitations and revise CI matrix. R tests pending.
+
+## agriRank 0.14.1.9004
+
+- Phase 01C: consolidate specific scientific risks and acceptance
+  criteria; no changes to statistical code.
+
+## agriRank 0.14.1.9003
+
+- Phase 01B: freeze public and S3 signatures, record documented return
+  contracts, add compatibility checks and return-schema tests. No
+  statistical implementation changed; R execution pending.
+
+## agriRank 0.14.1.9002
+
+- Phase 01A: static inventory, API freeze candidate, risk register and
+  local audit instructions. No statistical R code changed. Runtime
+  validation pending.
+
+## agriRank 0.14.1.9001 (development snapshot, not runtime validated)
+
+- Preserve observation weights during curve/coefficient bootstrap
+  resampling.
+- Record complete-target replicate diagnostics; add basic and normal
+  pointwise intervals and optional minimum valid fraction.
+- Reject undefined, duplicated or self comparisons before generating
+  letters.
+- Guard prediction/observed alignment in report and augment outputs.
+- R runtime validation and broader bootstrap migration are pending.
+
 ## agriRank 0.14.1
 
 Patch release. Every item below comes from an independent audit of the

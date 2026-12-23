@@ -33,12 +33,14 @@ agri_pairs(
 
 - factor:
 
-  Factor to compare in native repeated wild-rank or Conover
-  simple-effect contrasts.
+  Factor to compare; all other treatment factors are automatically
+  included as conditioning variables. No marginal averaging is implied.
 
 - method:
 
-  Pairwise engine: `"wilcoxon"` or design-aware `"conover"`.
+  Pairwise engine: `"wilcoxon"`, design-aware `"conover"`, or explicit
+  `"artc"` for an ART fit. ART-C uses aligned ranks, not the response
+  scale.
 
 - adjust:
 
@@ -69,6 +71,10 @@ agri_pairs(
 
 ## Details
 
+ART-C is limited to independent or single-block-stratum full categorical
+factorial layouts. It uses all requested pairs as one multiplicity
+family; confidence intervals are pointwise and unadjusted.
+
 For `method = "conover"`, one-way/CRD comparisons are routed to the
 Kruskal-type Conover test and complete unreplicated RCBD comparisons are
 routed to the Friedman-type Conover test. In factorial experiments, use
@@ -83,10 +89,16 @@ max-T contrasts of the native repeated wild-rank engine. Set
 Letters are computed within each stratum, because groups compared in
 different simple-effect strata were never tested against each other.
 
-The letter display requires the complete set of pairs. A subset of
-comparisons, or a user-defined contrast that is not a simple difference
-between two groups, is refused rather than summarized into letters that
-would imply comparisons the analysis never performed.
+Generic Wilcoxon and Conover are restricted to independent cells or
+supported block layouts. Wilcoxon uses global adjustment across
+requested strata; Conover adjusts within each stratum; native wild uses
+joint maxT. In incomplete or replicated block comparisons, Wilcoxon
+returns undefined inference rather than falling back to an independent
+test. Paired HL is a Walsh pseudomedian; the median paired difference is
+separately reported. The letter display requires the complete set of
+pairs. A subset of comparisons, or a user-defined contrast that is not a
+simple difference between two groups, is refused rather than summarized
+into letters that would imply comparisons the analysis never performed.
 
 ## Value
 
@@ -123,13 +135,27 @@ agri_pairs(fit)
 #> 4     all      B      C           FALSE 0.4444444  -0.1111111     -1.9547864
 #> 5     all      B      D           FALSE 0.5555556   0.1111111      0.6914259
 #> 6     all      C      D           FALSE 0.7777778   0.5555556      1.4375976
-#>     p_value p_adjusted
-#> 1 1.0000000  1.0000000
-#> 2 0.4711700  1.0000000
-#> 3 0.8101812  1.0000000
-#> 4 0.8101812  1.0000000
-#> 5 0.8101812  1.0000000
-#> 6 0.1282053  0.7692317
+#>   median_paired_difference n_pairs
+#> 1                       NA      NA
+#> 2                       NA      NA
+#> 3                       NA      NA
+#> 4                       NA      NA
+#> 5                       NA      NA
+#> 6                       NA      NA
+#>                               effect_definition   p_value status p_adjusted
+#> 1 cross-cell superiority; Cliff delta; HL shift 1.0000000     ok  1.0000000
+#> 2 cross-cell superiority; Cliff delta; HL shift 0.4711700     ok  1.0000000
+#> 3 cross-cell superiority; Cliff delta; HL shift 0.8101812     ok  1.0000000
+#> 4 cross-cell superiority; Cliff delta; HL shift 0.8101812     ok  1.0000000
+#> 5 cross-cell superiority; Cliff delta; HL shift 0.8101812     ok  1.0000000
+#> 6 cross-cell superiority; Cliff delta; HL shift 0.1282053     ok  0.7692317
+#>   adjustment     adjustment_scope
+#> 1       holm all requested strata
+#> 2       holm all requested strata
+#> 3       holm all requested strata
+#> 4       holm all requested strata
+#> 5       holm all requested strata
+#> 6       holm all requested strata
 
 # Example 2: factorial simple effects
 if (requireNamespace("rankFD", quietly = TRUE)) {
@@ -141,10 +167,18 @@ if (requireNamespace("rankFD", quietly = TRUE)) {
 #> 1      B1     A1     A2           FALSE 0.41666667  -0.1666667     -0.2644787
 #> 2      B2     A1     A2           FALSE 0.27777778  -0.4444444     -0.7968625
 #> 3      B3     A1     A2           FALSE 0.08333333  -0.8333333     -2.3781495
-#>      p_value p_adjusted
-#> 1 0.68892056 0.68892056
-#> 2 0.22976627 0.45953254
-#> 3 0.02024057 0.06072171
+#>   median_paired_difference n_pairs
+#> 1                       NA      NA
+#> 2                       NA      NA
+#> 3                       NA      NA
+#>                               effect_definition    p_value status p_adjusted
+#> 1 cross-cell superiority; Cliff delta; HL shift 0.68892056     ok 0.68892056
+#> 2 cross-cell superiority; Cliff delta; HL shift 0.22976627     ok 0.45953254
+#> 3 cross-cell superiority; Cliff delta; HL shift 0.02024057     ok 0.06072171
+#>   adjustment     adjustment_scope
+#> 1       holm all requested strata
+#> 2       holm all requested strata
+#> 3       holm all requested strata
 
 # Example 3: Conover through the same interface
 if (requireNamespace("PMCMRplus", quietly = TRUE)) {
@@ -158,10 +192,10 @@ if (requireNamespace("PMCMRplus", quietly = TRUE)) {
 #> 1     all      B      A           FALSE 0.4223258 0.6777889  1.0000000
 #> 2     all      C      A           FALSE 1.0980471 0.2866556  0.8599668
 #> 3     all      C      B           FALSE 0.6757213 0.5078068  1.0000000
-#>                                         method
-#> 1 Conover all-pairs after Kruskal-type ranking
-#> 2 Conover all-pairs after Kruskal-type ranking
-#> 3 Conover all-pairs after Kruskal-type ranking
+#>                                         method adjustment adjustment_scope
+#> 1 Conover all-pairs after Kruskal-type ranking       holm   within stratum
+#> 2 Conover all-pairs after Kruskal-type ranking       holm   within stratum
+#> 3 Conover all-pairs after Kruskal-type ranking       holm   within stratum
 
 # Example 4: letters attached to the comparison table
 if (requireNamespace("multcompView", quietly = TRUE)) {
@@ -199,6 +233,7 @@ if (requireNamespace("multcompView", quietly = TRUE)) {
 }
 #> Warning: `B` = 99 is too small for confirmatory resampling inference: the smallest attainable p-value is 1/(B + 1) = 0.01000, so no result below that can be reported and the Monte Carlo error of any p-value near it is large. Use B >= 1999, or state the p floor explicitly when computing time limits the budget.
 #> Warning: B < 199 gives coarse Monte Carlo p-values; use >= 999 for analysis and >= 4999 for final work when feasible.
+#> Warning: Small bootstrap budget: use at least 999 replicates and check Monte Carlo stability for publication.
 #>   stratum group letter
 #> 1 control     1      a
 #> 2 control     2      a

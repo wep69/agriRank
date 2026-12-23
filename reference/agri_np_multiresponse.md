@@ -69,6 +69,12 @@ agri_np_multiresponse(formula, data, block = NULL, objective = "max",
 
 ## Details
 
+Jointly failed replicates are excluded for every response, with a
+minimum valid fraction of 0.8. The former bootstrap tail p-value is
+retained as an NA compatibility column; descriptive_tail_index is not a
+calibrated p-value. The optimum region is descriptive, not a calibrated
+confidence region.
+
 Nitrogen raises yield and lowers grain protein concentration, or raises
 both but with optima far apart. Fitting two curves separately answers
 each question and leaves the joint one untouched, because the two optima
@@ -120,7 +126,7 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
 
   # Example 1: the two optima and, above all, the distance between them
   mr <- agri_np_multiresponse(cbind(yield, protein) ~ N, d, block = block,
-                              B = 49, seed = 1, n = 60, k = 4)
+                              B = 9, seed = 1, n = 60, k = 4)
   mr
   # The two rates differ by about 37 kg/ha. That difference, not either
   # optimum on its own, is what a joint recommendation has to face.
@@ -133,108 +139,22 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
   # objective would get wrong
   d$lodging <- 20 + 0.10 * d$N + rnorm(nrow(d), 0, 2)
   agri_np_multiresponse(cbind(yield, lodging) ~ N, d, block = block,
-                        objective = c("max", "min"), B = 49, seed = 1,
+                        objective = c("max", "min"), B = 9, seed = 1,
                         n = 40, k = 4)
 }
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
 #> Optima of several responses to N, from one shared bootstrap
-#>   Resampling unit: whole levels of `block`   B = 49   level = 0.95
+#>   Resampling unit: whole levels of `block`   B = 9   level = 0.95
 #> 
 #>  response objective optimum lower upper replicates
-#>     yield       max   97.44 97.44 102.6         28
-#>   lodging       min    0.00  0.00   0.0         28
-#> 
-#>   Only 57% of replicates were usable. Resampling whole blocks
-#>   sometimes omits one, and a refit that never saw a block cannot predict
-#>   for it. Raise B to keep the same effective number of replicates.
+#>     yield       max   97.44 97.44 102.6          9
+#>   lodging       min    0.00  0.00   0.0          9
 #> 
 #> Distance between optima, both from the same resampled experiment:
 #> 
-#>         contrast difference lower upper p_value rank_correlation replicates
-#>  yield - lodging      97.44 97.44 102.6 0.06897               NA         28
+#>         contrast difference lower upper p_value descriptive_tail_index
+#>  yield - lodging      97.44 97.44 102.6      NA                    0.2
+#>  rank_correlation replicates
+#>                NA          9
 #> 
 #>   A joint region is not a compromise rate. Choosing one rate for two
 #>   responses is a decision about their relative value, not a statistical

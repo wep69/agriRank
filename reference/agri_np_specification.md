@@ -118,7 +118,7 @@ if (requireNamespace("np", quietly = TRUE)) {
 #> Number of regressors: 1
 #> Rademacher Wild Bootstrap (19 replications)
 #> 
-#> Test Statistic ‘Jn’: 2.937034    P Value: < 2.22e-16 ***
+#> Test Statistic ‘Jn’: 2.937034    P Value: 0 (0 of 19) ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> Null of correct specification is rejected at the 0.1% level

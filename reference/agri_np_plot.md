@@ -192,20 +192,7 @@ if (requireNamespace("quantreg", quietly = TRUE)) {
   agri_np_plot(fq, type = "forest", bootstrap = bt)
 }
 #> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
+#> Warning: Bootstrap recorded warnings in 14 replicates; inspect the diagnostics ledger.
 
 
 # Example 9: observed values, fitted curve and a bootstrap band. The same
@@ -227,32 +214,6 @@ if (requireNamespace("quantreg", quietly = TRUE)) {
   agri_np_plot(fq, type = "levels", B = 19, seed = 1)
 }
 #> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
+#> Warning: Bootstrap recorded warnings in 14 replicates; inspect the diagnostics ledger.
+#> Warning: Bootstrap recorded warnings in 14 replicates; inspect the diagnostics ledger.
 ```

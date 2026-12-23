@@ -1,8 +1,13 @@
 # Integer-Support Nonparametric Regression for Agronomy
 
-**Integer decision vignette** **Package:** `agriRank` **Version
-targeted:** `0.14.1` **Owns:** treatments whose admissible values are
-whole numbers, and the decision support that follows from that fact.
+**Integer decision vignette** **Package:** `agriRank` **Original version
+targeted:** `0.14.1`
+
+**Legacy source.** Retained for reference; examples and methods must be
+revalidated against the installed development version. See the new
+guides v19–v25 for updated workflows. **Owns:** treatments whose
+admissible values are whole numbers, and the decision support that
+follows from that fact.
 
 ------------------------------------------------------------------------
 
@@ -795,7 +800,7 @@ exchangeable with plots in other blocks.
 ``` r
 
 agri_integer_confset(boot_opt, level = 0.95)
-#> agriRank bootstrap confidence set for an integer optimum
+#> agriRank descriptive bootstrap mass set for an integer optimum
 #>   Level: 95%
 #>   Set: {6, 7, 8}
 #>   Included bootstrap mass: 0.9648

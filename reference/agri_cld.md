@@ -25,9 +25,10 @@ agri_cld(x, method = c("wilcoxon", "conover"), adjust = "holm",
   Comparison route, with the same vocabulary as
   [`agri_pairs`](https://wep69.github.io/agriRank/reference/agri_pairs.md):
   `"wilcoxon"` for the paired signed-rank route and `"conover"` for
-  design-aware all-pairs comparisons. The two can give different letters
-  on the same fit, so the route is an explicit argument rather than a
-  value forwarded through `...`.
+  design-aware all-pairs comparisons. The ART-C route is available as
+  `"artc"` for supported ART fits. These routes can give different
+  letters on the same fit, so the route is an explicit argument rather
+  than a value forwarded through `...`.
 
 - adjust:
 

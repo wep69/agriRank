@@ -109,18 +109,5 @@ if (requireNamespace("quantreg", quietly = TRUE)) {
   agri_np_plot(fit, type = "levels", bootstrap = attr(lv, "bootstrap"))
 }
 #> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
-#> Warning: Solution may be nonunique
+#> Warning: Bootstrap recorded warnings in 14 replicates; inspect the diagnostics ledger.
 ```

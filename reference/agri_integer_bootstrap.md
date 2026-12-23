@@ -48,7 +48,9 @@ If replicate \\b\\ has fitted optimum
 bootstrap probabilities summarize uncertainty over actual admissible
 decisions. When several integers tie in a replicate, its probability
 mass is divided equally among them. Blocked fits use whole-block
-resampling by default.
+resampling by default. Weighted fits are replayed with source-row
+weights; the original integer support is held fixed. Frequencies of
+optima do not establish confidence-set coverage.
 
 ## Value
 
@@ -85,7 +87,7 @@ boot_max
 
 # Example 2: the mass converted into a discrete confidence set
 agri_integer_confset(boot_max, level = 0.80)
-#> agriRank bootstrap confidence set for an integer optimum
+#> agriRank descriptive bootstrap mass set for an integer optimum
 #>   Level: 80%
 #>   Set: {6}
 #>   Included bootstrap mass: 0.8421

@@ -2,6 +2,9 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
+  directional-letters: directional-letters.html
+  publication-figures: publication-figures.html
+  publication-tables: publication-tables.html
   v01-design-crd-rcbd: v01-design-crd-rcbd.html
   v02-effects-conover-factorials: v02-effects-conover-factorials.html
   v03-hierarchical-designs-trends-ancova-power: v03-hierarchical-designs-trends-ancova-power.html
@@ -17,7 +20,14 @@ articles:
   v13-time-to-event-and-ranking-data: v13-time-to-event-and-ranking-data.html
   v14-from-curve-to-decision: v14-from-curve-to-decision.html
   v15-testing-assumptions-and-difficult-data: v15-testing-assumptions-and-difficult-data.html
-last_built: 2026-09-13T13:08Z
+  v19-estimandos-contrastes: v19-estimandos-contrastes.html
+  v20-bootstrap-fundamentos: v20-bootstrap-fundamentos.html
+  v21-bootstrap-dependencia: v21-bootstrap-dependencia.html
+  v22-regressao-doses: v22-regressao-doses.html
+  v23-regressao-dependente: v23-regressao-dependente.html
+  v24-decisoes-agronomicas: v24-decisoes-agronomicas.html
+  v25-estudo-fatorial-publicacao: v25-estudo-fatorial-publicacao.html
+last_built: 2026-12-23T18:58Z
 urls:
   reference: https://wep69.github.io/agriRank/reference
   article: https://wep69.github.io/agriRank/articles

@@ -123,6 +123,15 @@ van Buuren, S. and Groothuis-Oudshoorn, K. (2011). mice: Multivariate
 imputation by chained equations in R. *Journal of Statistical Software*,
 45(3), 1-67.
 
+## Note
+
+Pooling uses Rubin large-complete-sample degrees of freedom, assumes
+compatible imputation and analysis models, and requires every requested
+imputation to succeed. Agreement with complete-case analysis does not
+verify MAR. Row-dependent weights are not supported. See
+[`agri_np_boot_impute()`](https://wep69.github.io/agriRank/reference/agri_np_boot_impute.md)
+for the independent-row bootstrap-then-impute alternative.
+
 ## Examples
 
 ``` r
@@ -137,7 +146,7 @@ if (requireNamespace("mice", quietly = TRUE) &&
 
   # Example 1: the pooled curve, always printed beside the complete-case one.
   # m and B are small here for speed.
-  im <- agri_np_impute(yield ~ N, d, block = block, m = 3, B = 49,
+  im <- agri_np_impute(yield ~ N, d, block = block, m = 3, B = 19,
                        seed = 1, n = 40, k = 4)
   im
 

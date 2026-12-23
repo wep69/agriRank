@@ -79,7 +79,7 @@ if (requireNamespace("scam", quietly = TRUE)) {
   # where the constraint is true, not a better fit to these data.
 }
 #>        free constrained 
-#>   0.3623191   0.3619582 
+#>   0.3623191   0.3610344 
 
 # Example 4: an argument that does not exist is named rather than ignored
 try(update(f1, smoothing = 3))

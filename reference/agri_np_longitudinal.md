@@ -94,12 +94,20 @@ for the rank-based repeated-measures side,
 [`agri_np_regression`](https://wep69.github.io/agriRank/reference/agri_np_regression.md),
 [`agri_np_conformal`](https://wep69.github.io/agriRank/reference/agri_np_conformal.md).
 
+## Note
+
+The wrapper rejects interactions, transformed terms, offsets and
+no-intercept formulas instead of silently simplifying them. Subject and
+time identifiers must be complete and unique in combination. Resampling
+whole subjects does not model serial correlation explicitly.
+
 ## Examples
 
 ``` r
 if (requireNamespace("mgcv", quietly = TRUE)) {
   set.seed(31)
-  d <- expand.grid(N = seq(0, 200, 50), plot = factor(1:12), time = factor(1:3))
+  d <- expand.grid(plot = factor(1:12), time = factor(1:3))
+  d$N <- rep(seq(0, 200, 50), length.out = 12)[as.integer(d$plot)]
   d$yield <- 3 + 0.03 * d$N - 0.00009 * d$N^2 +
     as.numeric(d$plot) * 0.15 + as.numeric(d$time) * 0.4 + rnorm(nrow(d), 0, 0.25)
 
@@ -121,22 +129,6 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
   d1 <- d[!duplicated(d$plot), ]
   try(agri_np_longitudinal(yield ~ N, d1, subject = plot, time = time))
 }
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
-#> Warning: factor levels 1 not in original fit
+#> Warning: Only 48 of 49 bootstrap replicates are valid; inference is conditional on successful refits and may be unreliable.
 #> Error : Every level of `plot` appears once, so these data are not repeated measurements. Use agri_np_regression() directly.
 ```

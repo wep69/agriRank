@@ -30,8 +30,8 @@ agri_conover(
 
 - factor:
 
-  Optional treatment factor to compare. If omitted, remaining treatment
-  factors are used.
+  Optional treatment factor to compare, conditioning on all other
+  treatment factors. If omitted, remaining treatment factors are used.
 
 - adjust:
 
@@ -118,13 +118,13 @@ if (requireNamespace("PMCMRplus", quietly = TRUE))
 #> 4     all      D      A           FALSE 2.9165278 0.006898468 0.04139081
 #> 5     all      D      B           FALSE 2.2249800 0.034315288 0.13726115
 #> 6     all      D      C           FALSE 0.5111441 0.613257377 0.98983185
-#>                                         method
-#> 1 Conover all-pairs after Kruskal-type ranking
-#> 2 Conover all-pairs after Kruskal-type ranking
-#> 3 Conover all-pairs after Kruskal-type ranking
-#> 4 Conover all-pairs after Kruskal-type ranking
-#> 5 Conover all-pairs after Kruskal-type ranking
-#> 6 Conover all-pairs after Kruskal-type ranking
+#>                                         method adjustment adjustment_scope
+#> 1 Conover all-pairs after Kruskal-type ranking       holm   within stratum
+#> 2 Conover all-pairs after Kruskal-type ranking       holm   within stratum
+#> 3 Conover all-pairs after Kruskal-type ranking       holm   within stratum
+#> 4 Conover all-pairs after Kruskal-type ranking       holm   within stratum
+#> 5 Conover all-pairs after Kruskal-type ranking       holm   within stratum
+#> 6 Conover all-pairs after Kruskal-type ranking       holm   within stratum
 
 # Example 2: complete RCBD
 set.seed(12)
@@ -140,13 +140,13 @@ if (requireNamespace("PMCMRplus", quietly = TRUE))
 #> 4     all      D      A            TRUE -14.722432 2.526247e-10 1.515748e-09
 #> 5     all      D      B            TRUE -11.258330 1.028566e-08 6.171394e-08
 #> 6     all      D      C            TRUE  -5.196152 1.085497e-04 6.512983e-04
-#>                                          method
-#> 1 Conover all-pairs after Friedman-type ranking
-#> 2 Conover all-pairs after Friedman-type ranking
-#> 3 Conover all-pairs after Friedman-type ranking
-#> 4 Conover all-pairs after Friedman-type ranking
-#> 5 Conover all-pairs after Friedman-type ranking
-#> 6 Conover all-pairs after Friedman-type ranking
+#>                                          method adjustment adjustment_scope
+#> 1 Conover all-pairs after Friedman-type ranking bonferroni   within stratum
+#> 2 Conover all-pairs after Friedman-type ranking bonferroni   within stratum
+#> 3 Conover all-pairs after Friedman-type ranking bonferroni   within stratum
+#> 4 Conover all-pairs after Friedman-type ranking bonferroni   within stratum
+#> 5 Conover all-pairs after Friedman-type ranking bonferroni   within stratum
+#> 6 Conover all-pairs after Friedman-type ranking bonferroni   within stratum
 
 # Example 3: factorial simple effects
 if (requireNamespace("rankFD", quietly = TRUE) && requireNamespace("PMCMRplus", quietly = TRUE)) {
@@ -165,13 +165,13 @@ if (requireNamespace("rankFD", quietly = TRUE) && requireNamespace("PMCMRplus", 
 #> 4      S2     C2     C1           FALSE  1.7677030 0.1025043  0.3075129
 #> 5      S2     C3     C1           FALSE  1.1048144 0.2909001  0.5818002
 #> 6      S2     C3     C2           FALSE -0.6628886 0.5199321  0.5818002
-#>                                         method
-#> 1 Conover all-pairs after Kruskal-type ranking
-#> 2 Conover all-pairs after Kruskal-type ranking
-#> 3 Conover all-pairs after Kruskal-type ranking
-#> 4 Conover all-pairs after Kruskal-type ranking
-#> 5 Conover all-pairs after Kruskal-type ranking
-#> 6 Conover all-pairs after Kruskal-type ranking
+#>                                         method adjustment adjustment_scope
+#> 1 Conover all-pairs after Kruskal-type ranking       holm   within stratum
+#> 2 Conover all-pairs after Kruskal-type ranking       holm   within stratum
+#> 3 Conover all-pairs after Kruskal-type ranking       holm   within stratum
+#> 4 Conover all-pairs after Kruskal-type ranking       holm   within stratum
+#> 5 Conover all-pairs after Kruskal-type ranking       holm   within stratum
+#> 6 Conover all-pairs after Kruskal-type ranking       holm   within stratum
 
 # Example 4: compact letter display attached to the comparison table
 if (requireNamespace("PMCMRplus", quietly = TRUE) &&

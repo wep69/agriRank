@@ -29,6 +29,14 @@ set rather than a fractional confidence interval.
 
 An object of class `agri_integer_confset`.
 
+## Note
+
+Bootstrap locations and tail indices are descriptive unless calibrated
+for the design. Legacy p-value fields in optimum contrasts are not
+inferential and are returned as missing. Use
+[`agri_np_optimum_set()`](https://wep69.github.io/agriRank/reference/agri_np_optimum_set.md)
+for grid candidate sets based on simultaneous bands.
+
 ## Examples
 
 ``` r
@@ -42,7 +50,7 @@ bt <- agri_integer_bootstrap(fit, B = 19, seed = 5)
 # Example 1: the densities that together carry at least 80 percent of the
 # bootstrap mass
 agri_integer_confset(bt, level = 0.80)
-#> agriRank bootstrap confidence set for an integer optimum
+#> agriRank descriptive bootstrap mass set for an integer optimum
 #>   Level: 80%
 #>   Set: {5, 6}
 #>   Included bootstrap mass: 1
@@ -50,7 +58,7 @@ agri_integer_confset(bt, level = 0.80)
 # Example 2: a higher level admits more densities, exactly as a wider
 # confidence interval covers more values
 agri_integer_confset(bt, level = 0.90)
-#> agriRank bootstrap confidence set for an integer optimum
+#> agriRank descriptive bootstrap mass set for an integer optimum
 #>   Level: 90%
 #>   Set: {5, 6}
 #>   Included bootstrap mass: 1

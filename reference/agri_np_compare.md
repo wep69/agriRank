@@ -48,7 +48,7 @@ agri_np_compare(formula, data, methods = c("smoothing_spline", "loess", "kernel"
   training and the estimate refers to another plot in a block already
   observed. `"new_block"` holds out whole blocks, which is the error of
   predicting where nothing was measured and the relevant one for a
-  recommendation. The first is always the more flattering. Under
+  recommendation. These are different prediction targets. Under
   `"new_block"` the block term is dropped from the fold models, since a
   block that was held out has no estimated effect and a model carrying
   it could only return `NA` for every held-out row.
@@ -73,6 +73,11 @@ The same fold rule is used by
 when `cv = TRUE`, so the two cross-validation routines of the package
 cannot report different validated errors for the same model.
 
+Fitting weights are subset by training rows; evaluation metrics are
+unweighted. Candidates with any nonfinite held-out prediction are not
+ranked. The predictions and fold_diagnostics attributes record all
+held-out rows and failures.
+
 Results rank predictive error only and do not establish that one method
 has a more appropriate estimand or inferential null hypothesis.
 
@@ -94,14 +99,14 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
 }
 #>             method  n      RMSE       MAE     MedAE        bias  Spearman
 #> 1 smoothing_spline 40 0.4201032 0.3621619 0.3304382 0.007771652 0.8116464
-#> 2              gam 40 0.4221668 0.3628213 0.3292572 0.008997814 0.8052963
+#> 2              gam 40 0.4221668 0.3628213 0.3292572 0.008997814 0.8059339
 #> 3            loess 40 0.4384154 0.3775750 0.3461109 0.011263442 0.8037572
-#> 4         quantile 40 0.4743565 0.3768898 0.3642500 0.076072679 0.8304439
-#>   selected_metric failures
-#> 1       0.4201032        0
-#> 2       0.4221668        0
-#> 3       0.4384154        0
-#> 4       0.4743565        0
+#> 4         quantile 40 0.4743565 0.3768898 0.3642500 0.076072679 0.8328410
+#>   selected_metric failures coverage eligible
+#> 1       0.4201032        0        1     TRUE
+#> 2       0.4221668        0        1     TRUE
+#> 3       0.4384154        0        1     TRUE
+#> 4       0.4743565        0        1     TRUE
 
 # Example 2: median absolute error, less sensitive to a single bad plot
 agri_np_compare(yield ~ dose, agri_dose, kfold = 4, seed = 1,
@@ -109,9 +114,9 @@ agri_np_compare(yield ~ dose, agri_dose, kfold = 4, seed = 1,
 #>             method  n      RMSE       MAE     MedAE        bias  Spearman
 #> 1 smoothing_spline 40 0.4201032 0.3621619 0.3304382 0.007771652 0.8116464
 #> 2            loess 40 0.4384154 0.3775750 0.3461109 0.011263442 0.8037572
-#>   selected_metric failures
-#> 1       0.3304382        0
-#> 2       0.3461109        0
+#>   selected_metric failures coverage eligible
+#> 1       0.3304382        0        1     TRUE
+#> 2       0.3461109        0        1     TRUE
 
 # Example 3: keeping the agronomic block in every candidate model
 if (requireNamespace("mgcv", quietly = TRUE)) {
@@ -120,11 +125,10 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
   # A difference of a few hundredths of a Mg/ha between engines is not
   # agronomic evidence; prefer the engine justified by the design.
 }
-#> Warning: Solution may be nonunique
-#>     method  n      RMSE       MAE    MedAE         bias  Spearman
-#> 1      gam 40 0.2309309 0.1927477 0.159037 -0.005693134 0.9354097
-#> 2 quantile 40 0.4491076 0.3940188 0.420250 -0.048831250 0.8722736
-#>   selected_metric failures
-#> 1       0.2309309        0
-#> 2       0.4491076        0
+#>     method  n      RMSE       MAE     MedAE          bias  Spearman
+#> 1      gam 40 0.2261951 0.1858913 0.1426348 -0.0008837159 0.9342840
+#> 2 quantile 40 0.4670709 0.3953850 0.3458333 -0.1087516667 0.8984474
+#>   selected_metric failures coverage eligible
+#> 1       0.2261951        0        1     TRUE
+#> 2       0.4670709        0        1     TRUE
 ```

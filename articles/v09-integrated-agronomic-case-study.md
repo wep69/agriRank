@@ -1,10 +1,14 @@
 # Integrated Agronomic Case Study: Design to Report
 
-**Integrated instructional vignette** **Package:** `agriRank` **Version
-targeted:** `0.14.1` **Purpose:** a practical starting point for
-students, researchers, reviewers and analysts who need to move from a
-field notebook to a defensible agronomic recommendation, without losing
-the logic of the experimental design along the way.
+**Integrated instructional vignette** **Package:** `agriRank` **Original
+version targeted:** `0.14.1`
+
+**Legacy source.** Retained for reference; examples and methods must be
+revalidated against the installed development version. See the new
+guides v19–v25 for updated workflows. **Purpose:** a practical starting
+point for students, researchers, reviewers and analysts who need to move
+from a field notebook to a defensible agronomic recommendation, without
+losing the logic of the experimental design along the way.
 
 ------------------------------------------------------------------------
 
@@ -367,6 +371,9 @@ design_summary(des)
 #> 
 #> attr(,"class")
 #> [1] "agri_validation"
+#> 
+#> $environment_layout
+#> NULL
 ```
 
 ### 5.2 Validate it
@@ -590,19 +597,19 @@ For this experiment the reading is:
 
 eff <- agri_effects(fit)
 eff
-#>     cell n   median mean_rank relative_effect
-#> 1  C1::0 5 17.91560      44.2       0.6866667
-#> 2  C1::2 5 17.00924      28.4       0.4233333
-#> 3  C1::4 5 15.12592      13.8       0.1800000
-#> 4  C1::6 5 14.23396       4.8       0.0300000
-#> 5  C2::0 5 19.93798      56.6       0.8933333
-#> 6  C2::2 5 17.80665      40.8       0.6300000
-#> 7  C2::4 5 17.57829      35.0       0.5333333
-#> 8  C2::6 5 16.62329      24.8       0.3633333
-#> 9  C3::0 5 19.33881      52.4       0.8233333
-#> 10 C3::2 5 17.46599      35.6       0.5433333
-#> 11 C3::4 5 16.15833      20.6       0.2933333
-#> 12 C3::6 5 14.27567       9.0       0.1000000
+#>     cell n   median mean_rank relative_effect relative_effect_unweighted
+#> 1  C1::0 5 17.91560      44.2      0.72833333                 0.72833333
+#> 2  C1::2 5 17.00924      28.4      0.46500000                 0.46500000
+#> 3  C1::4 5 15.12592      13.8      0.22166667                 0.22166667
+#> 4  C1::6 5 14.23396       4.8      0.07166667                 0.07166667
+#> 5  C2::0 5 19.93798      56.6      0.93500000                 0.93500000
+#> 6  C2::2 5 17.80665      40.8      0.67166667                 0.67166667
+#> 7  C2::4 5 17.57829      35.0      0.57500000                 0.57500000
+#> 8  C2::6 5 16.62329      24.8      0.40500000                 0.40500000
+#> 9  C3::0 5 19.33881      52.4      0.86500000                 0.86500000
+#> 10 C3::2 5 17.46599      35.6      0.58500000                 0.58500000
+#> 11 C3::4 5 16.15833      20.6      0.33500000                 0.33500000
+#> 12 C3::6 5 14.27567       9.0      0.14166667                 0.14166667
 ```
 
 Two quantities are reported per treatment cell, and the choice is
@@ -699,15 +706,15 @@ head(as.data.frame(cmp), 8)
 #> 6     all  C1::6  C1::4            TRUE  2.045262 4.683749e-02 7.493998e-01
 #> 7     all  C2::0  C1::0            TRUE -2.954268 5.017100e-03 1.204104e-01
 #> 8     all  C2::0  C1::2            TRUE -6.135787 2.131004e-07 1.022882e-05
-#>                                          method
-#> 1 Conover all-pairs after Friedman-type ranking
-#> 2 Conover all-pairs after Friedman-type ranking
-#> 3 Conover all-pairs after Friedman-type ranking
-#> 4 Conover all-pairs after Friedman-type ranking
-#> 5 Conover all-pairs after Friedman-type ranking
-#> 6 Conover all-pairs after Friedman-type ranking
-#> 7 Conover all-pairs after Friedman-type ranking
-#> 8 Conover all-pairs after Friedman-type ranking
+#>                                          method adjustment adjustment_scope
+#> 1 Conover all-pairs after Friedman-type ranking       holm   within stratum
+#> 2 Conover all-pairs after Friedman-type ranking       holm   within stratum
+#> 3 Conover all-pairs after Friedman-type ranking       holm   within stratum
+#> 4 Conover all-pairs after Friedman-type ranking       holm   within stratum
+#> 5 Conover all-pairs after Friedman-type ranking       holm   within stratum
+#> 6 Conover all-pairs after Friedman-type ranking       holm   within stratum
+#> 7 Conover all-pairs after Friedman-type ranking       holm   within stratum
+#> 8 Conover all-pairs after Friedman-type ranking       holm   within stratum
 ```
 
 The Conover procedure operates on the same within-block ranks that the
@@ -778,7 +785,7 @@ multiplicity hidden.
 C <- rbind("C2 vs the other two" = c(-0.5, 1, -0.5))
 agri_contrast(fit, C)
 #> Error:
-#> ! General user-defined contrasts are currently implemented for the native repeated wild-rank engine. Use the backend object for other engines.
+#> ! Contrast matrix must have finite numeric columns matching the cell grid.
 ```
 
 The refusal is worth reading carefully, because it is a limitation of
@@ -891,19 +898,15 @@ cmp_eng <- agri_np_compare(
   methods = c("gam", "kernel", "quantile"),
   block = block, kfold = 5, seed = 1
 )
-#> Warning in rq.fit.br(x, y, tau = tau, ...): Solution may be nonunique
-#> Warning in rq.fit.br(x, y, tau = tau, ...): Solution may be nonunique
-#> Warning in rq.fit.br(x, y, tau = tau, ...): Solution may be nonunique
-#> Warning in rq.fit.br(x, y, tau = tau, ...): Solution may be nonunique
 cmp_eng
 #>     method  n     RMSE       MAE     MedAE       bias  Spearman selected_metric
-#> 1   kernel 60 1.194009 0.9657748 0.8409605 0.00639163 0.7494928        1.194009
-#> 2 quantile 60 1.202536 0.9424161 0.7556347 0.19524875 0.7937196        1.202536
-#> 3      gam 60 1.251441 1.0110466 0.9423772 0.02306380 0.7676147        1.251441
-#>   failures
-#> 1        0
-#> 2        0
-#> 3        0
+#> 1   kernel 60 1.168359 0.9330968 0.8116087 0.01378649 0.7529168        1.168359
+#> 2      gam 60 1.240697 1.0101876 0.9536342 0.01055810 0.7679611        1.240697
+#> 3 quantile 60 1.284163 0.9987134 0.8814844 0.21946310 0.7737238        1.284163
+#>   failures coverage eligible
+#> 1        0        1     TRUE
+#> 2        0        1     TRUE
+#> 3        0        1     TRUE
 ```
 
 Note the `failures` column. An engine that cannot carry the declared
@@ -941,7 +944,7 @@ interval for the curve, not for a plot.
 
 agri_np_diagnostics(npfit, cv = TRUE, seed = 1)$r2
 #>   pseudo_r2     cv_r2 spearman_r2 effective_df  n
-#> 1 0.6791348 0.5723812   0.6748208     1.000217 60
+#> 1 0.6791348 0.5796918   0.6748208     1.000217 60
 ```
 
 Three indices are reported side by side because they answer three
@@ -1189,7 +1192,7 @@ fit_var <- agri_np_regression(biomass ~ salinity + cultivar, base,
                               gam_structure = "varying")
 fit_var$formula_used
 #> biomass ~ cultivar + s(salinity, by = cultivar, k = 3) + block
-#> <environment: 0x55d36f4ee838>
+#> <environment: 0x556b9152cd70>
 ```
 
 One smooth of salinity is now fitted per cultivar:
@@ -1285,10 +1288,14 @@ qc <- suppressWarnings(
   agri_np_quantile_curves(biomass ~ salinity, base, block = block,
                           quantiles = c(0.25, 0.5, 0.75), n = 50))
 qc$summary
-#>   quantile fitted_min fitted_max    range  coverage   deviation tracking
-#> 1     0.25   13.70622   18.18141 4.475191 0.1666667 -0.08333333     TRUE
-#> 2     0.50   14.53531   18.87475 4.339440 0.5500000  0.05000000     TRUE
-#> 3     0.75   15.68427   19.65917 3.974902 0.7333333 -0.01666667     TRUE
+#>   quantile fitted_min fitted_max    range  coverage coverage_strict
+#> 1     0.25   13.70622   18.18141 4.475191 0.1666667       0.1666667
+#> 2     0.50   14.53531   18.87475 4.339440 0.5500000       0.5500000
+#> 3     0.75   15.68427   19.65917 3.974902 0.7333333       0.7333333
+#>   pinball_loss   deviation tracking
+#> 1    0.3141570 -0.08333333     TRUE
+#> 2    0.4344093  0.05000000     TRUE
+#> 3    0.3416761 -0.01666667     TRUE
 ```
 
 Read `deviation` before anything else. It is the gap between the share
@@ -1351,140 +1358,10 @@ nd2 <- data.frame(salinity = c(0, 3, 6),
 
 an <- as.data.frame(agri_np_predict(npfit, nd2, interval = "confidence"))
 bo <- as.data.frame(agri_np_bootstrap(npfit, newdata = nd2, B = 199, seed = 2))
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
-#> Warning in predict.gam(eng, newdata = newdata, type = "response"): factor
-#> levels 3 not in original fit
+#> Warning: Only 131 of 199 bootstrap replicates are valid; inference is
+#> conditional on successful refits and may be unreliable.
+#> Warning: Bootstrap recorded warnings in 67 replicates; inspect the diagnostics
+#> ledger.
 co <- as.data.frame(agri_np_conformal(npfit, newdata = nd2, level = 0.95,
                                       seed = 1))
 
@@ -1837,7 +1714,7 @@ across resampled experiments.
 ``` r
 
 agri_integer_confset(ib, level = 0.90)
-#> agriRank bootstrap confidence set for an integer optimum
+#> agriRank descriptive bootstrap mass set for an integer optimum
 #>   Level: 90%
 #>   Set: {5, 6}
 #>   Included bootstrap mass: 0.995
@@ -2020,12 +1897,99 @@ agri_missing_report(des_m)
 #>  [1]  70  71  74  80  82  85  98 102 103 106 109 111 116 124 125 129 133 134 140
 #> [20] 160 165 166 182 184 194 202 205 213 214 215
 #> 
+#> $n_expected
+#> [1] 240
+#> 
+#> $n_absent_rows
+#> [1] 0
+#> 
+#> $n_missing_total
+#> [1] 30
+#> 
+#> $missing_rate_total
+#> [1] 0.125
+#> 
 #> $assumption_note
 #> [1] "The missingness mechanism cannot be established from observed data alone. MCAR/MAR/MNAR assumptions require scientific justification and sensitivity analysis."
 #> 
 #> $repeated
 #> $repeated$n_subjects
 #> [1] 60
+#> 
+#> $repeated$n_expected
+#> [1] 240
+#> 
+#> $repeated$n_absent_rows
+#> [1] 0
+#> 
+#> $repeated$n_missing_total
+#> [1] 30
+#> 
+#> $repeated$missing_rate_total
+#> [1] 0.125
+#> 
+#> $repeated$absent_matrix
+#>               20    35    50    65
+#> C1@@1_C1_0 FALSE FALSE FALSE FALSE
+#> C1@@1_C1_2 FALSE FALSE FALSE FALSE
+#> C1@@1_C1_4 FALSE FALSE FALSE FALSE
+#> C1@@1_C1_6 FALSE FALSE FALSE FALSE
+#> C1@@2_C1_0 FALSE FALSE FALSE FALSE
+#> C1@@2_C1_2 FALSE FALSE FALSE FALSE
+#> C1@@2_C1_4 FALSE FALSE FALSE FALSE
+#> C1@@2_C1_6 FALSE FALSE FALSE FALSE
+#> C1@@3_C1_0 FALSE FALSE FALSE FALSE
+#> C1@@3_C1_2 FALSE FALSE FALSE FALSE
+#> C1@@3_C1_4 FALSE FALSE FALSE FALSE
+#> C1@@3_C1_6 FALSE FALSE FALSE FALSE
+#> C1@@4_C1_0 FALSE FALSE FALSE FALSE
+#> C1@@4_C1_2 FALSE FALSE FALSE FALSE
+#> C1@@4_C1_4 FALSE FALSE FALSE FALSE
+#> C1@@4_C1_6 FALSE FALSE FALSE FALSE
+#> C1@@5_C1_0 FALSE FALSE FALSE FALSE
+#> C1@@5_C1_2 FALSE FALSE FALSE FALSE
+#> C1@@5_C1_4 FALSE FALSE FALSE FALSE
+#> C1@@5_C1_6 FALSE FALSE FALSE FALSE
+#> C2@@1_C2_0 FALSE FALSE FALSE FALSE
+#> C2@@1_C2_2 FALSE FALSE FALSE FALSE
+#> C2@@1_C2_4 FALSE FALSE FALSE FALSE
+#> C2@@1_C2_6 FALSE FALSE FALSE FALSE
+#> C2@@2_C2_0 FALSE FALSE FALSE FALSE
+#> C2@@2_C2_2 FALSE FALSE FALSE FALSE
+#> C2@@2_C2_4 FALSE FALSE FALSE FALSE
+#> C2@@2_C2_6 FALSE FALSE FALSE FALSE
+#> C2@@3_C2_0 FALSE FALSE FALSE FALSE
+#> C2@@3_C2_2 FALSE FALSE FALSE FALSE
+#> C2@@3_C2_4 FALSE FALSE FALSE FALSE
+#> C2@@3_C2_6 FALSE FALSE FALSE FALSE
+#> C2@@4_C2_0 FALSE FALSE FALSE FALSE
+#> C2@@4_C2_2 FALSE FALSE FALSE FALSE
+#> C2@@4_C2_4 FALSE FALSE FALSE FALSE
+#> C2@@4_C2_6 FALSE FALSE FALSE FALSE
+#> C2@@5_C2_0 FALSE FALSE FALSE FALSE
+#> C2@@5_C2_2 FALSE FALSE FALSE FALSE
+#> C2@@5_C2_4 FALSE FALSE FALSE FALSE
+#> C2@@5_C2_6 FALSE FALSE FALSE FALSE
+#> C3@@1_C3_0 FALSE FALSE FALSE FALSE
+#> C3@@1_C3_2 FALSE FALSE FALSE FALSE
+#> C3@@1_C3_4 FALSE FALSE FALSE FALSE
+#> C3@@1_C3_6 FALSE FALSE FALSE FALSE
+#> C3@@2_C3_0 FALSE FALSE FALSE FALSE
+#> C3@@2_C3_2 FALSE FALSE FALSE FALSE
+#> C3@@2_C3_4 FALSE FALSE FALSE FALSE
+#> C3@@2_C3_6 FALSE FALSE FALSE FALSE
+#> C3@@3_C3_0 FALSE FALSE FALSE FALSE
+#> C3@@3_C3_2 FALSE FALSE FALSE FALSE
+#> C3@@3_C3_4 FALSE FALSE FALSE FALSE
+#> C3@@3_C3_6 FALSE FALSE FALSE FALSE
+#> C3@@4_C3_0 FALSE FALSE FALSE FALSE
+#> C3@@4_C3_2 FALSE FALSE FALSE FALSE
+#> C3@@4_C3_4 FALSE FALSE FALSE FALSE
+#> C3@@4_C3_6 FALSE FALSE FALSE FALSE
+#> C3@@5_C3_0 FALSE FALSE FALSE FALSE
+#> C3@@5_C3_2 FALSE FALSE FALSE FALSE
+#> C3@@5_C3_4 FALSE FALSE FALSE FALSE
+#> C3@@5_C3_6 FALSE FALSE FALSE FALSE
 #> 
 #> $repeated$n_occasions
 #> [1] 4
@@ -2120,6 +2084,39 @@ agri_missing_report(des_m)
 #> C3@@5_C3_2 TRUE  TRUE  TRUE  TRUE
 #> C3@@5_C3_4 TRUE  TRUE FALSE  TRUE
 #> C3@@5_C3_6 TRUE  TRUE  TRUE  TRUE
+#> 
+#> 
+#> $by_cell
+#>    cultivar time n_rows n_observed n_missing missing_rate
+#> 1        C1   20     20         20         0         0.00
+#> 2        C1   35     20         17         3         0.15
+#> 3        C1   50     20         16         4         0.20
+#> 4        C1   65     20         15         5         0.25
+#> 5        C2   20     20         20         0         0.00
+#> 6        C2   35     20         15         5         0.25
+#> 7        C2   50     20         18         2         0.10
+#> 8        C2   65     20         18         2         0.10
+#> 9        C3   20     20         20         0         0.00
+#> 10       C3   35     20         15         5         0.25
+#> 11       C3   50     20         17         3         0.15
+#> 12       C3   65     20         19         1         0.05
+#> 
+#> $cell_layout
+#> $cell_layout$expected
+#> [1] 12
+#> 
+#> $cell_layout$observed
+#> [1] 12
+#> 
+#> $cell_layout$duplicate
+#> [1] TRUE
+#> 
+#> $cell_layout$levels
+#> cultivar     time 
+#>        3        4 
+#> 
+#> $cell_layout$n_cells_without_response
+#> [1] 0
 #> 
 #> 
 #> attr(,"class")
@@ -2367,12 +2364,99 @@ ms
 #>  [1]  70  71  74  80  82  85  98 102 103 106 109 111 116 124 125 129 133 134 140
 #> [20] 160 165 166 182 184 194 202 205 213 214 215
 #> 
+#> $n_expected
+#> [1] 240
+#> 
+#> $n_absent_rows
+#> [1] 0
+#> 
+#> $n_missing_total
+#> [1] 30
+#> 
+#> $missing_rate_total
+#> [1] 0.125
+#> 
 #> $assumption_note
 #> [1] "The missingness mechanism cannot be established from observed data alone. MCAR/MAR/MNAR assumptions require scientific justification and sensitivity analysis."
 #> 
 #> $repeated
 #> $repeated$n_subjects
 #> [1] 60
+#> 
+#> $repeated$n_expected
+#> [1] 240
+#> 
+#> $repeated$n_absent_rows
+#> [1] 0
+#> 
+#> $repeated$n_missing_total
+#> [1] 30
+#> 
+#> $repeated$missing_rate_total
+#> [1] 0.125
+#> 
+#> $repeated$absent_matrix
+#>               20    35    50    65
+#> C1@@1_C1_0 FALSE FALSE FALSE FALSE
+#> C1@@1_C1_2 FALSE FALSE FALSE FALSE
+#> C1@@1_C1_4 FALSE FALSE FALSE FALSE
+#> C1@@1_C1_6 FALSE FALSE FALSE FALSE
+#> C1@@2_C1_0 FALSE FALSE FALSE FALSE
+#> C1@@2_C1_2 FALSE FALSE FALSE FALSE
+#> C1@@2_C1_4 FALSE FALSE FALSE FALSE
+#> C1@@2_C1_6 FALSE FALSE FALSE FALSE
+#> C1@@3_C1_0 FALSE FALSE FALSE FALSE
+#> C1@@3_C1_2 FALSE FALSE FALSE FALSE
+#> C1@@3_C1_4 FALSE FALSE FALSE FALSE
+#> C1@@3_C1_6 FALSE FALSE FALSE FALSE
+#> C1@@4_C1_0 FALSE FALSE FALSE FALSE
+#> C1@@4_C1_2 FALSE FALSE FALSE FALSE
+#> C1@@4_C1_4 FALSE FALSE FALSE FALSE
+#> C1@@4_C1_6 FALSE FALSE FALSE FALSE
+#> C1@@5_C1_0 FALSE FALSE FALSE FALSE
+#> C1@@5_C1_2 FALSE FALSE FALSE FALSE
+#> C1@@5_C1_4 FALSE FALSE FALSE FALSE
+#> C1@@5_C1_6 FALSE FALSE FALSE FALSE
+#> C2@@1_C2_0 FALSE FALSE FALSE FALSE
+#> C2@@1_C2_2 FALSE FALSE FALSE FALSE
+#> C2@@1_C2_4 FALSE FALSE FALSE FALSE
+#> C2@@1_C2_6 FALSE FALSE FALSE FALSE
+#> C2@@2_C2_0 FALSE FALSE FALSE FALSE
+#> C2@@2_C2_2 FALSE FALSE FALSE FALSE
+#> C2@@2_C2_4 FALSE FALSE FALSE FALSE
+#> C2@@2_C2_6 FALSE FALSE FALSE FALSE
+#> C2@@3_C2_0 FALSE FALSE FALSE FALSE
+#> C2@@3_C2_2 FALSE FALSE FALSE FALSE
+#> C2@@3_C2_4 FALSE FALSE FALSE FALSE
+#> C2@@3_C2_6 FALSE FALSE FALSE FALSE
+#> C2@@4_C2_0 FALSE FALSE FALSE FALSE
+#> C2@@4_C2_2 FALSE FALSE FALSE FALSE
+#> C2@@4_C2_4 FALSE FALSE FALSE FALSE
+#> C2@@4_C2_6 FALSE FALSE FALSE FALSE
+#> C2@@5_C2_0 FALSE FALSE FALSE FALSE
+#> C2@@5_C2_2 FALSE FALSE FALSE FALSE
+#> C2@@5_C2_4 FALSE FALSE FALSE FALSE
+#> C2@@5_C2_6 FALSE FALSE FALSE FALSE
+#> C3@@1_C3_0 FALSE FALSE FALSE FALSE
+#> C3@@1_C3_2 FALSE FALSE FALSE FALSE
+#> C3@@1_C3_4 FALSE FALSE FALSE FALSE
+#> C3@@1_C3_6 FALSE FALSE FALSE FALSE
+#> C3@@2_C3_0 FALSE FALSE FALSE FALSE
+#> C3@@2_C3_2 FALSE FALSE FALSE FALSE
+#> C3@@2_C3_4 FALSE FALSE FALSE FALSE
+#> C3@@2_C3_6 FALSE FALSE FALSE FALSE
+#> C3@@3_C3_0 FALSE FALSE FALSE FALSE
+#> C3@@3_C3_2 FALSE FALSE FALSE FALSE
+#> C3@@3_C3_4 FALSE FALSE FALSE FALSE
+#> C3@@3_C3_6 FALSE FALSE FALSE FALSE
+#> C3@@4_C3_0 FALSE FALSE FALSE FALSE
+#> C3@@4_C3_2 FALSE FALSE FALSE FALSE
+#> C3@@4_C3_4 FALSE FALSE FALSE FALSE
+#> C3@@4_C3_6 FALSE FALSE FALSE FALSE
+#> C3@@5_C3_0 FALSE FALSE FALSE FALSE
+#> C3@@5_C3_2 FALSE FALSE FALSE FALSE
+#> C3@@5_C3_4 FALSE FALSE FALSE FALSE
+#> C3@@5_C3_6 FALSE FALSE FALSE FALSE
 #> 
 #> $repeated$n_occasions
 #> [1] 4
@@ -2467,6 +2551,39 @@ ms
 #> C3@@5_C3_2 TRUE  TRUE  TRUE  TRUE
 #> C3@@5_C3_4 TRUE  TRUE FALSE  TRUE
 #> C3@@5_C3_6 TRUE  TRUE  TRUE  TRUE
+#> 
+#> 
+#> $by_cell
+#>    cultivar time n_rows n_observed n_missing missing_rate
+#> 1        C1   20     20         20         0         0.00
+#> 2        C1   35     20         17         3         0.15
+#> 3        C1   50     20         16         4         0.20
+#> 4        C1   65     20         15         5         0.25
+#> 5        C2   20     20         20         0         0.00
+#> 6        C2   35     20         15         5         0.25
+#> 7        C2   50     20         18         2         0.10
+#> 8        C2   65     20         18         2         0.10
+#> 9        C3   20     20         20         0         0.00
+#> 10       C3   35     20         15         5         0.25
+#> 11       C3   50     20         17         3         0.15
+#> 12       C3   65     20         19         1         0.05
+#> 
+#> $cell_layout
+#> $cell_layout$expected
+#> [1] 12
+#> 
+#> $cell_layout$observed
+#> [1] 12
+#> 
+#> $cell_layout$duplicate
+#> [1] TRUE
+#> 
+#> $cell_layout$levels
+#> cultivar     time 
+#>        3        4 
+#> 
+#> $cell_layout$n_cells_without_response
+#> [1] 0
 #> 
 #> 
 #> attr(,"class")
@@ -2994,12 +3111,76 @@ ms
 #> $missing_rows
 #> integer(0)
 #> 
+#> $n_expected
+#> [1] 148
+#> 
+#> $n_absent_rows
+#> [1] 0
+#> 
+#> $n_missing_total
+#> [1] 0
+#> 
+#> $missing_rate_total
+#> [1] 0
+#> 
 #> $assumption_note
 #> [1] "The missingness mechanism cannot be established from observed data alone. MCAR/MAR/MNAR assumptions require scientific justification and sensitivity analysis."
 #> 
 #> $repeated
 #> $repeated$n_subjects
 #> [1] 37
+#> 
+#> $repeated$n_expected
+#> [1] 148
+#> 
+#> $repeated$n_absent_rows
+#> [1] 0
+#> 
+#> $repeated$n_missing_total
+#> [1] 0
+#> 
+#> $repeated$missing_rate_total
+#> [1] 0
+#> 
+#> $repeated$absent_matrix
+#>               20    35    50    65
+#> C1@@1_C1_0 FALSE FALSE FALSE FALSE
+#> C1@@1_C1_2 FALSE FALSE FALSE FALSE
+#> C1@@1_C1_4 FALSE FALSE FALSE FALSE
+#> C1@@2_C1_2 FALSE FALSE FALSE FALSE
+#> C1@@2_C1_4 FALSE FALSE FALSE FALSE
+#> C1@@2_C1_6 FALSE FALSE FALSE FALSE
+#> C1@@3_C1_0 FALSE FALSE FALSE FALSE
+#> C1@@3_C1_2 FALSE FALSE FALSE FALSE
+#> C1@@3_C1_6 FALSE FALSE FALSE FALSE
+#> C1@@4_C1_2 FALSE FALSE FALSE FALSE
+#> C1@@5_C1_6 FALSE FALSE FALSE FALSE
+#> C2@@1_C2_0 FALSE FALSE FALSE FALSE
+#> C2@@1_C2_2 FALSE FALSE FALSE FALSE
+#> C2@@1_C2_4 FALSE FALSE FALSE FALSE
+#> C2@@2_C2_0 FALSE FALSE FALSE FALSE
+#> C2@@2_C2_4 FALSE FALSE FALSE FALSE
+#> C2@@2_C2_6 FALSE FALSE FALSE FALSE
+#> C2@@3_C2_0 FALSE FALSE FALSE FALSE
+#> C2@@3_C2_2 FALSE FALSE FALSE FALSE
+#> C2@@3_C2_6 FALSE FALSE FALSE FALSE
+#> C2@@4_C2_2 FALSE FALSE FALSE FALSE
+#> C2@@4_C2_4 FALSE FALSE FALSE FALSE
+#> C2@@4_C2_6 FALSE FALSE FALSE FALSE
+#> C2@@5_C2_6 FALSE FALSE FALSE FALSE
+#> C3@@1_C3_2 FALSE FALSE FALSE FALSE
+#> C3@@1_C3_4 FALSE FALSE FALSE FALSE
+#> C3@@2_C3_0 FALSE FALSE FALSE FALSE
+#> C3@@2_C3_2 FALSE FALSE FALSE FALSE
+#> C3@@2_C3_6 FALSE FALSE FALSE FALSE
+#> C3@@3_C3_2 FALSE FALSE FALSE FALSE
+#> C3@@3_C3_6 FALSE FALSE FALSE FALSE
+#> C3@@4_C3_2 FALSE FALSE FALSE FALSE
+#> C3@@4_C3_4 FALSE FALSE FALSE FALSE
+#> C3@@4_C3_6 FALSE FALSE FALSE FALSE
+#> C3@@5_C3_0 FALSE FALSE FALSE FALSE
+#> C3@@5_C3_2 FALSE FALSE FALSE FALSE
+#> C3@@5_C3_6 FALSE FALSE FALSE FALSE
 #> 
 #> $repeated$n_occasions
 #> [1] 4
@@ -3070,6 +3251,39 @@ ms
 #> C3@@5_C3_0 TRUE TRUE TRUE TRUE
 #> C3@@5_C3_2 TRUE TRUE TRUE TRUE
 #> C3@@5_C3_6 TRUE TRUE TRUE TRUE
+#> 
+#> 
+#> $by_cell
+#>    cultivar time n_rows n_observed n_missing missing_rate
+#> 1        C1   20     11         11         0            0
+#> 2        C1   35     11         11         0            0
+#> 3        C1   50     11         11         0            0
+#> 4        C1   65     11         11         0            0
+#> 5        C2   20     13         13         0            0
+#> 6        C2   35     13         13         0            0
+#> 7        C2   50     13         13         0            0
+#> 8        C2   65     13         13         0            0
+#> 9        C3   20     13         13         0            0
+#> 10       C3   35     13         13         0            0
+#> 11       C3   50     13         13         0            0
+#> 12       C3   65     13         13         0            0
+#> 
+#> $cell_layout
+#> $cell_layout$expected
+#> [1] 12
+#> 
+#> $cell_layout$observed
+#> [1] 12
+#> 
+#> $cell_layout$duplicate
+#> [1] TRUE
+#> 
+#> $cell_layout$levels
+#> cultivar     time 
+#>        3        4 
+#> 
+#> $cell_layout$n_cells_without_response
+#> [1] 0
 #> 
 #> 
 #> attr(,"class")
@@ -3327,8 +3541,253 @@ ms
 #> attr(,"class")
 #> [1] "agri_incomplete_wild" "agri_engine_fit"     
 #> 
+#> $status
+#> [1] "compared"
+#> 
+#> $missing
+#> $response
+#> [1] "spad"
+#> 
+#> $n_rows
+#> [1] 240
+#> 
+#> $n_missing
+#> [1] 30
+#> 
+#> $missing_rate
+#> [1] 0.125
+#> 
+#> $missing_rows
+#>  [1]  70  71  74  80  82  85  98 102 103 106 109 111 116 124 125 129 133 134 140
+#> [20] 160 165 166 182 184 194 202 205 213 214 215
+#> 
+#> $n_expected
+#> [1] 240
+#> 
+#> $n_absent_rows
+#> [1] 0
+#> 
+#> $n_missing_total
+#> [1] 30
+#> 
+#> $missing_rate_total
+#> [1] 0.125
+#> 
+#> $assumption_note
+#> [1] "The missingness mechanism cannot be established from observed data alone. MCAR/MAR/MNAR assumptions require scientific justification and sensitivity analysis."
+#> 
+#> $repeated
+#> $repeated$n_subjects
+#> [1] 60
+#> 
+#> $repeated$n_expected
+#> [1] 240
+#> 
+#> $repeated$n_absent_rows
+#> [1] 0
+#> 
+#> $repeated$n_missing_total
+#> [1] 30
+#> 
+#> $repeated$missing_rate_total
+#> [1] 0.125
+#> 
+#> $repeated$absent_matrix
+#>               20    35    50    65
+#> C1@@1_C1_0 FALSE FALSE FALSE FALSE
+#> C1@@1_C1_2 FALSE FALSE FALSE FALSE
+#> C1@@1_C1_4 FALSE FALSE FALSE FALSE
+#> C1@@1_C1_6 FALSE FALSE FALSE FALSE
+#> C1@@2_C1_0 FALSE FALSE FALSE FALSE
+#> C1@@2_C1_2 FALSE FALSE FALSE FALSE
+#> C1@@2_C1_4 FALSE FALSE FALSE FALSE
+#> C1@@2_C1_6 FALSE FALSE FALSE FALSE
+#> C1@@3_C1_0 FALSE FALSE FALSE FALSE
+#> C1@@3_C1_2 FALSE FALSE FALSE FALSE
+#> C1@@3_C1_4 FALSE FALSE FALSE FALSE
+#> C1@@3_C1_6 FALSE FALSE FALSE FALSE
+#> C1@@4_C1_0 FALSE FALSE FALSE FALSE
+#> C1@@4_C1_2 FALSE FALSE FALSE FALSE
+#> C1@@4_C1_4 FALSE FALSE FALSE FALSE
+#> C1@@4_C1_6 FALSE FALSE FALSE FALSE
+#> C1@@5_C1_0 FALSE FALSE FALSE FALSE
+#> C1@@5_C1_2 FALSE FALSE FALSE FALSE
+#> C1@@5_C1_4 FALSE FALSE FALSE FALSE
+#> C1@@5_C1_6 FALSE FALSE FALSE FALSE
+#> C2@@1_C2_0 FALSE FALSE FALSE FALSE
+#> C2@@1_C2_2 FALSE FALSE FALSE FALSE
+#> C2@@1_C2_4 FALSE FALSE FALSE FALSE
+#> C2@@1_C2_6 FALSE FALSE FALSE FALSE
+#> C2@@2_C2_0 FALSE FALSE FALSE FALSE
+#> C2@@2_C2_2 FALSE FALSE FALSE FALSE
+#> C2@@2_C2_4 FALSE FALSE FALSE FALSE
+#> C2@@2_C2_6 FALSE FALSE FALSE FALSE
+#> C2@@3_C2_0 FALSE FALSE FALSE FALSE
+#> C2@@3_C2_2 FALSE FALSE FALSE FALSE
+#> C2@@3_C2_4 FALSE FALSE FALSE FALSE
+#> C2@@3_C2_6 FALSE FALSE FALSE FALSE
+#> C2@@4_C2_0 FALSE FALSE FALSE FALSE
+#> C2@@4_C2_2 FALSE FALSE FALSE FALSE
+#> C2@@4_C2_4 FALSE FALSE FALSE FALSE
+#> C2@@4_C2_6 FALSE FALSE FALSE FALSE
+#> C2@@5_C2_0 FALSE FALSE FALSE FALSE
+#> C2@@5_C2_2 FALSE FALSE FALSE FALSE
+#> C2@@5_C2_4 FALSE FALSE FALSE FALSE
+#> C2@@5_C2_6 FALSE FALSE FALSE FALSE
+#> C3@@1_C3_0 FALSE FALSE FALSE FALSE
+#> C3@@1_C3_2 FALSE FALSE FALSE FALSE
+#> C3@@1_C3_4 FALSE FALSE FALSE FALSE
+#> C3@@1_C3_6 FALSE FALSE FALSE FALSE
+#> C3@@2_C3_0 FALSE FALSE FALSE FALSE
+#> C3@@2_C3_2 FALSE FALSE FALSE FALSE
+#> C3@@2_C3_4 FALSE FALSE FALSE FALSE
+#> C3@@2_C3_6 FALSE FALSE FALSE FALSE
+#> C3@@3_C3_0 FALSE FALSE FALSE FALSE
+#> C3@@3_C3_2 FALSE FALSE FALSE FALSE
+#> C3@@3_C3_4 FALSE FALSE FALSE FALSE
+#> C3@@3_C3_6 FALSE FALSE FALSE FALSE
+#> C3@@4_C3_0 FALSE FALSE FALSE FALSE
+#> C3@@4_C3_2 FALSE FALSE FALSE FALSE
+#> C3@@4_C3_4 FALSE FALSE FALSE FALSE
+#> C3@@4_C3_6 FALSE FALSE FALSE FALSE
+#> C3@@5_C3_0 FALSE FALSE FALSE FALSE
+#> C3@@5_C3_2 FALSE FALSE FALSE FALSE
+#> C3@@5_C3_4 FALSE FALSE FALSE FALSE
+#> C3@@5_C3_6 FALSE FALSE FALSE FALSE
+#> 
+#> $repeated$n_occasions
+#> [1] 4
+#> 
+#> $repeated$complete_subjects
+#> [1] 37
+#> 
+#> $repeated$incomplete_subjects
+#> [1] 23
+#> 
+#> $repeated$subjects_with_no_observed_response
+#> [1] 0
+#> 
+#> $repeated$observed_by_occasion
+#> 20 35 50 65 
+#> 60 47 51 52 
+#> 
+#> $repeated$missing_rate_by_occasion
+#>        20        35        50        65 
+#> 0.0000000 0.2166667 0.1500000 0.1333333 
+#> 
+#> $repeated$pattern_counts
+#> patterns
+#> 1111 1011 1101 1110 1001 1010 1000 1100 
+#>   37    8    5    4    2    2    1    1 
+#> 
+#> $repeated$monotone_subjects
+#> [1] 43
+#> 
+#> $repeated$nonmonotone_subjects
+#> [1] 17
+#> 
+#> $repeated$observation_matrix
+#>              20    35    50    65
+#> C1@@1_C1_0 TRUE  TRUE  TRUE  TRUE
+#> C1@@1_C1_2 TRUE  TRUE  TRUE  TRUE
+#> C1@@1_C1_4 TRUE  TRUE  TRUE  TRUE
+#> C1@@1_C1_6 TRUE FALSE FALSE  TRUE
+#> C1@@2_C1_0 TRUE  TRUE  TRUE FALSE
+#> C1@@2_C1_2 TRUE  TRUE  TRUE  TRUE
+#> C1@@2_C1_4 TRUE  TRUE  TRUE  TRUE
+#> C1@@2_C1_6 TRUE  TRUE  TRUE  TRUE
+#> C1@@3_C1_0 TRUE  TRUE  TRUE  TRUE
+#> C1@@3_C1_2 TRUE  TRUE  TRUE  TRUE
+#> C1@@3_C1_4 TRUE  TRUE  TRUE FALSE
+#> C1@@3_C1_6 TRUE  TRUE  TRUE  TRUE
+#> C1@@4_C1_0 TRUE  TRUE FALSE FALSE
+#> C1@@4_C1_2 TRUE  TRUE  TRUE  TRUE
+#> C1@@4_C1_4 TRUE  TRUE  TRUE FALSE
+#> C1@@4_C1_6 TRUE FALSE  TRUE  TRUE
+#> C1@@5_C1_0 TRUE  TRUE FALSE  TRUE
+#> C1@@5_C1_2 TRUE FALSE FALSE  TRUE
+#> C1@@5_C1_4 TRUE  TRUE  TRUE FALSE
+#> C1@@5_C1_6 TRUE  TRUE  TRUE  TRUE
+#> C2@@1_C2_0 TRUE  TRUE  TRUE  TRUE
+#> C2@@1_C2_2 TRUE  TRUE  TRUE  TRUE
+#> C2@@1_C2_4 TRUE  TRUE  TRUE  TRUE
+#> C2@@1_C2_6 TRUE FALSE  TRUE  TRUE
+#> C2@@2_C2_0 TRUE  TRUE  TRUE  TRUE
+#> C2@@2_C2_2 TRUE FALSE  TRUE FALSE
+#> C2@@2_C2_4 TRUE  TRUE  TRUE  TRUE
+#> C2@@2_C2_6 TRUE  TRUE  TRUE  TRUE
+#> C2@@3_C2_0 TRUE  TRUE  TRUE  TRUE
+#> C2@@3_C2_2 TRUE  TRUE  TRUE  TRUE
+#> C2@@3_C2_4 TRUE FALSE  TRUE  TRUE
+#> C2@@3_C2_6 TRUE  TRUE  TRUE  TRUE
+#> C2@@4_C2_0 TRUE  TRUE FALSE  TRUE
+#> C2@@4_C2_2 TRUE  TRUE  TRUE  TRUE
+#> C2@@4_C2_4 TRUE  TRUE  TRUE  TRUE
+#> C2@@4_C2_6 TRUE  TRUE  TRUE  TRUE
+#> C2@@5_C2_0 TRUE FALSE  TRUE  TRUE
+#> C2@@5_C2_2 TRUE FALSE  TRUE FALSE
+#> C2@@5_C2_4 TRUE  TRUE FALSE  TRUE
+#> C2@@5_C2_6 TRUE  TRUE  TRUE  TRUE
+#> C3@@1_C3_0 TRUE FALSE  TRUE  TRUE
+#> C3@@1_C3_2 TRUE  TRUE  TRUE  TRUE
+#> C3@@1_C3_4 TRUE  TRUE  TRUE  TRUE
+#> C3@@1_C3_6 TRUE FALSE  TRUE  TRUE
+#> C3@@2_C3_0 TRUE  TRUE  TRUE  TRUE
+#> C3@@2_C3_2 TRUE  TRUE  TRUE  TRUE
+#> C3@@2_C3_4 TRUE FALSE  TRUE  TRUE
+#> C3@@2_C3_6 TRUE  TRUE  TRUE  TRUE
+#> C3@@3_C3_0 TRUE  TRUE FALSE  TRUE
+#> C3@@3_C3_2 TRUE  TRUE  TRUE  TRUE
+#> C3@@3_C3_4 TRUE FALSE  TRUE  TRUE
+#> C3@@3_C3_6 TRUE  TRUE  TRUE  TRUE
+#> C3@@4_C3_0 TRUE FALSE FALSE FALSE
+#> C3@@4_C3_2 TRUE  TRUE  TRUE  TRUE
+#> C3@@4_C3_4 TRUE  TRUE  TRUE  TRUE
+#> C3@@4_C3_6 TRUE  TRUE  TRUE  TRUE
+#> C3@@5_C3_0 TRUE  TRUE  TRUE  TRUE
+#> C3@@5_C3_2 TRUE  TRUE  TRUE  TRUE
+#> C3@@5_C3_4 TRUE  TRUE FALSE  TRUE
+#> C3@@5_C3_6 TRUE  TRUE  TRUE  TRUE
+#> 
+#> 
+#> $by_cell
+#>    cultivar time n_rows n_observed n_missing missing_rate
+#> 1        C1   20     20         20         0         0.00
+#> 2        C1   35     20         17         3         0.15
+#> 3        C1   50     20         16         4         0.20
+#> 4        C1   65     20         15         5         0.25
+#> 5        C2   20     20         20         0         0.00
+#> 6        C2   35     20         15         5         0.25
+#> 7        C2   50     20         18         2         0.10
+#> 8        C2   65     20         18         2         0.10
+#> 9        C3   20     20         20         0         0.00
+#> 10       C3   35     20         15         5         0.25
+#> 11       C3   50     20         17         3         0.15
+#> 12       C3   65     20         19         1         0.05
+#> 
+#> $cell_layout
+#> $cell_layout$expected
+#> [1] 12
+#> 
+#> $cell_layout$observed
+#> [1] 12
+#> 
+#> $cell_layout$duplicate
+#> [1] TRUE
+#> 
+#> $cell_layout$levels
+#> cultivar     time 
+#>        3        4 
+#> 
+#> $cell_layout$n_cells_without_response
+#> [1] 0
+#> 
+#> 
+#> attr(,"class")
+#> [1] "agri_missing_report"
+#> 
 #> $note
-#> [1] "A discrepancy is a sensitivity signal, not evidence for MCAR, MAR or MNAR."
+#> [1] "Both fits use the MCAR-based procedure. Complete-subject selection can change the target population; discrepancies do not establish MCAR, MAR or MNAR."
 ```
 
 This is a **sensitivity analysis**, not an imputation procedure. It asks
@@ -3533,19 +3992,19 @@ agri_table(fit, what = "omnibus", format = "data.frame")
 ``` r
 
 agri_table(fit, what = "effects", format = "data.frame")
-#>     cell n   median mean_rank relative_effect
-#> 1  C1::0 5 17.91560      44.2       0.6866667
-#> 2  C1::2 5 17.00924      28.4       0.4233333
-#> 3  C1::4 5 15.12592      13.8       0.1800000
-#> 4  C1::6 5 14.23396       4.8       0.0300000
-#> 5  C2::0 5 19.93798      56.6       0.8933333
-#> 6  C2::2 5 17.80665      40.8       0.6300000
-#> 7  C2::4 5 17.57829      35.0       0.5333333
-#> 8  C2::6 5 16.62329      24.8       0.3633333
-#> 9  C3::0 5 19.33881      52.4       0.8233333
-#> 10 C3::2 5 17.46599      35.6       0.5433333
-#> 11 C3::4 5 16.15833      20.6       0.2933333
-#> 12 C3::6 5 14.27567       9.0       0.1000000
+#>     cell n   median mean_rank relative_effect relative_effect_unweighted
+#> 1  C1::0 5 17.91560      44.2      0.72833333                 0.72833333
+#> 2  C1::2 5 17.00924      28.4      0.46500000                 0.46500000
+#> 3  C1::4 5 15.12592      13.8      0.22166667                 0.22166667
+#> 4  C1::6 5 14.23396       4.8      0.07166667                 0.07166667
+#> 5  C2::0 5 19.93798      56.6      0.93500000                 0.93500000
+#> 6  C2::2 5 17.80665      40.8      0.67166667                 0.67166667
+#> 7  C2::4 5 17.57829      35.0      0.57500000                 0.57500000
+#> 8  C2::6 5 16.62329      24.8      0.40500000                 0.40500000
+#> 9  C3::0 5 19.33881      52.4      0.86500000                 0.86500000
+#> 10 C3::2 5 17.46599      35.6      0.58500000                 0.58500000
+#> 11 C3::4 5 16.15833      20.6      0.33500000                 0.33500000
+#> 12 C3::6 5 14.27567       9.0      0.14166667                 0.14166667
 ```
 
 `format = "auto"` returns a `gt` object when that package is installed,
@@ -3561,8 +4020,8 @@ not a result; it is a summary of one realisation of the experiment.
 ``` r
 
 agri_np_diagnostics(npfit, cv = TRUE, seed = 1)$metrics
-#>    n     RMSE       MAE     MedAE       bias  Spearman
-#> 1 60 1.084035 0.8833927 0.8806807 1.5099e-15 0.8214748
+#>    n     RMSE       MAE     MedAE         bias  Spearman
+#> 1 60 1.084035 0.8833927 0.8806807 2.842167e-15 0.8214748
 ```
 
 ### 21.3 Table principles
@@ -3628,10 +4087,10 @@ an argument rather than a manual override, so it survives a rebuild.
 p <- agri_np_plot(npfit, points = TRUE)
 
 # One column, TIFF with LZW compression, as most agronomy journals require.
-agri_save_figure(p, "figure_2.tiff", width = "one_column", dpi = 600)
+agri_save_figure(p, "figure_2.tiff", layout = "column", dpi = 600)
 
 # The same figure as an editable vector for a thesis.
-agri_save_figure(p, "figure_2.pdf", width = "one_column")
+agri_save_figure(p, "figure_2.pdf", layout = "column")
 ```
 
 [`agri_save_figure()`](https://wep69.github.io/agriRank/reference/agri_graphics.md)
@@ -3735,13 +4194,13 @@ cat(if (ip[["Pr(>F)"]] < 0.10)
 ``` r
 
 head(as.data.frame(agri_effects(f1)), 6)
-#>    cell n   median mean_rank relative_effect
-#> 1 C1::0 5 17.91560      44.2       0.6866667
-#> 2 C1::2 5 17.00924      28.4       0.4233333
-#> 3 C1::4 5 15.12592      13.8       0.1800000
-#> 4 C1::6 5 14.23396       4.8       0.0300000
-#> 5 C2::0 5 19.93798      56.6       0.8933333
-#> 6 C2::2 5 17.80665      40.8       0.6300000
+#>    cell n   median mean_rank relative_effect relative_effect_unweighted
+#> 1 C1::0 5 17.91560      44.2      0.72833333                 0.72833333
+#> 2 C1::2 5 17.00924      28.4      0.46500000                 0.46500000
+#> 3 C1::4 5 15.12592      13.8      0.22166667                 0.22166667
+#> 4 C1::6 5 14.23396       4.8      0.07166667                 0.07166667
+#> 5 C2::0 5 19.93798      56.6      0.93500000                 0.93500000
+#> 6 C2::2 5 17.80665      40.8      0.67166667                 0.67166667
 ```
 
 #### Step 6: comparisons with compact letters
@@ -3852,11 +4311,11 @@ gA <- agri_np_regression(yield ~ dose, agri_dose, method = "gam", block = block)
 agri_np_compare(yield ~ dose, agri_dose, methods = c("gam", "kernel"),
                 block = block, kfold = 5, seed = 1)
 #>   method  n      RMSE       MAE     MedAE        bias  Spearman selected_metric
-#> 1    gam 40 0.2334437 0.1863484 0.1506451 -0.00721644 0.9310005       0.2334437
-#> 2 kernel 40 0.3522985 0.2846290 0.2762254  0.05301697 0.8807167       0.3522985
-#>   failures
-#> 1        0
-#> 2        0
+#> 1    gam 40 0.2273307 0.1799000 0.1306938 0.001719069 0.9331582       0.2273307
+#> 2 kernel 40 0.3560232 0.2944116 0.2691395 0.072363099 0.8853136       0.3560232
+#>   failures coverage eligible
+#> 1        0        1     TRUE
+#> 2        0        1     TRUE
 ```
 
 #### Stage C: explained variation, all three indices
@@ -3865,7 +4324,7 @@ agri_np_compare(yield ~ dose, agri_dose, methods = c("gam", "kernel"),
 
 agri_np_diagnostics(gA, cv = TRUE, seed = 1)$r2
 #>   pseudo_r2     cv_r2 spearman_r2 effective_df  n
-#> 1 0.9545297 0.9275743   0.9090132     3.863823 40
+#> 1 0.9545297 0.9313178   0.9090132     3.863823 40
 ```
 
 #### Stage D: check the fit without a distribution
@@ -3927,10 +4386,14 @@ suppressWarnings(
 #> qu = 0.75, log(sigma) = -3.251921 : outer Newton did not converge fully.
 #> qu = 0.75, log(sigma) = -3.30781 : outer Newton did not converge fully.
 #> qu = 0.75, log(sigma) = -3.319567 : outer Newton did not converge fully.
-#>   quantile fitted_min fitted_max    range coverage deviation tracking
-#> 1     0.25   2.575306   4.974597 2.399290    0.125    -0.125    FALSE
-#> 2     0.50   2.629977   5.038666 2.408689    0.575     0.075     TRUE
-#> 3     0.75   2.684087   5.134853 2.450766    0.850     0.100     TRUE
+#>   quantile fitted_min fitted_max    range coverage coverage_strict pinball_loss
+#> 1     0.25   2.575306   4.974597 2.399290    0.125           0.125   0.05842333
+#> 2     0.50   2.629977   5.038666 2.408689    0.575           0.575   0.06945019
+#> 3     0.75   2.684087   5.134853 2.450766    0.850           0.850   0.04991145
+#>   deviation tracking
+#> 1    -0.125    FALSE
+#> 2     0.075     TRUE
+#> 3     0.100     TRUE
 ```
 
 #### Advanced interpretation template
@@ -4427,7 +4890,7 @@ agri_np_significant_slope(agri_np_sizer(np), stability = 0.8)
 agri_np_optimum_test(np, B = 999, seed = 1)
 
 # 7. If the recommendation concerns a plot, give a conformal interval.
-cf <- agri_np_conformal(np, level = 0.90, seed = 1)
+cf <- agri_np_conformal(np, newdata = mydata, level = 0.90, seed = 1)
 agri_np_coverage(cf, data = mydata)
 
 # 8. Check the fit without assuming a distribution.

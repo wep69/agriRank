@@ -1,9 +1,13 @@
 # Multivariate, Multi-Environment, Batch, and Sensitivity Workflows
 
-**Scale-up vignette** **Package:** `agriRank` **Version targeted:**
-`0.14.1` **Owns:** what changes when an experiment has several
-responses, several sites, or when the same design is analysed many
-times.
+**Scale-up vignette** **Package:** `agriRank` **Original version
+targeted:** `0.14.1`
+
+**Legacy source.** Retained for reference; examples and methods must be
+revalidated against the installed development version. See the new
+guides v19–v25 for updated workflows. **Owns:** what changes when an
+experiment has several responses, several sites, or when the same design
+is analysed many times.
 
 ------------------------------------------------------------------------
 
@@ -173,14 +177,14 @@ if (requireNamespace("MANOVA.RM", quietly = TRUE)) {
 #> 2        181.313  6       0              WTS treatment            NA
 #> 3         23.302 NA      NA             MATS     block            NA
 #> 4        204.846 NA      NA             MATS treatment            NA
-#> 5             NA NA      NA       resampling     block         0.390
+#> 5             NA NA      NA       resampling     block         0.391
 #> 6             NA NA      NA       resampling treatment         0.001
 #>   paramBS (MATS)
 #> 1             NA
 #> 2             NA
 #> 3             NA
 #> 4             NA
-#> 5          0.409
+#> 5          0.422
 #> 6          0.000
 ```
 
@@ -248,6 +252,9 @@ if (exists("mv_fit")) print(summary(mv_fit))
 #> attr(,"class")
 #> [1] "agri_validation"
 #> 
+#> $design$environment_layout
+#> NULL
+#> 
 #> 
 #> $mode
 #> [1] "MANOVA.wide"
@@ -264,14 +271,14 @@ if (exists("mv_fit")) print(summary(mv_fit))
 #> 2        181.313  6       0              WTS treatment            NA
 #> 3         23.302 NA      NA             MATS     block            NA
 #> 4        204.846 NA      NA             MATS treatment            NA
-#> 5             NA NA      NA       resampling     block         0.390
+#> 5             NA NA      NA       resampling     block         0.391
 #> 6             NA NA      NA       resampling treatment         0.001
 #>   paramBS (MATS)
 #> 1             NA
 #> 2             NA
 #> 3             NA
 #> 4             NA
-#> 5          0.409
+#> 5          0.422
 #> 6          0.000
 #> 
 #> $descriptive
@@ -460,11 +467,11 @@ met_additive
 #>            effect statistic df    p_value       SS         F parametric P(>F)
 #> 1 .agri_env_block 0.8929787 14 0.42321161 3384.300 0.8929787       0.57185652
 #> 2        genotype 3.0978126  3 0.03751876 2515.800 3.0978126       0.03685246
-#> 3     environment 3.5514160  2 0.01750875 1922.787 3.5514160       0.03758355
+#> 3     environment 1.7582340  2 0.01850925  951.933 1.7582340       0.18479724
 #>   resampled P(>F)
 #> 1      0.42321161
 #> 2      0.03751876
-#> 3      0.01750875
+#> 3      0.01850925
 ```
 
 Dropping the interaction is a **scientific** decision that the genotype

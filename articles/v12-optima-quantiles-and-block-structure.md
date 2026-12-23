@@ -1,9 +1,13 @@
 # Optima, Quantiles, and How the Block Enters the Model
 
-**Recommendation vignette** **Package:** `agriRank` **Version
-targeted:** `0.14.1` **Owns:** turning a fitted curve into something a
-grower can act on. What rate, for whom, with what interval, and how the
-declared block enters.
+**Recommendation vignette** **Package:** `agriRank` **Original version
+targeted:** `0.14.1`
+
+**Legacy source.** Retained for reference; examples and methods must be
+revalidated against the installed development version. See the new
+guides v19–v25 for updated workflows. **Owns:** turning a fitted curve
+into something a grower can act on. What rate, for whom, with what
+interval, and how the declared block enters.
 
 ------------------------------------------------------------------------
 
@@ -231,7 +235,7 @@ fit2 <- agri_np_regression(yield ~ dose + cultivar, d2, method = "gam",
                            block = block, gam_structure = "varying")
 fit2$formula_used
 #> yield ~ cultivar + s(dose, by = cultivar, k = 7) + block
-#> <environment: 0x55df57031268>
+#> <environment: 0x561649c90e40>
 ```
 
 ``` r
@@ -255,12 +259,14 @@ ot2
 #> over which the response still changes, from agri_np_significant_slope(),
 #> rather than a rate.
 #> 
-#> Difference between optima, same replicate, p adjusted by holm:
+#> Difference between optima, same replicate (descriptive tail index, not a calibrated p-value):
 #> 
-#>      contrast difference  lower  upper p_value both_identified replicates
-#>  early - late     -91.76 -110.6 -75.18 0.01653           FALSE        120
-#>  p_adjusted
-#>     0.01653
+#>      contrast difference  lower  upper p_value tail_index both_identified
+#>  early - late     -91.76 -110.6 -75.18      NA    0.01653           FALSE
+#>  replicates p_adjusted
+#>         120         NA
+#> 
+#>   1 contrast(s) adjusted by holm; p_value and p_adjusted stay NA because the tail index is descriptive.
 #> 
 #>   A contrast marked both_identified = FALSE compares an optimum
 #>   with a boundary artefact. Read it as a statement that the two
@@ -365,16 +371,26 @@ qc <- agri_np_quantile_curves(yield ~ dose, d, block = block, n = 60)
 #> across 96 plots. The smooth borrows strength along the gradient, so the fit is
 #> not driven by those observations alone, but read that curve as indicative
 #> rather than as an estimate to quote.
+#> Warning in newton(lsp = lsp, X = G$X, y = G$y, Eb = G$Eb, UrS = G$UrS, L = G$L,
+#> : Fitting terminated with step failure - check results carefully
+#> Warning in newton(lsp = lsp, X = G$X, y = G$y, Eb = G$Eb, UrS = G$UrS, L = G$L,
+#> : Fitting terminated with step failure - check results carefully
 qc
 #> Smooth conditional quantiles of yield over dose
 #>   Quantiles: 0.10, 0.25, 0.50, 0.75, 0.90   n = 96   block = `block` (fixed)
 #> 
-#>  quantile fitted_min fitted_max range coverage deviation tracking
-#>      0.10      1.837      3.085 1.248  0.02083  -0.07917     TRUE
-#>      0.25      2.220      3.866 1.646  0.19792  -0.05208     TRUE
-#>      0.50      2.916      5.249 2.333  0.53125   0.03125     TRUE
-#>      0.75      3.599      6.495 2.896  0.81250   0.06250     TRUE
-#>      0.90      4.063      7.099 3.036  0.96875   0.06875     TRUE
+#>  quantile fitted_min fitted_max range coverage coverage_strict pinball_loss
+#>      0.10      1.837      3.085 1.248  0.02083         0.02083       0.1484
+#>      0.25      2.220      3.866 1.646  0.19792         0.19792       0.2589
+#>      0.50      2.916      5.249 2.333  0.53125         0.53125       0.3499
+#>      0.75      3.599      6.495 2.896  0.81250         0.81250       0.2674
+#>      0.90      4.063      7.099 3.036  0.96875         0.96875       0.1580
+#>  deviation tracking
+#>   -0.07917     TRUE
+#>   -0.05208     TRUE
+#>    0.03125     TRUE
+#>    0.06250     TRUE
+#>    0.06875     TRUE
 #> 
 #> `coverage` is the share of observed plots at or below each fitted
 #> curve. It should sit near the quantile itself, and `deviation` is the

@@ -84,7 +84,7 @@ if (requireNamespace("Iso", quietly = TRUE)) {
 # confidence set alongside it.
 bt <- agri_integer_bootstrap(fit, B = 199, seed = 1)  # use B >= 999 in analysis
 agri_integer_confset(bt, level = 0.95)
-#> agriRank bootstrap confidence set for an integer optimum
+#> agriRank descriptive bootstrap mass set for an integer optimum
 #>   Level: 95%
 #>   Set: {5, 6}
 #>   Included bootstrap mass: 0.995

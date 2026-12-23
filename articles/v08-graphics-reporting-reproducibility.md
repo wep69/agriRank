@@ -1,9 +1,13 @@
 # Graphics, Tables, Reports, and Reproducibility
 
-**Communication vignette** **Package:** `agriRank` **Version targeted:**
-`0.14.1` **Owns:** turning a fitted object into a figure, a table, a
-report and a record that a reviewer can check and a future analyst can
-rerun.
+**Communication vignette** **Package:** `agriRank` **Original version
+targeted:** `0.14.1`
+
+**Legacy source.** Retained for reference; examples and methods must be
+revalidated against the installed development version. See the new
+guides v19–v25 for updated workflows. **Owns:** turning a fitted object
+into a figure, a table, a report and a record that a reviewer can check
+and a future analyst can rerun.
 
 ------------------------------------------------------------------------
 
@@ -425,22 +429,22 @@ An axis without its unit is not a finished figure.
 p_fit <- agri_np_plot(fit_ss, type = "fit")
 
 # One column, TIFF with LZW compression, as most agronomy journals require.
-agri_save_figure(p_fit, "figure_2.tiff", width = "one_column", dpi = 600)
+agri_save_figure(p_fit, "figure_2.tiff", layout = "column", dpi = 600)
 
 # The same figure as an editable vector, for a thesis or a revision.
-agri_save_figure(p_fit, "figure_2.pdf", width = "one_column")
+agri_save_figure(p_fit, "figure_2.pdf", layout = "column")
 
 # Full width, for a two-panel figure.
-agri_save_figure(p_fit, "figure_3.eps", width = "full")
+agri_save_figure(p_fit, "figure_3.eps", layout = "full")
 ```
 
 ### 9.1 The widths
 
-| `width`        | Typical use                                    |
-|----------------|------------------------------------------------|
-| `"one_column"` | a single-column figure in a two-column journal |
-| `"middle"`     | one and a half columns                         |
-| `"full"`       | the full text width                            |
+| `layout`   | Width   | Typical use                                    |
+|------------|---------|------------------------------------------------|
+| `"column"` | 8.5 cm  | a single-column figure in a two-column journal |
+| `"middle"` | 11.4 cm | one and a half columns                         |
+| `"full"`   | 17.8 cm | the full text width                            |
 
 ### 9.2 Why the format matters
 
@@ -477,11 +481,11 @@ agri_table(fit_crd, what = "omnibus", format = "data.frame")
 ``` r
 
 agri_table(fit_crd, what = "effects", format = "data.frame")
-#>   cell n   median mean_rank relative_effect
-#> 1    A 6 4.748965  8.166667       0.1944444
-#> 2    B 6 4.307502  8.166667       0.1944444
-#> 3    C 6 6.900642 15.333333       0.4930556
-#> 4    D 6 8.861426 18.333333       0.6180556
+#>   cell n   median mean_rank relative_effect relative_effect_unweighted
+#> 1    A 6 4.748965  8.166667       0.3194444                  0.3194444
+#> 2    B 6 4.307502  8.166667       0.3194444                  0.3194444
+#> 3    C 6 6.900642 15.333333       0.6180556                  0.6180556
+#> 4    D 6 8.861426 18.333333       0.7430556                  0.7430556
 ```
 
 ``` r
@@ -494,20 +498,34 @@ head(agri_table(fit_crd, what = "pairs", format = "data.frame"), 6)
 #> 4     all      B      C           FALSE 0.19444444  -0.6111111    -2.47073300
 #> 5     all      B      D           FALSE 0.08333333  -0.8333333    -4.11585716
 #> 6     all      C      D           FALSE 0.36111111  -0.2777778    -1.05621072
-#>      p_value p_adjusted
-#> 1 1.00000000  1.0000000
-#> 2 0.09269580  0.3707832
-#> 3 0.02024057  0.1214434
-#> 4 0.09269580  0.3707832
-#> 5 0.02024057  0.1214434
-#> 6 0.47117000  0.9423400
+#>   median_paired_difference n_pairs
+#> 1                       NA      NA
+#> 2                       NA      NA
+#> 3                       NA      NA
+#> 4                       NA      NA
+#> 5                       NA      NA
+#> 6                       NA      NA
+#>                               effect_definition    p_value status p_adjusted
+#> 1 cross-cell superiority; Cliff delta; HL shift 1.00000000     ok  1.0000000
+#> 2 cross-cell superiority; Cliff delta; HL shift 0.09269580     ok  0.3707832
+#> 3 cross-cell superiority; Cliff delta; HL shift 0.02024057     ok  0.1214434
+#> 4 cross-cell superiority; Cliff delta; HL shift 0.09269580     ok  0.3707832
+#> 5 cross-cell superiority; Cliff delta; HL shift 0.02024057     ok  0.1214434
+#> 6 cross-cell superiority; Cliff delta; HL shift 0.47117000     ok  0.9423400
+#>   adjustment     adjustment_scope
+#> 1       holm all requested strata
+#> 2       holm all requested strata
+#> 3       holm all requested strata
+#> 4       holm all requested strata
+#> 5       holm all requested strata
+#> 6       holm all requested strata
 ```
 
 ``` r
 
 agri_table(fit_ss, what = "metrics", format = "data.frame")
-#>    n      RMSE       MAE      MedAE        bias  Spearman
-#> 1 60 0.1693096 0.1283542 0.09768723 1.34485e-13 0.9560433
+#>    n      RMSE       MAE      MedAE         bias  Spearman
+#> 1 60 0.1693096 0.1283542 0.09768723 9.436896e-14 0.9560433
 ```
 
 ### 10.1 The formats

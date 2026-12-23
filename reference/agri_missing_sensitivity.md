@@ -37,7 +37,9 @@ backend-specific limitations in greater depth.
 
 ## Value
 
-A list with comparison table and both fitted analyses.
+A list with comparison table and both fitted analyses when estimable. If
+complete-subject analysis is unavailable, the all-available fit is
+retained, with a status and reason and a NULL comparison.
 
 ## References
 
@@ -335,12 +337,67 @@ agri_missing_sensitivity(d,B=299)
 #> $missing_rows
 #>  [1]  15  17  21  28  35  36  56  72  83  91 107 112
 #> 
+#> $n_expected
+#> [1] 112
+#> 
+#> $n_absent_rows
+#> [1] 0
+#> 
+#> $n_missing_total
+#> [1] 12
+#> 
+#> $missing_rate_total
+#> [1] 0.1071429
+#> 
 #> $assumption_note
 #> [1] "The missingness mechanism cannot be established from observed data alone. MCAR/MAR/MNAR assumptions require scientific justification and sensitivity analysis."
 #> 
 #> $repeated
 #> $repeated$n_subjects
 #> [1] 28
+#> 
+#> $repeated$n_expected
+#> [1] 112
+#> 
+#> $repeated$n_absent_rows
+#> [1] 0
+#> 
+#> $repeated$n_missing_total
+#> [1] 12
+#> 
+#> $repeated$missing_rate_total
+#> [1] 0.1071429
+#> 
+#> $repeated$absent_matrix
+#>                 1     2     3     4
+#> control@@1  FALSE FALSE FALSE FALSE
+#> control@@2  FALSE FALSE FALSE FALSE
+#> control@@3  FALSE FALSE FALSE FALSE
+#> control@@4  FALSE FALSE FALSE FALSE
+#> control@@5  FALSE FALSE FALSE FALSE
+#> control@@6  FALSE FALSE FALSE FALSE
+#> control@@7  FALSE FALSE FALSE FALSE
+#> control@@8  FALSE FALSE FALSE FALSE
+#> control@@9  FALSE FALSE FALSE FALSE
+#> control@@10 FALSE FALSE FALSE FALSE
+#> control@@11 FALSE FALSE FALSE FALSE
+#> control@@12 FALSE FALSE FALSE FALSE
+#> control@@13 FALSE FALSE FALSE FALSE
+#> control@@14 FALSE FALSE FALSE FALSE
+#> treated@@15 FALSE FALSE FALSE FALSE
+#> treated@@16 FALSE FALSE FALSE FALSE
+#> treated@@17 FALSE FALSE FALSE FALSE
+#> treated@@18 FALSE FALSE FALSE FALSE
+#> treated@@19 FALSE FALSE FALSE FALSE
+#> treated@@20 FALSE FALSE FALSE FALSE
+#> treated@@21 FALSE FALSE FALSE FALSE
+#> treated@@22 FALSE FALSE FALSE FALSE
+#> treated@@23 FALSE FALSE FALSE FALSE
+#> treated@@24 FALSE FALSE FALSE FALSE
+#> treated@@25 FALSE FALSE FALSE FALSE
+#> treated@@26 FALSE FALSE FALSE FALSE
+#> treated@@27 FALSE FALSE FALSE FALSE
+#> treated@@28 FALSE FALSE FALSE FALSE
 #> 
 #> $repeated$n_occasions
 #> [1] 4
@@ -403,6 +460,35 @@ agri_missing_sensitivity(d,B=299)
 #> treated@@26  TRUE TRUE  TRUE  TRUE
 #> treated@@27  TRUE TRUE FALSE  TRUE
 #> treated@@28  TRUE TRUE  TRUE FALSE
+#> 
+#> 
+#> $by_cell
+#>   treatment time n_rows n_observed n_missing missing_rate
+#> 1   control    1     14         12         2    0.1428571
+#> 2   control    2     14         14         0    0.0000000
+#> 3   control    3     14         12         2    0.1428571
+#> 4   control    4     14         11         3    0.2142857
+#> 5   treated    1     14         14         0    0.0000000
+#> 6   treated    2     14         14         0    0.0000000
+#> 7   treated    3     14         11         3    0.2142857
+#> 8   treated    4     14         12         2    0.1428571
+#> 
+#> $cell_layout
+#> $cell_layout$expected
+#> [1] 8
+#> 
+#> $cell_layout$observed
+#> [1] 8
+#> 
+#> $cell_layout$duplicate
+#> [1] TRUE
+#> 
+#> $cell_layout$levels
+#> treatment      time 
+#>         2         4 
+#> 
+#> $cell_layout$n_cells_without_response
+#> [1] 0
 #> 
 #> 
 #> attr(,"class")
@@ -868,12 +954,56 @@ agri_missing_sensitivity(d,B=299)
 #> $missing_rows
 #> integer(0)
 #> 
+#> $n_expected
+#> [1] 68
+#> 
+#> $n_absent_rows
+#> [1] 0
+#> 
+#> $n_missing_total
+#> [1] 0
+#> 
+#> $missing_rate_total
+#> [1] 0
+#> 
 #> $assumption_note
 #> [1] "The missingness mechanism cannot be established from observed data alone. MCAR/MAR/MNAR assumptions require scientific justification and sensitivity analysis."
 #> 
 #> $repeated
 #> $repeated$n_subjects
 #> [1] 17
+#> 
+#> $repeated$n_expected
+#> [1] 68
+#> 
+#> $repeated$n_absent_rows
+#> [1] 0
+#> 
+#> $repeated$n_missing_total
+#> [1] 0
+#> 
+#> $repeated$missing_rate_total
+#> [1] 0
+#> 
+#> $repeated$absent_matrix
+#>                 1     2     3     4
+#> control@@1  FALSE FALSE FALSE FALSE
+#> control@@2  FALSE FALSE FALSE FALSE
+#> control@@3  FALSE FALSE FALSE FALSE
+#> control@@8  FALSE FALSE FALSE FALSE
+#> control@@10 FALSE FALSE FALSE FALSE
+#> control@@11 FALSE FALSE FALSE FALSE
+#> control@@12 FALSE FALSE FALSE FALSE
+#> control@@13 FALSE FALSE FALSE FALSE
+#> treated@@15 FALSE FALSE FALSE FALSE
+#> treated@@16 FALSE FALSE FALSE FALSE
+#> treated@@17 FALSE FALSE FALSE FALSE
+#> treated@@19 FALSE FALSE FALSE FALSE
+#> treated@@20 FALSE FALSE FALSE FALSE
+#> treated@@22 FALSE FALSE FALSE FALSE
+#> treated@@24 FALSE FALSE FALSE FALSE
+#> treated@@25 FALSE FALSE FALSE FALSE
+#> treated@@26 FALSE FALSE FALSE FALSE
 #> 
 #> $repeated$n_occasions
 #> [1] 4
@@ -924,6 +1054,35 @@ agri_missing_sensitivity(d,B=299)
 #> treated@@24 TRUE TRUE TRUE TRUE
 #> treated@@25 TRUE TRUE TRUE TRUE
 #> treated@@26 TRUE TRUE TRUE TRUE
+#> 
+#> 
+#> $by_cell
+#>   treatment time n_rows n_observed n_missing missing_rate
+#> 1   control    1      8          8         0            0
+#> 2   control    2      8          8         0            0
+#> 3   control    3      8          8         0            0
+#> 4   control    4      8          8         0            0
+#> 5   treated    1      9          9         0            0
+#> 6   treated    2      9          9         0            0
+#> 7   treated    3      9          9         0            0
+#> 8   treated    4      9          9         0            0
+#> 
+#> $cell_layout
+#> $cell_layout$expected
+#> [1] 8
+#> 
+#> $cell_layout$observed
+#> [1] 8
+#> 
+#> $cell_layout$duplicate
+#> [1] TRUE
+#> 
+#> $cell_layout$levels
+#> treatment      time 
+#>         2         4 
+#> 
+#> $cell_layout$n_cells_without_response
+#> [1] 0
 #> 
 #> 
 #> attr(,"class")
@@ -1101,8 +1260,184 @@ agri_missing_sensitivity(d,B=299)
 #> attr(,"class")
 #> [1] "agri_incomplete_wild" "agri_engine_fit"     
 #> 
+#> $status
+#> [1] "compared"
+#> 
+#> $missing
+#> $response
+#> [1] "height"
+#> 
+#> $n_rows
+#> [1] 112
+#> 
+#> $n_missing
+#> [1] 12
+#> 
+#> $missing_rate
+#> [1] 0.1071429
+#> 
+#> $missing_rows
+#>  [1]  15  17  21  28  35  36  56  72  83  91 107 112
+#> 
+#> $n_expected
+#> [1] 112
+#> 
+#> $n_absent_rows
+#> [1] 0
+#> 
+#> $n_missing_total
+#> [1] 12
+#> 
+#> $missing_rate_total
+#> [1] 0.1071429
+#> 
+#> $assumption_note
+#> [1] "The missingness mechanism cannot be established from observed data alone. MCAR/MAR/MNAR assumptions require scientific justification and sensitivity analysis."
+#> 
+#> $repeated
+#> $repeated$n_subjects
+#> [1] 28
+#> 
+#> $repeated$n_expected
+#> [1] 112
+#> 
+#> $repeated$n_absent_rows
+#> [1] 0
+#> 
+#> $repeated$n_missing_total
+#> [1] 12
+#> 
+#> $repeated$missing_rate_total
+#> [1] 0.1071429
+#> 
+#> $repeated$absent_matrix
+#>                 1     2     3     4
+#> control@@1  FALSE FALSE FALSE FALSE
+#> control@@2  FALSE FALSE FALSE FALSE
+#> control@@3  FALSE FALSE FALSE FALSE
+#> control@@4  FALSE FALSE FALSE FALSE
+#> control@@5  FALSE FALSE FALSE FALSE
+#> control@@6  FALSE FALSE FALSE FALSE
+#> control@@7  FALSE FALSE FALSE FALSE
+#> control@@8  FALSE FALSE FALSE FALSE
+#> control@@9  FALSE FALSE FALSE FALSE
+#> control@@10 FALSE FALSE FALSE FALSE
+#> control@@11 FALSE FALSE FALSE FALSE
+#> control@@12 FALSE FALSE FALSE FALSE
+#> control@@13 FALSE FALSE FALSE FALSE
+#> control@@14 FALSE FALSE FALSE FALSE
+#> treated@@15 FALSE FALSE FALSE FALSE
+#> treated@@16 FALSE FALSE FALSE FALSE
+#> treated@@17 FALSE FALSE FALSE FALSE
+#> treated@@18 FALSE FALSE FALSE FALSE
+#> treated@@19 FALSE FALSE FALSE FALSE
+#> treated@@20 FALSE FALSE FALSE FALSE
+#> treated@@21 FALSE FALSE FALSE FALSE
+#> treated@@22 FALSE FALSE FALSE FALSE
+#> treated@@23 FALSE FALSE FALSE FALSE
+#> treated@@24 FALSE FALSE FALSE FALSE
+#> treated@@25 FALSE FALSE FALSE FALSE
+#> treated@@26 FALSE FALSE FALSE FALSE
+#> treated@@27 FALSE FALSE FALSE FALSE
+#> treated@@28 FALSE FALSE FALSE FALSE
+#> 
+#> $repeated$n_occasions
+#> [1] 4
+#> 
+#> $repeated$complete_subjects
+#> [1] 17
+#> 
+#> $repeated$incomplete_subjects
+#> [1] 11
+#> 
+#> $repeated$subjects_with_no_observed_response
+#> [1] 0
+#> 
+#> $repeated$observed_by_occasion
+#>  1  2  3  4 
+#> 26 28 23 23 
+#> 
+#> $repeated$missing_rate_by_occasion
+#>          1          2          3          4 
+#> 0.07142857 0.00000000 0.17857143 0.17857143 
+#> 
+#> $repeated$pattern_counts
+#> patterns
+#> 1111 1101 1110 0111 1100 
+#>   17    4    4    2    1 
+#> 
+#> $repeated$monotone_subjects
+#> [1] 22
+#> 
+#> $repeated$nonmonotone_subjects
+#> [1] 6
+#> 
+#> $repeated$observation_matrix
+#>                 1    2     3     4
+#> control@@1   TRUE TRUE  TRUE  TRUE
+#> control@@2   TRUE TRUE  TRUE  TRUE
+#> control@@3   TRUE TRUE  TRUE  TRUE
+#> control@@4   TRUE TRUE FALSE  TRUE
+#> control@@5  FALSE TRUE  TRUE  TRUE
+#> control@@6  FALSE TRUE  TRUE  TRUE
+#> control@@7   TRUE TRUE  TRUE FALSE
+#> control@@8   TRUE TRUE  TRUE  TRUE
+#> control@@9   TRUE TRUE FALSE FALSE
+#> control@@10  TRUE TRUE  TRUE  TRUE
+#> control@@11  TRUE TRUE  TRUE  TRUE
+#> control@@12  TRUE TRUE  TRUE  TRUE
+#> control@@13  TRUE TRUE  TRUE  TRUE
+#> control@@14  TRUE TRUE  TRUE FALSE
+#> treated@@15  TRUE TRUE  TRUE  TRUE
+#> treated@@16  TRUE TRUE  TRUE  TRUE
+#> treated@@17  TRUE TRUE  TRUE  TRUE
+#> treated@@18  TRUE TRUE  TRUE FALSE
+#> treated@@19  TRUE TRUE  TRUE  TRUE
+#> treated@@20  TRUE TRUE  TRUE  TRUE
+#> treated@@21  TRUE TRUE FALSE  TRUE
+#> treated@@22  TRUE TRUE  TRUE  TRUE
+#> treated@@23  TRUE TRUE FALSE  TRUE
+#> treated@@24  TRUE TRUE  TRUE  TRUE
+#> treated@@25  TRUE TRUE  TRUE  TRUE
+#> treated@@26  TRUE TRUE  TRUE  TRUE
+#> treated@@27  TRUE TRUE FALSE  TRUE
+#> treated@@28  TRUE TRUE  TRUE FALSE
+#> 
+#> 
+#> $by_cell
+#>   treatment time n_rows n_observed n_missing missing_rate
+#> 1   control    1     14         12         2    0.1428571
+#> 2   control    2     14         14         0    0.0000000
+#> 3   control    3     14         12         2    0.1428571
+#> 4   control    4     14         11         3    0.2142857
+#> 5   treated    1     14         14         0    0.0000000
+#> 6   treated    2     14         14         0    0.0000000
+#> 7   treated    3     14         11         3    0.2142857
+#> 8   treated    4     14         12         2    0.1428571
+#> 
+#> $cell_layout
+#> $cell_layout$expected
+#> [1] 8
+#> 
+#> $cell_layout$observed
+#> [1] 8
+#> 
+#> $cell_layout$duplicate
+#> [1] TRUE
+#> 
+#> $cell_layout$levels
+#> treatment      time 
+#>         2         4 
+#> 
+#> $cell_layout$n_cells_without_response
+#> [1] 0
+#> 
+#> 
+#> attr(,"class")
+#> [1] "agri_missing_report"
+#> 
 #> $note
-#> [1] "A discrepancy is a sensitivity signal, not evidence for MCAR, MAR or MNAR."
+#> [1] "Both fits use the MCAR-based procedure. Complete-subject selection can change the target population; discrepancies do not establish MCAR, MAR or MNAR."
 #> 
 
 # Example 2
@@ -1386,12 +1721,75 @@ agri_missing_sensitivity(d,B=299,statistic="ATS")
 #>  [1]   1   4   5  20  26  30  31  38  40  53  55  60  65  67  71  72  81  92  94
 #> [20]  95  96  99 100 101 110 111 115 125 131 139
 #> 
+#> $n_expected
+#> [1] 144
+#> 
+#> $n_absent_rows
+#> [1] 0
+#> 
+#> $n_missing_total
+#> [1] 30
+#> 
+#> $missing_rate_total
+#> [1] 0.2083333
+#> 
 #> $assumption_note
 #> [1] "The missingness mechanism cannot be established from observed data alone. MCAR/MAR/MNAR assumptions require scientific justification and sensitivity analysis."
 #> 
 #> $repeated
 #> $repeated$n_subjects
 #> [1] 36
+#> 
+#> $repeated$n_expected
+#> [1] 144
+#> 
+#> $repeated$n_absent_rows
+#> [1] 0
+#> 
+#> $repeated$n_missing_total
+#> [1] 30
+#> 
+#> $repeated$missing_rate_total
+#> [1] 0.2083333
+#> 
+#> $repeated$absent_matrix
+#>                 1     2     3     4
+#> control@@1  FALSE FALSE FALSE FALSE
+#> control@@2  FALSE FALSE FALSE FALSE
+#> control@@3  FALSE FALSE FALSE FALSE
+#> control@@4  FALSE FALSE FALSE FALSE
+#> control@@5  FALSE FALSE FALSE FALSE
+#> control@@6  FALSE FALSE FALSE FALSE
+#> control@@7  FALSE FALSE FALSE FALSE
+#> control@@8  FALSE FALSE FALSE FALSE
+#> control@@9  FALSE FALSE FALSE FALSE
+#> control@@10 FALSE FALSE FALSE FALSE
+#> control@@11 FALSE FALSE FALSE FALSE
+#> control@@12 FALSE FALSE FALSE FALSE
+#> control@@13 FALSE FALSE FALSE FALSE
+#> control@@14 FALSE FALSE FALSE FALSE
+#> control@@15 FALSE FALSE FALSE FALSE
+#> control@@16 FALSE FALSE FALSE FALSE
+#> control@@17 FALSE FALSE FALSE FALSE
+#> control@@18 FALSE FALSE FALSE FALSE
+#> treated@@19 FALSE FALSE FALSE FALSE
+#> treated@@20 FALSE FALSE FALSE FALSE
+#> treated@@21 FALSE FALSE FALSE FALSE
+#> treated@@22 FALSE FALSE FALSE FALSE
+#> treated@@23 FALSE FALSE FALSE FALSE
+#> treated@@24 FALSE FALSE FALSE FALSE
+#> treated@@25 FALSE FALSE FALSE FALSE
+#> treated@@26 FALSE FALSE FALSE FALSE
+#> treated@@27 FALSE FALSE FALSE FALSE
+#> treated@@28 FALSE FALSE FALSE FALSE
+#> treated@@29 FALSE FALSE FALSE FALSE
+#> treated@@30 FALSE FALSE FALSE FALSE
+#> treated@@31 FALSE FALSE FALSE FALSE
+#> treated@@32 FALSE FALSE FALSE FALSE
+#> treated@@33 FALSE FALSE FALSE FALSE
+#> treated@@34 FALSE FALSE FALSE FALSE
+#> treated@@35 FALSE FALSE FALSE FALSE
+#> treated@@36 FALSE FALSE FALSE FALSE
 #> 
 #> $repeated$n_occasions
 #> [1] 4
@@ -1462,6 +1860,35 @@ agri_missing_sensitivity(d,B=299,statistic="ATS")
 #> treated@@34  TRUE  TRUE  TRUE  TRUE
 #> treated@@35  TRUE  TRUE FALSE  TRUE
 #> treated@@36  TRUE  TRUE  TRUE  TRUE
+#> 
+#> 
+#> $by_cell
+#>   treatment time n_rows n_observed n_missing missing_rate
+#> 1   control    1     18         14         4    0.2222222
+#> 2   control    2     18         15         3    0.1666667
+#> 3   control    3     18         14         4    0.2222222
+#> 4   control    4     18         13         5    0.2777778
+#> 5   treated    1     18         15         3    0.1666667
+#> 6   treated    2     18         16         2    0.1111111
+#> 7   treated    3     18         12         6    0.3333333
+#> 8   treated    4     18         15         3    0.1666667
+#> 
+#> $cell_layout
+#> $cell_layout$expected
+#> [1] 8
+#> 
+#> $cell_layout$observed
+#> [1] 8
+#> 
+#> $cell_layout$duplicate
+#> [1] TRUE
+#> 
+#> $cell_layout$levels
+#> treatment      time 
+#>         2         4 
+#> 
+#> $cell_layout$n_cells_without_response
+#> [1] 0
 #> 
 #> 
 #> attr(,"class")
@@ -1943,12 +2370,55 @@ agri_missing_sensitivity(d,B=299,statistic="ATS")
 #> $missing_rows
 #> integer(0)
 #> 
+#> $n_expected
+#> [1] 64
+#> 
+#> $n_absent_rows
+#> [1] 0
+#> 
+#> $n_missing_total
+#> [1] 0
+#> 
+#> $missing_rate_total
+#> [1] 0
+#> 
 #> $assumption_note
 #> [1] "The missingness mechanism cannot be established from observed data alone. MCAR/MAR/MNAR assumptions require scientific justification and sensitivity analysis."
 #> 
 #> $repeated
 #> $repeated$n_subjects
 #> [1] 16
+#> 
+#> $repeated$n_expected
+#> [1] 64
+#> 
+#> $repeated$n_absent_rows
+#> [1] 0
+#> 
+#> $repeated$n_missing_total
+#> [1] 0
+#> 
+#> $repeated$missing_rate_total
+#> [1] 0
+#> 
+#> $repeated$absent_matrix
+#>                 1     2     3     4
+#> control@@3  FALSE FALSE FALSE FALSE
+#> control@@4  FALSE FALSE FALSE FALSE
+#> control@@6  FALSE FALSE FALSE FALSE
+#> control@@9  FALSE FALSE FALSE FALSE
+#> control@@11 FALSE FALSE FALSE FALSE
+#> control@@12 FALSE FALSE FALSE FALSE
+#> control@@13 FALSE FALSE FALSE FALSE
+#> control@@16 FALSE FALSE FALSE FALSE
+#> treated@@19 FALSE FALSE FALSE FALSE
+#> treated@@20 FALSE FALSE FALSE FALSE
+#> treated@@22 FALSE FALSE FALSE FALSE
+#> treated@@27 FALSE FALSE FALSE FALSE
+#> treated@@30 FALSE FALSE FALSE FALSE
+#> treated@@31 FALSE FALSE FALSE FALSE
+#> treated@@34 FALSE FALSE FALSE FALSE
+#> treated@@36 FALSE FALSE FALSE FALSE
 #> 
 #> $repeated$n_occasions
 #> [1] 4
@@ -1998,6 +2468,35 @@ agri_missing_sensitivity(d,B=299,statistic="ATS")
 #> treated@@31 TRUE TRUE TRUE TRUE
 #> treated@@34 TRUE TRUE TRUE TRUE
 #> treated@@36 TRUE TRUE TRUE TRUE
+#> 
+#> 
+#> $by_cell
+#>   treatment time n_rows n_observed n_missing missing_rate
+#> 1   control    1      8          8         0            0
+#> 2   control    2      8          8         0            0
+#> 3   control    3      8          8         0            0
+#> 4   control    4      8          8         0            0
+#> 5   treated    1      8          8         0            0
+#> 6   treated    2      8          8         0            0
+#> 7   treated    3      8          8         0            0
+#> 8   treated    4      8          8         0            0
+#> 
+#> $cell_layout
+#> $cell_layout$expected
+#> [1] 8
+#> 
+#> $cell_layout$observed
+#> [1] 8
+#> 
+#> $cell_layout$duplicate
+#> [1] TRUE
+#> 
+#> $cell_layout$levels
+#> treatment      time 
+#>         2         4 
+#> 
+#> $cell_layout$n_cells_without_response
+#> [1] 0
 #> 
 #> 
 #> attr(,"class")
@@ -2173,8 +2672,201 @@ agri_missing_sensitivity(d,B=299,statistic="ATS")
 #> attr(,"class")
 #> [1] "agri_incomplete_wild" "agri_engine_fit"     
 #> 
+#> $status
+#> [1] "compared"
+#> 
+#> $missing
+#> $response
+#> [1] "height"
+#> 
+#> $n_rows
+#> [1] 144
+#> 
+#> $n_missing
+#> [1] 30
+#> 
+#> $missing_rate
+#> [1] 0.2083333
+#> 
+#> $missing_rows
+#>  [1]   1   4   5  20  26  30  31  38  40  53  55  60  65  67  71  72  81  92  94
+#> [20]  95  96  99 100 101 110 111 115 125 131 139
+#> 
+#> $n_expected
+#> [1] 144
+#> 
+#> $n_absent_rows
+#> [1] 0
+#> 
+#> $n_missing_total
+#> [1] 30
+#> 
+#> $missing_rate_total
+#> [1] 0.2083333
+#> 
+#> $assumption_note
+#> [1] "The missingness mechanism cannot be established from observed data alone. MCAR/MAR/MNAR assumptions require scientific justification and sensitivity analysis."
+#> 
+#> $repeated
+#> $repeated$n_subjects
+#> [1] 36
+#> 
+#> $repeated$n_expected
+#> [1] 144
+#> 
+#> $repeated$n_absent_rows
+#> [1] 0
+#> 
+#> $repeated$n_missing_total
+#> [1] 30
+#> 
+#> $repeated$missing_rate_total
+#> [1] 0.2083333
+#> 
+#> $repeated$absent_matrix
+#>                 1     2     3     4
+#> control@@1  FALSE FALSE FALSE FALSE
+#> control@@2  FALSE FALSE FALSE FALSE
+#> control@@3  FALSE FALSE FALSE FALSE
+#> control@@4  FALSE FALSE FALSE FALSE
+#> control@@5  FALSE FALSE FALSE FALSE
+#> control@@6  FALSE FALSE FALSE FALSE
+#> control@@7  FALSE FALSE FALSE FALSE
+#> control@@8  FALSE FALSE FALSE FALSE
+#> control@@9  FALSE FALSE FALSE FALSE
+#> control@@10 FALSE FALSE FALSE FALSE
+#> control@@11 FALSE FALSE FALSE FALSE
+#> control@@12 FALSE FALSE FALSE FALSE
+#> control@@13 FALSE FALSE FALSE FALSE
+#> control@@14 FALSE FALSE FALSE FALSE
+#> control@@15 FALSE FALSE FALSE FALSE
+#> control@@16 FALSE FALSE FALSE FALSE
+#> control@@17 FALSE FALSE FALSE FALSE
+#> control@@18 FALSE FALSE FALSE FALSE
+#> treated@@19 FALSE FALSE FALSE FALSE
+#> treated@@20 FALSE FALSE FALSE FALSE
+#> treated@@21 FALSE FALSE FALSE FALSE
+#> treated@@22 FALSE FALSE FALSE FALSE
+#> treated@@23 FALSE FALSE FALSE FALSE
+#> treated@@24 FALSE FALSE FALSE FALSE
+#> treated@@25 FALSE FALSE FALSE FALSE
+#> treated@@26 FALSE FALSE FALSE FALSE
+#> treated@@27 FALSE FALSE FALSE FALSE
+#> treated@@28 FALSE FALSE FALSE FALSE
+#> treated@@29 FALSE FALSE FALSE FALSE
+#> treated@@30 FALSE FALSE FALSE FALSE
+#> treated@@31 FALSE FALSE FALSE FALSE
+#> treated@@32 FALSE FALSE FALSE FALSE
+#> treated@@33 FALSE FALSE FALSE FALSE
+#> treated@@34 FALSE FALSE FALSE FALSE
+#> treated@@35 FALSE FALSE FALSE FALSE
+#> treated@@36 FALSE FALSE FALSE FALSE
+#> 
+#> $repeated$n_occasions
+#> [1] 4
+#> 
+#> $repeated$complete_subjects
+#> [1] 16
+#> 
+#> $repeated$incomplete_subjects
+#> [1] 20
+#> 
+#> $repeated$subjects_with_no_observed_response
+#> [1] 0
+#> 
+#> $repeated$observed_by_occasion
+#>  1  2  3  4 
+#> 29 31 26 28 
+#> 
+#> $repeated$missing_rate_by_occasion
+#>         1         2         3         4 
+#> 0.1944444 0.1388889 0.2777778 0.2222222 
+#> 
+#> $repeated$pattern_counts
+#> patterns
+#> 1111 0111 1101 1110 0101 1001 1100 0110 1000 1010 1011 
+#>   16    4    3    3    2    2    2    1    1    1    1 
+#> 
+#> $repeated$monotone_subjects
+#> [1] 22
+#> 
+#> $repeated$nonmonotone_subjects
+#> [1] 14
+#> 
+#> $repeated$observation_matrix
+#>                 1     2     3     4
+#> control@@1  FALSE  TRUE  TRUE FALSE
+#> control@@2  FALSE  TRUE  TRUE  TRUE
+#> control@@3   TRUE  TRUE  TRUE  TRUE
+#> control@@4   TRUE  TRUE  TRUE  TRUE
+#> control@@5   TRUE  TRUE  TRUE FALSE
+#> control@@6   TRUE  TRUE  TRUE  TRUE
+#> control@@7   TRUE FALSE  TRUE  TRUE
+#> control@@8   TRUE FALSE FALSE  TRUE
+#> control@@9   TRUE  TRUE  TRUE  TRUE
+#> control@@10  TRUE FALSE  TRUE FALSE
+#> control@@11  TRUE  TRUE  TRUE  TRUE
+#> control@@12  TRUE  TRUE  TRUE  TRUE
+#> control@@13  TRUE  TRUE  TRUE  TRUE
+#> control@@14 FALSE  TRUE FALSE  TRUE
+#> control@@15  TRUE  TRUE  TRUE FALSE
+#> control@@16  TRUE  TRUE  TRUE  TRUE
+#> control@@17 FALSE  TRUE FALSE  TRUE
+#> control@@18  TRUE  TRUE FALSE FALSE
+#> treated@@19  TRUE  TRUE  TRUE  TRUE
+#> treated@@20  TRUE  TRUE  TRUE  TRUE
+#> treated@@21 FALSE  TRUE  TRUE  TRUE
+#> treated@@22  TRUE  TRUE  TRUE  TRUE
+#> treated@@23  TRUE  TRUE  TRUE FALSE
+#> treated@@24  TRUE FALSE FALSE FALSE
+#> treated@@25  TRUE  TRUE FALSE FALSE
+#> treated@@26 FALSE  TRUE  TRUE  TRUE
+#> treated@@27  TRUE  TRUE  TRUE  TRUE
+#> treated@@28  TRUE FALSE FALSE  TRUE
+#> treated@@29  TRUE  TRUE FALSE  TRUE
+#> treated@@30  TRUE  TRUE  TRUE  TRUE
+#> treated@@31  TRUE  TRUE  TRUE  TRUE
+#> treated@@32 FALSE  TRUE  TRUE  TRUE
+#> treated@@33  TRUE  TRUE FALSE  TRUE
+#> treated@@34  TRUE  TRUE  TRUE  TRUE
+#> treated@@35  TRUE  TRUE FALSE  TRUE
+#> treated@@36  TRUE  TRUE  TRUE  TRUE
+#> 
+#> 
+#> $by_cell
+#>   treatment time n_rows n_observed n_missing missing_rate
+#> 1   control    1     18         14         4    0.2222222
+#> 2   control    2     18         15         3    0.1666667
+#> 3   control    3     18         14         4    0.2222222
+#> 4   control    4     18         13         5    0.2777778
+#> 5   treated    1     18         15         3    0.1666667
+#> 6   treated    2     18         16         2    0.1111111
+#> 7   treated    3     18         12         6    0.3333333
+#> 8   treated    4     18         15         3    0.1666667
+#> 
+#> $cell_layout
+#> $cell_layout$expected
+#> [1] 8
+#> 
+#> $cell_layout$observed
+#> [1] 8
+#> 
+#> $cell_layout$duplicate
+#> [1] TRUE
+#> 
+#> $cell_layout$levels
+#> treatment      time 
+#>         2         4 
+#> 
+#> $cell_layout$n_cells_without_response
+#> [1] 0
+#> 
+#> 
+#> attr(,"class")
+#> [1] "agri_missing_report"
+#> 
 #> $note
-#> [1] "A discrepancy is a sensitivity signal, not evidence for MCAR, MAR or MNAR."
+#> [1] "Both fits use the MCAR-based procedure. Complete-subject selection can change the target population; discrepancies do not establish MCAR, MAR or MNAR."
 #> 
 
 # Example 3
@@ -2182,7 +2874,7 @@ x<-simulate_agri("repeated");
 d<-agri_design(height~treatment*time,x,"repeated",subject=subject,within=time);
 agri_missing_sensitivity(d)
 #> $message
-#> [1] "No missing response values detected."
+#> [1] "No missing response values or absent repeated cells detected."
 #> 
 #> $missing
 #> $response
@@ -2200,12 +2892,51 @@ agri_missing_sensitivity(d)
 #> $missing_rows
 #> integer(0)
 #> 
+#> $n_expected
+#> [1] 48
+#> 
+#> $n_absent_rows
+#> [1] 0
+#> 
+#> $n_missing_total
+#> [1] 0
+#> 
+#> $missing_rate_total
+#> [1] 0
+#> 
 #> $assumption_note
 #> [1] "The missingness mechanism cannot be established from observed data alone. MCAR/MAR/MNAR assumptions require scientific justification and sensitivity analysis."
 #> 
 #> $repeated
 #> $repeated$n_subjects
 #> [1] 12
+#> 
+#> $repeated$n_expected
+#> [1] 48
+#> 
+#> $repeated$n_absent_rows
+#> [1] 0
+#> 
+#> $repeated$n_missing_total
+#> [1] 0
+#> 
+#> $repeated$missing_rate_total
+#> [1] 0
+#> 
+#> $repeated$absent_matrix
+#>                 1     2     3     4
+#> control@@1  FALSE FALSE FALSE FALSE
+#> control@@2  FALSE FALSE FALSE FALSE
+#> control@@3  FALSE FALSE FALSE FALSE
+#> control@@4  FALSE FALSE FALSE FALSE
+#> control@@5  FALSE FALSE FALSE FALSE
+#> control@@6  FALSE FALSE FALSE FALSE
+#> treated@@7  FALSE FALSE FALSE FALSE
+#> treated@@8  FALSE FALSE FALSE FALSE
+#> treated@@9  FALSE FALSE FALSE FALSE
+#> treated@@10 FALSE FALSE FALSE FALSE
+#> treated@@11 FALSE FALSE FALSE FALSE
+#> treated@@12 FALSE FALSE FALSE FALSE
 #> 
 #> $repeated$n_occasions
 #> [1] 4
@@ -2251,6 +2982,35 @@ agri_missing_sensitivity(d)
 #> treated@@10 TRUE TRUE TRUE TRUE
 #> treated@@11 TRUE TRUE TRUE TRUE
 #> treated@@12 TRUE TRUE TRUE TRUE
+#> 
+#> 
+#> $by_cell
+#>   treatment time n_rows n_observed n_missing missing_rate
+#> 1   control    1      6          6         0            0
+#> 2   control    2      6          6         0            0
+#> 3   control    3      6          6         0            0
+#> 4   control    4      6          6         0            0
+#> 5   treated    1      6          6         0            0
+#> 6   treated    2      6          6         0            0
+#> 7   treated    3      6          6         0            0
+#> 8   treated    4      6          6         0            0
+#> 
+#> $cell_layout
+#> $cell_layout$expected
+#> [1] 8
+#> 
+#> $cell_layout$observed
+#> [1] 8
+#> 
+#> $cell_layout$duplicate
+#> [1] TRUE
+#> 
+#> $cell_layout$levels
+#> treatment      time 
+#>         2         4 
+#> 
+#> $cell_layout$n_cells_without_response
+#> [1] 0
 #> 
 #> 
 #> attr(,"class")

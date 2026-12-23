@@ -89,7 +89,7 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
 #> 
 #> $metrics
 #>    n      RMSE       MAE     MedAE         bias Spearman
-#> 1 70 0.1954774 0.1521025 0.1091312 5.328855e-16 0.976172
+#> 1 70 0.1954774 0.1521025 0.1091312 1.332268e-15 0.976172
 #> 
 #> $r2
 #>   pseudo_r2 cv_r2 spearman_r2 effective_df  n

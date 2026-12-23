@@ -1,10 +1,14 @@
 # Design Foundations, CRD, and RCBD
 
-**Foundational vignette** **Package:** `agriRank` **Version targeted:**
-`0.14.1` **Owns:** the design-foundation block. Declaring the
-experimental unit and the randomization, validating the declaration, and
-the one-factor rank workflows for completely randomized and randomized
-complete block experiments.
+**Foundational vignette** **Package:** `agriRank` **Original version
+targeted:** `0.14.1`
+
+**Legacy source.** Retained for reference; examples and methods must be
+revalidated against the installed development version. See the new
+guides v19–v25 for updated workflows. **Owns:** the design-foundation
+block. Declaring the experimental unit and the randomization, validating
+the declaration, and the one-factor rank workflows for completely
+randomized and randomized complete block experiments.
 
 ------------------------------------------------------------------------
 
@@ -349,6 +353,9 @@ design_summary(des_crd)
 #> 
 #> attr(,"class")
 #> [1] "agri_validation"
+#> 
+#> $environment_layout
+#> NULL
 ```
 
 The object records:
@@ -448,6 +455,9 @@ design_summary(des_rcbd_f)
 #> 
 #> attr(,"class")
 #> [1] "agri_validation"
+#> 
+#> $environment_layout
+#> NULL
 ```
 
 Note the response: it was generated with a **t distribution on five
@@ -529,6 +539,9 @@ design_summary(des_rm)
 #> 
 #> attr(,"class")
 #> [1] "agri_validation"
+#> 
+#> $environment_layout
+#> NULL
 ```
 
 `subject` names the unit that was measured repeatedly. `within` names
@@ -609,6 +622,9 @@ design_summary(des_sp)
 #> 
 #> attr(,"class")
 #> [1] "agri_validation"
+#> 
+#> $environment_layout
+#> NULL
 ```
 
 A split-plot has **two** experimental units, one per randomization
@@ -691,6 +707,9 @@ design_summary(des_ssp)
 #> 
 #> attr(,"class")
 #> [1] "agri_validation"
+#> 
+#> $environment_layout
+#> NULL
 ```
 
 Three randomization levels, three experimental units, three error
@@ -779,6 +798,9 @@ design_summary(des_strip)
 #> 
 #> attr(,"class")
 #> [1] "agri_validation"
+#> 
+#> $environment_layout
+#> NULL
 ```
 
 A strip-plot is not a split-plot with different names. Both factors are
@@ -1631,10 +1653,14 @@ documents what each engine assumes.
 ``` r
 
 names(fit_rcbd)
-#>  [1] "design"          "response"        "method"          "estimand"       
-#>  [5] "engine"          "omnibus"         "effects"         "missing"        
-#>  [9] "seed"            "B"               "resampling"      "resampling_used"
-#> [13] "estimand_source" "call"
+#>  [1] "design"                     "response"                  
+#>  [3] "method"                     "estimand"                  
+#>  [5] "engine"                     "omnibus"                   
+#>  [7] "effects"                    "missing"                   
+#>  [9] "seed"                       "B"                         
+#> [11] "resampling"                 "resampling_used"           
+#> [13] "estimand_source"            "environment_scope"         
+#> [15] "spatial_dependence_modeled" "call"
 ```
 
 | Field | What it holds | When you need it |

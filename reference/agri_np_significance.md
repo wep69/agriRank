@@ -115,7 +115,7 @@ if (requireNamespace("np", quietly = TRUE)) {
 }
 #> 
 #> Kernel Regression Significance Test
-#> Type I Test with Rademacher Wild Bootstrap (19 replications, Pivot = TRUE, joint = FALSE)
+#> Type I Test with Rademacher Wild Bootstrap (19 requested replications, Pivot = TRUE, joint = FALSE)
 #> Explanatory variables tested for significance:
 #> dose (1)
 #> 
@@ -124,7 +124,7 @@ if (requireNamespace("np", quietly = TRUE)) {
 #> 
 #> Individual Significance Tests
 #> P Value: 
-#> dose < 2.22e-16 ***
+#> dose 0 (0 of 19) ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> 
@@ -142,7 +142,7 @@ if (requireNamespace("np", quietly = TRUE)) {
 }
 #> 
 #> Kernel Regression Significance Test
-#> Type I Test with Rademacher Wild Bootstrap (19 replications, Pivot = TRUE, joint = FALSE)
+#> Type I Test with Rademacher Wild Bootstrap (19 requested replications, Pivot = TRUE, joint = FALSE)
 #> Explanatory variables tested for significance:
 #> water (2)
 #> 
@@ -151,7 +151,7 @@ if (requireNamespace("np", quietly = TRUE)) {
 #> 
 #> Individual Significance Tests
 #> P Value: 
-#> water < 2.22e-16 ***
+#> water 0 (0 of 19) ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> 
@@ -172,7 +172,7 @@ if (requireNamespace("np", quietly = TRUE)) {
 }
 #> 
 #> Kernel Regression Significance Test
-#> Type I Test with Rademacher Wild Bootstrap (19 replications, Pivot = TRUE, joint = TRUE)
+#> Type I Test with Rademacher Wild Bootstrap (19 requested replications, Pivot = TRUE, joint = TRUE)
 #> Explanatory variables tested for significance:
 #> nitrogen (1), water (2)
 #> 
@@ -180,7 +180,7 @@ if (requireNamespace("np", quietly = TRUE)) {
 #> Bandwidth(s): 38.23568 0.2724512 0.4361795
 #> 
 #> Joint Significance Test
-#> P Value:  < 2.22e-16 ***
+#> P Value:  0 (0 of 19) ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> 

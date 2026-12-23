@@ -13,13 +13,13 @@
 Source:
 [`inst/CITATION`](https://github.com/wep69/agriRank/blob/main/inst/CITATION)
 
-Pereira, W. E., & Pereira Martinez, M. H. (2026). agriRank: Design-Aware
+Pereira WE, Pereira Martinez MH (2026). *agriRank: Design-Aware
 Rank-Based, Permutation and Robust Inference for Agricultural
-Experiments. R package version 0.14.0.
+Experiments*. R package version 0.99.0.9007.
 
     @Manual{,
       title = {agriRank: Design-Aware Rank-Based, Permutation and Robust Inference for Agricultural Experiments},
       author = {Walter Esfrain Pereira and Magali Haidee {Pereira Martinez}},
       year = {2026},
-      note = {R package version 0.14.0},
+      note = {R package version 0.99.0.9007},
     }

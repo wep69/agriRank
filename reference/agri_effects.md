@@ -19,7 +19,9 @@ agri_effects(x, ci = FALSE, level = 0.95, B = if (ci) 999 else 0, seed = 1)
 
 - ci:
 
-  Logical; request uncertainty intervals when supported.
+  Logical; request pointwise percentile bootstrap intervals for
+  independent cells or complete unreplicated blocks. Unsupported
+  structures or nonscalar estimands are rejected.
 
 - level:
 
@@ -37,27 +39,35 @@ agri_effects(x, ci = FALSE, level = 0.95, B = if (ci) 999 else 0, seed = 1)
 ## Details
 
 The added estimator follows `fit$estimand`. For `"relative_effect"` it
-is the Brunner-Munzel relative effect of each cell against the pooled
-sample, `p_i = (Rbar_i - (n_i + 1)/2) / N`, which is a function of the
-mean rank already reported and is the quantity the rank-based omnibus
-test is about. For `"location_shift"` it is the Hodges-Lehmann shift of
-each cell against the first level, which is named in the `reference`
-column, because a location shift is a paired statement. For
-`"distribution"` the descriptive block stands alone, because the target
-is the whole distribution and not a single summary number.
+is the empirical observation-weighted pooled relative effect,
+`p_i = (Rbar_i - 0.5) / N`, including half credit for ties. The
+additional column `relative_effect_unweighted` compares each cell with
+the equal-cell empirical mixture; it is unavailable if any represented
+cell has no responses. Neither descriptive column is necessarily the
+omnibus estimand. For `"location_shift"` it is the Hodges-Lehmann shift
+of each cell against the first level, which is named in the `reference`
+column, using all cross-cell differences in the generic estimator, not
+matched block differences. For `"distribution"` the descriptive block
+stands alone, because the target is the whole distribution and not a
+single summary number.
 
 Before 0.14.1 the three values returned exactly the same table, so a
 user who declared a relative-effect analysis received medians without
 being told. When the selected engine estimates effects itself, as nparLD
 and the native wild bootstrap do, those engine estimates are returned
-and `fit$estimand_source` records that the engine answered the
-declaration. The vignette suite documents the experimental-design logic,
-estimand, hypothesis, resampling structure, missing/unbalanced-data
-behavior, and backend-specific limitations in greater depth.
+only for the relative-effect declaration, and `fit$estimand_source`
+records that the engine answered the declaration. The vignette suite
+documents the experimental-design logic, estimand, hypothesis,
+resampling structure, missing/unbalanced-data behavior, and
+backend-specific limitations in greater depth.
 
 ## Value
 
-A data frame with one row per treatment cell.
+A data frame with one row per treatment cell. For supported bootstrap
+intervals, lower and upper refer to the historical weighted effect or
+location shift; separate lower_unweighted and upper_unweighted refer to
+the equal-cell effect. The method, level and requested/valid replicate
+counts are included. Intervals are pointwise, not simultaneous.
 
 ## References
 
@@ -77,40 +87,56 @@ verified references.
 ``` r
 # Example 1
 fit<-np_crd(yield~treatment,simulate_agri("crd")); agri_effects(fit)
-#>   cell n   median mean_rank relative_effect
-#> 1    A 6 5.990484  12.00000       0.3541667
-#> 2    B 6 6.779350  12.50000       0.3750000
-#> 3    C 6 6.583064  15.33333       0.4930556
-#> 4    D 6 5.165202  10.16667       0.2777778
+#>   cell n   median mean_rank relative_effect relative_effect_unweighted
+#> 1    A 6 5.990484  12.00000       0.4791667                  0.4791667
+#> 2    B 6 6.779350  12.50000       0.5000000                  0.5000000
+#> 3    C 6 6.583064  15.33333       0.6180556                  0.6180556
+#> 4    D 6 5.165202  10.16667       0.4027778                  0.4027778
 
 # Example 2
 fit<-np_crd(yield~treatment,simulate_agri("crd")); agri_effects(fit,ci=TRUE,B=199)
-#>   cell n   median mean_rank relative_effect
-#> 1    A 6 5.990484  12.00000       0.3541667
-#> 2    B 6 6.779350  12.50000       0.3750000
-#> 3    C 6 6.583064  15.33333       0.4930556
-#> 4    D 6 5.165202  10.16667       0.2777778
+#> Warning: Small bootstrap budget: use at least 999 replicates and check Monte Carlo stability for publication.
+#>   cell n   median mean_rank relative_effect relative_effect_unweighted
+#> 1    A 6 5.990484  12.00000       0.4791667                  0.4791667
+#> 2    B 6 6.779350  12.50000       0.5000000                  0.5000000
+#> 3    C 6 6.583064  15.33333       0.6180556                  0.6180556
+#> 4    D 6 5.165202  10.16667       0.4027778                  0.4027778
+#>       lower     upper lower_unweighted upper_unweighted
+#> 1 0.2562500 0.7156250        0.2562500        0.7156250
+#> 2 0.2843750 0.7159722        0.2843750        0.7159722
+#> 3 0.4211806 0.7986111        0.4211806        0.7986111
+#> 4 0.2350694 0.5555556        0.2350694        0.5555556
+#>                                         ci_method ci_level B_requested B_valid
+#> 1 stratified cases bootstrap pointwise percentile     0.95         199     199
+#> 2 stratified cases bootstrap pointwise percentile     0.95         199     199
+#> 3 stratified cases bootstrap pointwise percentile     0.95         199     199
+#> 4 stratified cases bootstrap pointwise percentile     0.95         199     199
+#>                                        bootstrap_scope
+#> 1 observed complete responses within independent cells
+#> 2 observed complete responses within independent cells
+#> 3 observed complete responses within independent cells
+#> 4 observed complete responses within independent cells
 
 # Example 3
 x<-simulate_agri("factorial");
 if(requireNamespace("rankFD",quietly=TRUE)){fit<-np_factorial(yield~A*B,x,method="rankFD");
 agri_effects(fit)}
-#>     cell n   median mean_rank relative_effect
-#> 1 A1::B1 6 4.329297  13.16667       0.2685185
-#> 2 A1::B2 6 4.706755  12.50000       0.2500000
-#> 3 A1::B3 6 5.516125  18.66667       0.4212963
-#> 4 A2::B1 6 4.640361  13.66667       0.2824074
-#> 5 A2::B2 6 5.503617  20.50000       0.4722222
-#> 6 A2::B3 6 7.978105  32.50000       0.8055556
+#>     cell n   median mean_rank relative_effect relative_effect_unweighted
+#> 1 A1::B1 6 4.329297  13.16667       0.3518519                  0.3518519
+#> 2 A1::B2 6 4.706755  12.50000       0.3333333                  0.3333333
+#> 3 A1::B3 6 5.516125  18.66667       0.5046296                  0.5046296
+#> 4 A2::B1 6 4.640361  13.66667       0.3657407                  0.3657407
+#> 5 A2::B2 6 5.503617  20.50000       0.5555556                  0.5555556
+#> 6 A2::B3 6 7.978105  32.50000       0.8888889                  0.8888889
 
 # Example 4, the declaration selects the estimator
 d<-agri_design(yield~treatment,simulate_agri("crd"),"crd");
 agri_effects(agri_rank(d,estimand="relative_effect"))
-#>   cell n   median mean_rank relative_effect
-#> 1    A 6 5.990484  12.00000       0.3541667
-#> 2    B 6 6.779350  12.50000       0.3750000
-#> 3    C 6 6.583064  15.33333       0.4930556
-#> 4    D 6 5.165202  10.16667       0.2777778
+#>   cell n   median mean_rank relative_effect relative_effect_unweighted
+#> 1    A 6 5.990484  12.00000       0.4791667                  0.4791667
+#> 2    B 6 6.779350  12.50000       0.5000000                  0.5000000
+#> 3    C 6 6.583064  15.33333       0.6180556                  0.6180556
+#> 4    D 6 5.165202  10.16667       0.4027778                  0.4027778
 agri_effects(agri_rank(d,estimand="location_shift"))
 #>   cell n   median mean_rank reference hodges_lehmann
 #> 1    A 6 5.990484  12.00000         A      0.0000000

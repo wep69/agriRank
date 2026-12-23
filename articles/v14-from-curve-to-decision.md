@@ -232,7 +232,7 @@ n <- agri_np_diagnostics(fit, cv = TRUE, kfold = 5, seed = 1,
 data.frame(scope = c("within_block", "new_block"),
            cv_r2 = round(c(w$r2$cv_r2, n$r2$cv_r2), 4))
 #>          scope  cv_r2
-#> 1 within_block 0.8973
+#> 1 within_block 0.8929
 #> 2    new_block 0.6415
 ```
 
@@ -567,7 +567,7 @@ head(agri_tidy(fit, n = 8))
 #> 6    N 142.85714 5.883783
 agri_glance(fit)
 #>   method response  n n_omitted pseudo_r2 spearman_r2 effective_df      RMSE
-#> 1    gam    yield 50         0 0.9312705    0.906581      2.80715 0.2715656
+#> 1    gam    yield 50         0 0.9312705    0.906398      2.80715 0.2715656
 #>        MAE block spatial
 #> 1 0.224531 block    none
 head(agri_augment(fit), 3)

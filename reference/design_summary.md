@@ -104,6 +104,9 @@ design_summary(agri_design(yield~treatment,simulate_agri("crd"),"crd"))
 #> attr(,"class")
 #> [1] "agri_validation"
 #> 
+#> $environment_layout
+#> NULL
+#> 
 
 # Example 2
 x<-simulate_agri("rcbd"); design_summary(agri_design(yield~treatment,x,"rcbd",block=block))
@@ -166,6 +169,9 @@ x<-simulate_agri("rcbd"); design_summary(agri_design(yield~treatment,x,"rcbd",bl
 #> 
 #> attr(,"class")
 #> [1] "agri_validation"
+#> 
+#> $environment_layout
+#> NULL
 #> 
 
 # Example 3
@@ -230,5 +236,8 @@ design_summary(agri_design(height~treatment*time,x,"repeated",subject=subject,wi
 #> 
 #> attr(,"class")
 #> [1] "agri_validation"
+#> 
+#> $environment_layout
+#> NULL
 #> 
 ```

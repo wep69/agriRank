@@ -208,84 +208,19 @@ if (requireNamespace("mgcv", quietly = TRUE)) {
   nd <- data.frame(dose = c(80, 160, 240),
                    block = factor("B3", levels = levels(agri_dose$block)))
   an <- as.data.frame(agri_np_predict(f, nd, interval = "confidence"))
-  bo <- as.data.frame(agri_np_bootstrap(f, newdata = nd, B = 199, seed = 2))
+  bo <- as.data.frame(agri_np_bootstrap(f, newdata = nd, B = 49, seed = 2))
   co <- as.data.frame(agri_np_conformal(f, newdata = nd, level = 0.95, seed = 1))
   data.frame(dose = nd$dose,
              analytic = an$upper - an$lower,
              bootstrap = bo$upper - bo$lower,
              conformal = co$upper - co$lower)
 }
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
-#> Warning: factor levels B3 not in original fit
+#> Warning: Only 28 of 49 bootstrap replicates are valid; inference is conditional on successful refits and may be unreliable.
+#> Warning: Bootstrap recorded warnings in 20 replicates; inspect the diagnostics ledger.
 #>   dose  analytic bootstrap conformal
-#> 1   80 0.3705168 0.2842573 0.9333657
-#> 2  160 0.3664069 0.1709322 0.9333657
-#> 3  240 0.3751945 0.1699402 0.9333657
+#> 1   80 0.3705168 0.2266221 0.9333657
+#> 2  160 0.3664069 0.1713944 0.9333657
+#> 3  240 0.3751945 0.1313920 0.9333657
 
 # Example 5: locally scaled width, and the figure
 if (requireNamespace("mgcv", quietly = TRUE) &&

@@ -104,6 +104,13 @@ with `method = "smooth_quantile"` for a single quantile,
 [`agri_np_conformal`](https://wep69.github.io/agriRank/reference/agri_np_conformal.md)
 for an interval covering a future plot.
 
+## Note
+
+When supplied a fit, retains weights and spatial trend. Adds weighted
+strict and non-strict coverage, pinball loss and crossing flags;
+deviation is the signed distance outside the coverage interval. Crossing
+points must not be interpreted as valid quantile widths.
+
 ## Examples
 
 ``` r
@@ -137,24 +144,32 @@ d <- do.call(rbind, lapply(1:12, function(b) {
 }))
 qc <- agri_np_quantile_curves(yield ~ dose, d, block = block, n = 40)
 #> Warning: The most extreme quantile leaves about 9.6 observations in its tail across 96 plots. The smooth borrows strength along the gradient, so the fit is not driven by those observations alone, but read that curve as indicative rather than as an estimate to quote.
+#> Warning: Fitting terminated with step failure - check results carefully
+#> Warning: Fitting terminated with step failure - check results carefully
 qc$summary
-#>   quantile fitted_min fitted_max    range   coverage   deviation tracking
-#> 1     0.10   1.837158   3.084522 1.247364 0.02083333 -0.07916667     TRUE
-#> 2     0.25   2.220150   3.866192 1.646043 0.19791667 -0.05208333     TRUE
-#> 3     0.50   2.915966   5.248747 2.332781 0.53125000  0.03125000     TRUE
-#> 4     0.75   3.598625   6.494693 2.896068 0.81250000  0.06250000     TRUE
-#> 5     0.90   4.062938   7.099383 3.036445 0.96875000  0.06875000     TRUE
+#>   quantile fitted_min fitted_max    range   coverage coverage_strict
+#> 1     0.10   1.837158   3.084522 1.247364 0.02083333      0.02083333
+#> 2     0.25   2.220150   3.866192 1.646043 0.19791667      0.19791667
+#> 3     0.50   2.915966   5.248747 2.332781 0.53125000      0.53125000
+#> 4     0.75   3.598625   6.494693 2.896068 0.81250000      0.81250000
+#> 5     0.90   4.062938   7.099383 3.036445 0.96875000      0.96875000
+#>   pinball_loss   deviation tracking
+#> 1    0.1484256 -0.07916667     TRUE
+#> 2    0.2588588 -0.05208333     TRUE
+#> 3    0.3498579  0.03125000     TRUE
+#> 4    0.2674405  0.06250000     TRUE
+#> 5    0.1580178  0.06875000     TRUE
 
 # Example 3. The spread itself, which is the quantity to read when asking
 # whether an average gain was bought with variability.
 head(qc$spread)
-#>        dose    lower    upper   spread
-#> 1  0.000000 1.837158 4.062938 2.225780
-#> 2  7.179487 1.926898 4.180095 2.253197
-#> 3 14.358974 2.016007 4.296837 2.280830
-#> 4 21.538462 2.103856 4.412748 2.308892
-#> 5 28.717949 2.189814 4.527414 2.337600
-#> 6 35.897436 2.273251 4.640420 2.367169
+#>        dose    lower    upper   spread crossing
+#> 1  0.000000 1.837158 4.062938 2.225780    FALSE
+#> 2  7.179487 1.926898 4.180095 2.253197    FALSE
+#> 3 14.358974 2.016007 4.296837 2.280830    FALSE
+#> 4 21.538462 2.103856 4.412748 2.308892    FALSE
+#> 5 28.717949 2.189814 4.527414 2.337600    FALSE
+#> 6 35.897436 2.273251 4.640420 2.367169    FALSE
 p <- plot(qc, type = "spread")
 class(p)
 #> [1] "ggplot2::ggplot" "ggplot"          "ggplot2::gg"     "S7_object"      
