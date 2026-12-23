@@ -35,7 +35,7 @@ jobs:
         shell: Rscript {0}
         run: |
           install.packages(".", repos = NULL, type = "source")
-          status <- system2(file.path(R.home("bin"), "Rscript"), c("audit/12E/check_installed.R", "."))
+          status <- system2(file.path(R.home("bin"), "Rscript"), c(".github/api-check/check_installed.R", "."))
           stopifnot(status == 0L)
       - name: Upload check logs
         if: always()

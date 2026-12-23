@@ -1,6 +1,0 @@
-# Validação local da fase 02 (R, Windows 11)
-1. Extraia o ZIP 02F. Instale dependências do DESCRIPTION e, para os benchmarks, boot, quantreg, mgcv, drc e demais pacotes declarados nos scripts 02A-C. Use uma biblioteca de R isolada e registre versões. Não use versões antigas do agriRank no search path.
-2. No diretório agriRank-main, execute `R CMD INSTALL .` pelo terminal configurado para R. Execute `Rscript audit/01B/check_api.R` conforme instruções do arquivo e `python audit/01B/check_api.py .`.
-3. Execute separadamente `Rscript audit/02A/benchmark.R results/02A`, repetindo para 02B, 02C, 02D e 02E. Preserve stdout/stderr, códigos de saída e resultados. Os scripts são verificações dirigidas; o resultado completed.txt não certifica cobertura ou validade global. Não interprete weighted_cv_current.rds como gate aprovado.
-4. Execute `Rscript -e "testthat::test_local('.')"` e R CMD build/check em diretório pai. Registre erros, avisos, notas e dependências indisponíveis. Scripts Python requerem NumPy. Oráculos 02D/E: `python audit/02D/oracle.py` e `python audit/02E/oracle.py`.
-5. Compare os métodos somente quando estimando, unidade, suporte e hipótese coincidirem. Nenhum benchmark R foi executado no ambiente de preparação.

@@ -1,8 +1,0 @@
-{
-  "python_oracle_random_fixtures": 100,
-  "weighted_rank_identity": true,
-  "weighted_mean_neutrality": true,
-  "equal_cell_mean_neutrality": true,
-  "walsh_fixture": true,
-  "R_execution": false
-}

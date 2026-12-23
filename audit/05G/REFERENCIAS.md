@@ -1,1 +1,0 @@
-Centralização do máximo de pivôs wild já existentes e do máximo de desvios centrados padronizados. Não são procedimentos intercambiáveis. A calibração de FWER e cobertura conjunta é obrigatória. Ver referências já catalogadas em audit/02D e audit/05F.

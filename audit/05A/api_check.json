@@ -1,8 +1,0 @@
-{
-  "exports": 83,
-  "s3": 51,
-  "public_api_table_same": true,
-  "namespace_unchanged": true,
-  "s3_registry_unchanged": true,
-  "changed_signatures": []
-}

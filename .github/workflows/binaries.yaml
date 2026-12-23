@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag to build (ex: v0.14.0, vazio = HEAD)"
+        description: "Tag to build (empty = default branch HEAD)"
         required: false
         type: string
 

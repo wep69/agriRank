@@ -1,1 +1,0 @@
-Executar em R >= 4.1: `devtools::test()`; depois `devtools::check()` a partir da raiz. Validar cobertura, estabilidade Monte Carlo, dependência, casos degenerados e igualdade serial/paralela. Não promover a versão antes dos gates.

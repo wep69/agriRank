@@ -1,9 +1,0 @@
-{
-  "method": "Independent Python fixture arithmetic, not R execution",
-  "expected_cells": 24,
-  "recorded_rows": 23,
-  "explicit_missing": 1,
-  "absent_rows": 1,
-  "total_missing": 2,
-  "pass": true
-}
